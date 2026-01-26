@@ -1,25 +1,22 @@
-package com.wierzbadev.exerciseengine.service.impl;
+package com.wierzbadev.exerciseengine.service.decision;
 
 import com.wierzbadev.exerciseengine.model.DecisionContext;
-import com.wierzbadev.exerciseengine.model.FailureType;
 import com.wierzbadev.exerciseengine.model.ProgressionDecision;
 import com.wierzbadev.exerciseengine.service.DecisionRule;
 import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 
 @Component
-@Order(1)
-public class SafetyRule implements DecisionRule {
+@Order(3)
+public class DeloadRule implements DecisionRule {
     @Override
     public boolean matches(DecisionContext ctx) {
-        return ctx.currentSession().sets().stream()
-                .anyMatch(s -> s.failed() &&
-                        (s.failureType() == FailureType.PAIN
-                        || s.failureType() == FailureType.TECHNICAL));
+        return ctx.workoutContext().regressionRatio() >= 0.4 &&
+                ctx.workoutContext().averageWorkoutRpe() >= 8.5;
     }
 
     @Override
     public ProgressionDecision decide(DecisionContext ctx) {
-        return ProgressionDecision.CHANGE_EXERCISE;
+        return ProgressionDecision.DELOAD;
     }
 }

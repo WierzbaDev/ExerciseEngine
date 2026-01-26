@@ -1,4 +1,4 @@
-package com.wierzbadev.exerciseengine.service.impl;
+package com.wierzbadev.exerciseengine.service.decision;
 
 import com.wierzbadev.exerciseengine.model.DecisionContext;
 import com.wierzbadev.exerciseengine.model.ExerciseSession;

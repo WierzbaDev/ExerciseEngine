@@ -1,8 +1,7 @@
 package com.wierzbadev.exerciseengine.model;
 
 public enum ProgressionDecision {
-    INCREASE_LOAD,
-    INCREASE_REPS,
+    INCREASE,
     MAINTAIN,
     LOCAL_REGRESSION,
     DELOAD,

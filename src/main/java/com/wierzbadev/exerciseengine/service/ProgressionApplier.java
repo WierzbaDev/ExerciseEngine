@@ -1,0 +1,13 @@
+package com.wierzbadev.exerciseengine.service;
+
+import com.wierzbadev.exerciseengine.model.Exercise;
+import com.wierzbadev.exerciseengine.model.ProgressionDecision;
+import com.wierzbadev.exerciseengine.model.TrainingPlan;
+
+public interface ProgressionApplier {
+    boolean supports(ProgressionDecision decision);
+    TrainingPlan apply(
+            TrainingPlan currentPlan,
+            Exercise exercise
+    );
+}
