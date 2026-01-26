@@ -1,7 +1,9 @@
 package com.wierzbadev.exerciseengine.model;
 
 import lombok.AllArgsConstructor;
+import lombok.Getter;
 
+@Getter
 @AllArgsConstructor
 public class Exercise {
     private double load;
@@ -36,7 +38,7 @@ public class Exercise {
         if (reps >= repRangeMax) {
             increaseLoad();
             reps = repRangeMin;
-        } {
+        } else {
             increaseReps();
         }
     }
