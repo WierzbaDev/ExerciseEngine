@@ -94,4 +94,39 @@ class ExerciseTest {
 
         assertEquals(95.0, exercise.getLoad());
     }
+
+    @Test
+    void shouldRegressLoadByGivenPercent() {
+        Exercise exercise = new Exercise(
+                100.0,
+                5,
+                ProgressionMode.LOAD,
+                2.5,
+                1,
+                3,
+                6
+        );
+
+        exercise.regress(0.3); // 30%
+
+        assertEquals(70.0, exercise.getLoad());
+        assertEquals(5, exercise.getReps());
+    }
+
+    @Test
+    void shouldRoundLoadAfterRegression() {
+        Exercise exercise = new Exercise(
+                102.5,
+                5,
+                ProgressionMode.LOAD,
+                2.5,
+                1,
+                3,
+                6
+        );
+
+        exercise.regress(0.3); // 102.5 * 0.7 = 71.75 → 72.0
+
+        assertEquals(72.0, exercise.getLoad());
+    }
 }

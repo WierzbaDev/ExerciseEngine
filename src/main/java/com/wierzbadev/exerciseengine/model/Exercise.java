@@ -26,6 +26,10 @@ public class Exercise {
         load = round(load * 0.95);
     }
 
+    public void regress(double percent) {
+        load = round(load * (1.0 - percent));
+    }
+
     private void increaseLoad() {
         load = round(load + loadIncrement);
     }

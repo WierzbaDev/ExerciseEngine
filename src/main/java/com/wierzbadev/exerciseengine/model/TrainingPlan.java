@@ -16,7 +16,7 @@ public class TrainingPlan {
         exercise.regress();
     }
 
-    public void applyDeload(double volumeReduction) {
-        exercises.forEach(Exercise::regress); // MVP
+    public void applyDeload(double percent) {
+        exercises.forEach(ex -> ex.regress(percent));
     }
 }
