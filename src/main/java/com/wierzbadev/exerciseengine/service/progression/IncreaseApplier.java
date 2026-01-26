@@ -22,6 +22,7 @@ public class IncreaseApplier implements ProgressionApplier {
 
         // increase reps or weight
 
-        return null;
+        currentPlan.applyIncrease(exercise);
+        return currentPlan;
     }
 }

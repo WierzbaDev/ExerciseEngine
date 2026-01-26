@@ -1,4 +1,47 @@
 package com.wierzbadev.exerciseengine.model;
 
+import lombok.AllArgsConstructor;
+
+@AllArgsConstructor
 public class Exercise {
+    private double load;
+    private int reps;
+    private final ProgressionMode progressionMode;
+    private final double loadIncrement;
+    private final int repsIncrement;
+    private final int repRangeMin;
+    private final int repRangeMax;
+
+    public void increase() {
+        switch (progressionMode) {
+            case LOAD -> increaseLoad();
+            case REPS -> increaseReps();
+            case DOUBLE -> doubleProgression();
+        }
+    }
+
+    public void regress() {
+        load = round(load * 0.95);
+    }
+
+    private void increaseLoad() {
+        load = round(load + loadIncrement);
+    }
+
+    private void increaseReps() {
+        reps += repsIncrement;
+    }
+
+    private void doubleProgression() {
+        if (reps >= repRangeMax) {
+            increaseLoad();
+            reps = repRangeMin;
+        } {
+            increaseReps();
+        }
+    }
+
+    private double round(double value) {
+        return Math.round(value * 2.0) / 2.0;
+    }
 }

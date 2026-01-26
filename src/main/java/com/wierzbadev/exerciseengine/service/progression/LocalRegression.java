@@ -18,6 +18,7 @@ public class LocalRegression implements ProgressionApplier {
     public TrainingPlan apply(TrainingPlan currentPlan, Exercise exercise) {
         // exercise.decreaseLoadByPercent
         // return plan
-        return null;
+        currentPlan.applyRegression(exercise);
+        return currentPlan;
     }
 }

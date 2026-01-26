@@ -16,7 +16,7 @@ public class DeloadApplier implements ProgressionApplier {
 
     @Override
     public TrainingPlan apply(TrainingPlan currentPlan, Exercise exercise) {
-        // reduceVolumeByPercent
-        return null;
+        currentPlan.applyDeload(0.3);
+        return currentPlan;
     }
 }
