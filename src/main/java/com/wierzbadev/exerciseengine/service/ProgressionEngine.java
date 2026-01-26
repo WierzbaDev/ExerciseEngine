@@ -13,6 +13,10 @@ public class ProgressionEngine {
     private final List<DecisionRule> rules;
 
     ProgressionDecision decide(DecisionContext context) {
-        return null;
+        return rules.stream()
+                .filter(rule -> rule.matches(context))
+                .findFirst()
+                .map(c -> c.decide(context))
+                .orElse(ProgressionDecision.MAINTAIN);
     }
 }
