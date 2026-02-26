@@ -4,10 +4,12 @@ import com.wierzbadev.exerciseengine.exercise.domain.decision.DecisionContext;
 import com.wierzbadev.exerciseengine.exercise.domain.decision.DecisionRule;
 import com.wierzbadev.exerciseengine.exercise.domain.decision.ProgressionDecision;
 import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.Optional;
 
+@Service
 @RequiredArgsConstructor
 public class ProgressionEngine {
     private final List<DecisionRule> rules;

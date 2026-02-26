@@ -1,0 +1,41 @@
+package com.wierzbadev.exerciseengine.exercise.infrastructure.config;
+
+import com.wierzbadev.exerciseengine.exercise.domain.TrainingPlan;
+import com.wierzbadev.exerciseengine.exercise.domain.TrainingPlanRepository;
+import com.wierzbadev.exerciseengine.exercise.infrastructure.entity.ExerciseEntity;
+import com.wierzbadev.exerciseengine.exercise.infrastructure.entity.TrainingPlanEntity;
+import com.wierzbadev.exerciseengine.exercise.infrastructure.mapper.TrainingPlanMapper;
+import lombok.RequiredArgsConstructor;
+import org.springframework.boot.CommandLineRunner;
+import org.springframework.context.annotation.Profile;
+
+@Profile("dev")
+@RequiredArgsConstructor
+public class DevDataInitializer implements CommandLineRunner {
+
+    private final TrainingPlanRepository trainingPlanRepository;
+    private final TrainingPlanMapper mapper;
+
+    @Override
+    public void run(String... args) throws Exception {
+        TrainingPlanEntity plan = new TrainingPlanEntity();
+        plan.setUserId(1L);
+
+        ExerciseEntity bench = new ExerciseEntity();
+        bench.setName("Bench Press");
+        bench.setLoad(100);
+        bench.setReps(5);
+        bench.setIncrementWeight(2.5);
+        bench.setRepsIncrement(1);
+        bench.setRepRangeMin(5);
+        bench.setRepRangeMax(8);
+        bench.setProgressionType("LOAD");
+
+        bench.setTrainingPlan(plan);
+        plan.getExercises().add(bench);
+
+        TrainingPlan entity = mapper.toDomain(plan);
+
+        trainingPlanRepository.saveTrainingPlan(entity);
+    }
+}
