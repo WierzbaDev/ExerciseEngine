@@ -17,7 +17,7 @@ public class WorkoutController {
 
     private final EvaluateWorkoutUseCase useCase;
 
-    @PostMapping("/evaluate")
+    @PostMapping("/evaluate") // FIXME IDOR
     public ResponseEntity<ProgressionDecision> evaluate(@RequestBody WorkoutRequest request) {
         ProgressionDecision decision = useCase.execute(
                 request.userId(),

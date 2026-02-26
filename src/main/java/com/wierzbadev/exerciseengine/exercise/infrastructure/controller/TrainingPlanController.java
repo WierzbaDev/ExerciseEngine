@@ -16,7 +16,7 @@ public class TrainingPlanController {
 
     private final GetTrainingPlanUseCase useCase;
 
-    @GetMapping("/{userId}")
+    @GetMapping("/{userId}") // FIXME IDOR
     public ResponseEntity<TrainingPlanView> getTrainingPlan(@PathVariable Long userId) {
         return ResponseEntity.ok(useCase.execute(userId));
     }

@@ -64,7 +64,7 @@ public class EvaluateWorkoutUseCase {
                         new Reps(s.reps()),
                         new Rpe(s.rpe()),
                         s.failed(),
-                        FailureType.valueOf(s.failureType())
+                        FailureType.valueOf(s.failureType()) //FIXME NPE
                 ))
                 .toList();
 
