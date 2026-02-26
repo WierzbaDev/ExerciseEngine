@@ -104,7 +104,7 @@ class TrainingPlanTest {
                             new Reps(tc.maxReps())
                     );
 
-                    TrainingPlan plan = new TrainingPlan(1L, List.of(exercise));
+                    TrainingPlan plan = new TrainingPlan(1L, 1L, List.of(exercise));
 
                     plan.apply(ProgressionDecision.INCREASE, exercise);
 

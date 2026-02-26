@@ -2,6 +2,7 @@ package com.wierzbadev.exerciseengine.exercise.infrastructure.mapper;
 
 import com.wierzbadev.exerciseengine.exercise.domain.Exercise;
 import com.wierzbadev.exerciseengine.exercise.domain.TrainingPlan;
+import com.wierzbadev.exerciseengine.exercise.infrastructure.entity.ExerciseEntity;
 import com.wierzbadev.exerciseengine.exercise.infrastructure.entity.TrainingPlanEntity;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
@@ -21,14 +22,25 @@ public class TrainingPlanMapper {
 
         return new TrainingPlan(
                 entity.getId(),
+                entity.getUserId(),
                 exercises
         );
     }
 
     public TrainingPlanEntity toEntity(TrainingPlan trainingPlan) {
-        return new TrainingPlanEntity(
-                trainingPlan.getId(),
-                trainingPlan.getExercises()
-        );
+        TrainingPlanEntity entity = new TrainingPlanEntity();
+
+        entity.setId(trainingPlan.getId());
+        entity.setUserId(trainingPlan.getUserId());
+
+        entity.getExercises().clear();
+
+        for (Exercise exercise : trainingPlan.getExercises()) {
+            ExerciseEntity exerciseEntity = exerciseMapper.toEntity(exercise, entity);
+
+            entity.getExercises().add(exerciseEntity);
+        }
+
+        return entity;
     }
 }

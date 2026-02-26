@@ -11,6 +11,7 @@ import java.util.Objects;
 @AllArgsConstructor
 public class TrainingPlan {
     private final Long id;
+    private final Long userId;
     private final List<Exercise> exercises;
 
     public void apply(ProgressionDecision decision, Exercise exercise) {

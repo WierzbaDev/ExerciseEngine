@@ -19,8 +19,7 @@ public class EvaluateWorkoutUseCase {
     public ProgressionDecision execute(
             Long userId,
             ExerciseSession session,
-            WorkoutContext workoutContext,
-            UserProfile userProfile
+            WorkoutContext workoutContext
     ) {
         TrainingPlan plan = repository.findTrainingPlanByUserId(userId)
                 .orElseThrow(() -> new IllegalArgumentException("No training plan found for id: " + userId));
@@ -44,8 +43,7 @@ public class EvaluateWorkoutUseCase {
                         exercise,
                         session,
                         history,
-                        workoutContext,
-                        userProfile
+                        workoutContext
                 );
 
         repository.saveTrainingPlan(plan);

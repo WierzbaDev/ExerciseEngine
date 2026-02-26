@@ -30,7 +30,6 @@ class SafetyRuleTest {
         DecisionContext context = new DecisionContext(
                 session,
                 null,
-                null,
                 null
         );
 
