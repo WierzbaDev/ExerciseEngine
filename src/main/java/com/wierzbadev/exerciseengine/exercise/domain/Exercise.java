@@ -10,6 +10,8 @@ import lombok.Getter;
 @Getter
 @AllArgsConstructor
 public class Exercise {
+    private final Long id;
+
     private final ExerciseName name;
     private final Weight load;
     private final Reps reps;

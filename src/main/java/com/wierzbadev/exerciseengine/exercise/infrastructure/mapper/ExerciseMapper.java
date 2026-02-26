@@ -1,0 +1,49 @@
+package com.wierzbadev.exerciseengine.exercise.infrastructure.mapper;
+
+import com.wierzbadev.exerciseengine.exercise.domain.Exercise;
+import com.wierzbadev.exerciseengine.exercise.domain.valueobject.ExerciseName;
+import com.wierzbadev.exerciseengine.exercise.domain.valueobject.Reps;
+import com.wierzbadev.exerciseengine.exercise.domain.valueobject.Weight;
+import com.wierzbadev.exerciseengine.exercise.infrastructure.entity.ExerciseEntity;
+import com.wierzbadev.exerciseengine.exercise.infrastructure.entity.TrainingPlanEntity;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Component;
+
+@Component
+@RequiredArgsConstructor
+public class ExerciseMapper {
+
+    private final ProgressionMapper mapper;
+
+    public Exercise toDomain(ExerciseEntity e) {
+        return new Exercise(
+                e.getId(),
+                new ExerciseName(e.getName()),
+                new Weight(e.getLoad()),
+                new Reps(e.getReps()),
+                mapper.toDomain(e.getProgressionType()),
+                new Weight(e.getIncrementWeight()),
+                new Reps(e.getRepsIncrement()),
+                new Reps(e.getRepRangeMin()),
+                new Reps(e.getRepRangeMax())
+        );
+    }
+
+    public ExerciseEntity toEntity(Exercise e, TrainingPlanEntity parent) {
+
+        ExerciseEntity entity = new ExerciseEntity();
+
+        entity.setId(e.getId());
+        entity.setName(e.getName().name());
+        entity.setLoad(e.getLoad().getWeight());
+        entity.setReps(e.getReps().getReps());
+        entity.setIncrementWeight(e.getIncrementLoad().getWeight());
+        entity.setRepsIncrement(e.getRepsIncrement().getReps());
+        entity.setRepRangeMin(e.getRepRangeMin().getReps());
+        entity.setRepRangeMax(e.getRepRangeMax().getReps());
+        entity.setProgressionType(mapper.progressionToString(e.getProgression()));
+        entity.setTrainingPlan(parent);
+
+        return entity;
+    }
+}

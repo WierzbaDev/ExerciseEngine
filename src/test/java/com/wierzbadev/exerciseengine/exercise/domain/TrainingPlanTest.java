@@ -93,6 +93,7 @@ class TrainingPlanTest {
                 DynamicTest.dynamicTest(tc.name(), () -> {
 
                     Exercise exercise = new Exercise(
+                            1L,
                             new ExerciseName("Bench"),
                             new Weight(tc.initialWeight()),
                             new Reps(tc.initialReps()),
@@ -103,7 +104,7 @@ class TrainingPlanTest {
                             new Reps(tc.maxReps())
                     );
 
-                    TrainingPlan plan = new TrainingPlan(List.of(exercise));
+                    TrainingPlan plan = new TrainingPlan(1L, List.of(exercise));
 
                     plan.apply(ProgressionDecision.INCREASE, exercise);
 
