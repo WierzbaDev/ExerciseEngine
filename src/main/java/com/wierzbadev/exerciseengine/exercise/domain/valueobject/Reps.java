@@ -1,0 +1,42 @@
+package com.wierzbadev.exerciseengine.exercise.domain.valueobject;
+
+import lombok.Getter;
+
+@Getter
+public class Reps {
+
+    private int reps;
+
+    public Reps(int reps) {
+        if (reps < 0 || reps > 30) {
+            throw new IllegalArgumentException();
+        }
+
+        this.reps = reps;
+    }
+
+    public void increaseReps(Reps repsIncrement) {
+        repsValidator(repsIncrement);
+        reps += repsIncrement.getReps();
+    }
+
+    public void setMinReps(Reps minReps) {
+        repsValidator(minReps);
+        reps = minReps.getReps();
+    }
+
+    public boolean isGreaterOrEqual(Reps maxReps) {
+        repsValidator(maxReps);
+        return reps >= maxReps.getReps();
+    }
+
+    private void repsValidator(Reps reps) {
+        if (reps == null) {
+            throw new IllegalArgumentException();
+        }
+
+        if (reps.getReps() < 0 || reps.getReps() > 30) {
+            throw new IllegalArgumentException();
+        }
+    }
+}

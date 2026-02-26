@@ -1,0 +1,25 @@
+package com.wierzbadev.exerciseengine.exercise.domain;
+
+import com.wierzbadev.exerciseengine.exercise.domain.decision.DecisionContext;
+import com.wierzbadev.exerciseengine.exercise.domain.decision.DecisionRule;
+import com.wierzbadev.exerciseengine.exercise.domain.decision.ProgressionDecision;
+import lombok.RequiredArgsConstructor;
+
+import java.util.List;
+import java.util.Optional;
+
+@RequiredArgsConstructor
+public class ProgressionEngine {
+    private final List<DecisionRule> rules;
+
+    public ProgressionDecision decide(DecisionContext context) {
+        for (DecisionRule rule : rules) {
+            Optional<ProgressionDecision> result = rule.evaluate(context);
+            if (result.isPresent()) {
+                return result.get();
+            }
+        }
+
+        return ProgressionDecision.MAINTAIN;
+    }
+}
