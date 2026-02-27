@@ -9,7 +9,7 @@ import org.springframework.stereotype.Component;
 import java.util.Optional;
 
 @Component
-@Order(3)
+@Order(2)
 public class DeloadRule implements DecisionRule {
 
     @Override

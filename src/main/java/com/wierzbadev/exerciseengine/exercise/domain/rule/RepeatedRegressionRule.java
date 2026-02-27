@@ -9,7 +9,7 @@ import org.springframework.stereotype.Component;
 import java.util.Optional;
 
 @Component
-@Order(2)
+@Order(4)
 public class RepeatedRegressionRule implements DecisionRule {
 
     @Override

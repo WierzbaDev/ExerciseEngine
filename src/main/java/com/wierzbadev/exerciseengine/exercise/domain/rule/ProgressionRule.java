@@ -9,7 +9,7 @@ import org.springframework.stereotype.Component;
 import java.util.Optional;
 
 @Component
-@Order(4)
+@Order(6)
 public class ProgressionRule implements DecisionRule {
     @Override
     public Optional<ProgressionDecision> evaluate(DecisionContext ctx) {
