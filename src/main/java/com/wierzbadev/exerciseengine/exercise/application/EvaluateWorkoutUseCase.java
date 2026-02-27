@@ -9,6 +9,9 @@ import com.wierzbadev.exerciseengine.exercise.domain.valueobject.Rpe;
 import com.wierzbadev.exerciseengine.exercise.domain.valueobject.Weight;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Isolation;
+import org.springframework.transaction.annotation.Propagation;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
@@ -20,6 +23,7 @@ public class EvaluateWorkoutUseCase {
     private final WorkoutEvaluation workoutEvaluation;
     private final ExerciseSessionRepository sessionRepository;
 
+    @Transactional(isolation = Isolation.READ_COMMITTED, propagation = Propagation.REQUIRED)
     public ProgressionDecision execute(
             Long userId,
             Long exerciseId,
@@ -32,20 +36,22 @@ public class EvaluateWorkoutUseCase {
 
         ExerciseSession currentSession = buildSession(exerciseId, setInputs);
 
-        List<ExerciseSession> lastSessions =
+        sessionRepository.save(currentSession);
+
+        List<ExerciseSession> history =
                 sessionRepository.findLastSessions(exerciseId, 5);
 
-        ExerciseHistory history = new ExerciseHistory(
-                exerciseId, lastSessions);
+        ExerciseHistory exerciseHistory = new ExerciseHistory(
+                exerciseId, history);
 
-        WorkoutContext context = buildWorkoutContext(currentSession, history);
+        WorkoutContext context = buildWorkoutContext(currentSession, exerciseHistory);
 
         ProgressionDecision decision =
                 workoutEvaluation.evaluate(
                         plan,
                         exercise,
                         currentSession,
-                        history,
+                        exerciseHistory,
                         context
                 );
 
@@ -59,13 +65,20 @@ public class EvaluateWorkoutUseCase {
             List<SetInput> inputs
     ) {
         List<ExerciseSet> sets = inputs.stream()
-                .map(s -> new ExerciseSet(
-                        new Weight(s.weight()),
-                        new Reps(s.reps()),
-                        new Rpe(s.rpe()),
-                        s.failed(),
-                        FailureType.valueOf(s.failureType()) //FIXME NPE
-                ))
+                .map(s -> {
+                    FailureType type =
+                            s.failureType() == null
+                                ? FailureType.NONE
+                                : FailureType.valueOf(s.failureType().toUpperCase());
+
+                    return new ExerciseSet(
+                            new Weight(s.weight()),
+                            new Reps(s.reps()),
+                            new Rpe(s.rpe()),
+                            s.failed(),
+                            type
+                    );
+                })
                 .toList();
 
         return new ExerciseSession(

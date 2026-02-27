@@ -19,6 +19,7 @@ public class WorkoutEvaluation {
         WorkoutContext workoutContext
     ) {
         DecisionContext context = new DecisionContext(
+                exercise,
                 currentSession,
                 history,
                 workoutContext

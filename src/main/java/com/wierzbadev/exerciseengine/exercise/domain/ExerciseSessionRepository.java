@@ -7,4 +7,6 @@ public interface ExerciseSessionRepository {
             Long exerciseId,
             int limit
     );
+
+    void save(ExerciseSession session);
 }

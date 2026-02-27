@@ -3,14 +3,24 @@ package com.wierzbadev.exerciseengine.exercise.domain.rule;
 import com.wierzbadev.exerciseengine.exercise.domain.decision.DecisionContext;
 import com.wierzbadev.exerciseengine.exercise.domain.decision.DecisionRule;
 import com.wierzbadev.exerciseengine.exercise.domain.decision.ProgressionDecision;
+import org.springframework.core.annotation.Order;
+import org.springframework.stereotype.Component;
 
 import java.util.Optional;
 
+@Component
+@Order(4)
 public class ProgressionRule implements DecisionRule {
     @Override
     public Optional<ProgressionDecision> evaluate(DecisionContext ctx) {
 
-        if (ctx.currentSession().isComfortable(8.0)) {
+        boolean completedPlannedLoad =
+                ctx.currentSession().sets().stream()
+                        .allMatch(s ->
+                                s.weight().getWeight() >=
+                                ctx.exercise().getLoad().getWeight());
+
+        if (completedPlannedLoad && ctx.currentSession().isComfortable(8.0)) {
             return Optional.of(ProgressionDecision.INCREASE);
         }
 
