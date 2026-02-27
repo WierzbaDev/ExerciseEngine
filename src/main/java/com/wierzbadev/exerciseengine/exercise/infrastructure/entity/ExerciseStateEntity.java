@@ -11,8 +11,8 @@ import lombok.Setter;
 @NoArgsConstructor
 @AllArgsConstructor
 @Entity
-@Table(name = "exercises")
-public class ExerciseEntity {
+@Table(name = "exercise_states")
+public class ExerciseStateEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -20,8 +20,8 @@ public class ExerciseEntity {
 
     private String name;
 
-    private double load;
-    private int reps;
+    private double currentLoad;
+    private int currentReps;
 
     private double incrementWeight;
     private int repsIncrement;

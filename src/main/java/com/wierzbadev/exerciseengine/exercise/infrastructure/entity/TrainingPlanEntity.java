@@ -21,9 +21,12 @@ public class TrainingPlanEntity {
 
     private Long userId;
 
+    private int currentWeek;
+    private int blockLength;
+
     @OneToMany(
             mappedBy = "trainingPlan",
             cascade = CascadeType.ALL
     )
-    private List<ExerciseEntity> exercises = new ArrayList<>();
+    private List<ExerciseStateEntity> exercises = new ArrayList<>();
 }

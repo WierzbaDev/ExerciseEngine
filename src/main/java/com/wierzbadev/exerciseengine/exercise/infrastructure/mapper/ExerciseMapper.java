@@ -4,7 +4,7 @@ import com.wierzbadev.exerciseengine.exercise.domain.Exercise;
 import com.wierzbadev.exerciseengine.exercise.domain.valueobject.ExerciseName;
 import com.wierzbadev.exerciseengine.exercise.domain.valueobject.Reps;
 import com.wierzbadev.exerciseengine.exercise.domain.valueobject.Weight;
-import com.wierzbadev.exerciseengine.exercise.infrastructure.entity.ExerciseEntity;
+import com.wierzbadev.exerciseengine.exercise.infrastructure.entity.ExerciseStateEntity;
 import com.wierzbadev.exerciseengine.exercise.infrastructure.entity.TrainingPlanEntity;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
@@ -15,12 +15,12 @@ public class ExerciseMapper {
 
     private final ProgressionMapper mapper;
 
-    public Exercise toDomain(ExerciseEntity e) {
+    public Exercise toDomain(ExerciseStateEntity e) {
         return new Exercise(
                 e.getId(),
                 new ExerciseName(e.getName()),
-                new Weight(e.getLoad()),
-                new Reps(e.getReps()),
+                new Weight(e.getCurrentLoad()),
+                new Reps(e.getCurrentReps()),
                 mapper.toDomain(e.getProgressionType()),
                 new Weight(e.getIncrementWeight()),
                 new Reps(e.getRepsIncrement()),
@@ -29,14 +29,14 @@ public class ExerciseMapper {
         );
     }
 
-    public ExerciseEntity toEntity(Exercise e, TrainingPlanEntity parent) {
+    public ExerciseStateEntity toEntity(Exercise e, TrainingPlanEntity parent) {
 
-        ExerciseEntity entity = new ExerciseEntity();
+        ExerciseStateEntity entity = new ExerciseStateEntity();
 
         entity.setId(e.getId());
         entity.setName(e.getName().name());
-        entity.setLoad(e.getLoad().getWeight());
-        entity.setReps(e.getReps().getReps());
+        entity.setCurrentLoad(e.getLoad().getWeight());
+        entity.setCurrentReps(e.getReps().getReps());
         entity.setIncrementWeight(e.getIncrementLoad().getWeight());
         entity.setRepsIncrement(e.getRepsIncrement().getReps());
         entity.setRepRangeMin(e.getRepRangeMin().getReps());

@@ -2,7 +2,7 @@ package com.wierzbadev.exerciseengine.exercise.infrastructure.config;
 
 import com.wierzbadev.exerciseengine.exercise.domain.TrainingPlan;
 import com.wierzbadev.exerciseengine.exercise.domain.TrainingPlanRepository;
-import com.wierzbadev.exerciseengine.exercise.infrastructure.entity.ExerciseEntity;
+import com.wierzbadev.exerciseengine.exercise.infrastructure.entity.ExerciseStateEntity;
 import com.wierzbadev.exerciseengine.exercise.infrastructure.entity.TrainingPlanEntity;
 import com.wierzbadev.exerciseengine.exercise.infrastructure.mapper.TrainingPlanMapper;
 import lombok.RequiredArgsConstructor;
@@ -23,10 +23,10 @@ public class DevDataInitializer implements CommandLineRunner {
         TrainingPlanEntity plan = new TrainingPlanEntity();
         plan.setUserId(1L);
 
-        ExerciseEntity bench = new ExerciseEntity();
+        ExerciseStateEntity bench = new ExerciseStateEntity();
         bench.setName("Bench Press");
-        bench.setLoad(100);
-        bench.setReps(5);
+        bench.setCurrentLoad(100);
+        bench.setCurrentReps(5);
         bench.setIncrementWeight(2.5);
         bench.setRepsIncrement(1);
         bench.setRepRangeMin(5);
