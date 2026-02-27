@@ -1,11 +1,12 @@
 package com.wierzbadev.exerciseengine.training.domain.rule;
 
-import com.wierzbadev.exerciseengine.training.domain.ExerciseSession;
-import com.wierzbadev.exerciseengine.training.domain.ExerciseSet;
-import com.wierzbadev.exerciseengine.training.domain.FailureType;
+import com.wierzbadev.exerciseengine.training.domain.progression.rule.SafetyRule;
+import com.wierzbadev.exerciseengine.training.domain.session.ExerciseSession;
+import com.wierzbadev.exerciseengine.training.domain.session.ExerciseSet;
+import com.wierzbadev.exerciseengine.training.domain.shared.FailureType;
 import com.wierzbadev.exerciseengine.training.domain.decision.DecisionContext;
 import com.wierzbadev.exerciseengine.training.domain.decision.ProgressionDecision;
-import com.wierzbadev.exerciseengine.training.domain.valueobject.Rpe;
+import com.wierzbadev.exerciseengine.training.domain.shared.valueobject.Rpe;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;

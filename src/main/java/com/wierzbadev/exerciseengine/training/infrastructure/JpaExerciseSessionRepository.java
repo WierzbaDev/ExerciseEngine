@@ -1,7 +1,7 @@
 package com.wierzbadev.exerciseengine.training.infrastructure;
 
-import com.wierzbadev.exerciseengine.training.domain.ExerciseSession;
-import com.wierzbadev.exerciseengine.training.domain.ExerciseSessionRepository;
+import com.wierzbadev.exerciseengine.training.domain.session.ExerciseSession;
+import com.wierzbadev.exerciseengine.training.domain.session.ExerciseSessionRepository;
 import com.wierzbadev.exerciseengine.training.infrastructure.entity.ExerciseSessionEntity;
 import com.wierzbadev.exerciseengine.training.infrastructure.mapper.ExerciseSessionMapper;
 import lombok.RequiredArgsConstructor;

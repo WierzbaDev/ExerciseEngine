@@ -1,7 +1,7 @@
 package com.wierzbadev.exerciseengine.training.infrastructure.mapper;
 
-import com.wierzbadev.exerciseengine.training.domain.Exercise;
-import com.wierzbadev.exerciseengine.training.domain.TrainingPlan;
+import com.wierzbadev.exerciseengine.training.domain.plan.Exercise;
+import com.wierzbadev.exerciseengine.training.domain.plan.TrainingPlan;
 import com.wierzbadev.exerciseengine.training.infrastructure.entity.ExerciseStateEntity;
 import com.wierzbadev.exerciseengine.training.infrastructure.entity.TrainingPlanEntity;
 import lombok.RequiredArgsConstructor;

@@ -1,9 +1,9 @@
 package com.wierzbadev.exerciseengine.training.domain.decision;
 
-import com.wierzbadev.exerciseengine.training.domain.Exercise;
-import com.wierzbadev.exerciseengine.training.domain.ExerciseHistory;
-import com.wierzbadev.exerciseengine.training.domain.ExerciseSession;
-import com.wierzbadev.exerciseengine.training.domain.WorkoutContext;
+import com.wierzbadev.exerciseengine.training.domain.plan.Exercise;
+import com.wierzbadev.exerciseengine.training.domain.session.ExerciseHistory;
+import com.wierzbadev.exerciseengine.training.domain.session.ExerciseSession;
+import com.wierzbadev.exerciseengine.training.domain.shared.WorkoutContext;
 
 public record DecisionContext(
         Exercise exercise,

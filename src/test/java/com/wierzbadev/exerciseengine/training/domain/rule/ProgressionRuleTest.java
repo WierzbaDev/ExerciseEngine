@@ -1,6 +1,6 @@
 package com.wierzbadev.exerciseengine.training.domain.rule;
 
-import com.wierzbadev.exerciseengine.training.domain.ProgressionEngine;
+import com.wierzbadev.exerciseengine.training.domain.progression.ProgressionEngine;
 import com.wierzbadev.exerciseengine.training.domain.decision.DecisionRule;
 import com.wierzbadev.exerciseengine.training.domain.decision.ProgressionDecision;
 import org.junit.jupiter.api.Test;

@@ -1,9 +1,9 @@
 package com.wierzbadev.exerciseengine.training.infrastructure.mapper;
 
-import com.wierzbadev.exerciseengine.training.domain.progression.DoubleProgression;
-import com.wierzbadev.exerciseengine.training.domain.progression.LoadProgression;
-import com.wierzbadev.exerciseengine.training.domain.progression.Progression;
-import com.wierzbadev.exerciseengine.training.domain.progression.RepsProgression;
+import com.wierzbadev.exerciseengine.training.domain.progression.progression.DoubleProgression;
+import com.wierzbadev.exerciseengine.training.domain.progression.progression.LoadProgression;
+import com.wierzbadev.exerciseengine.training.domain.progression.progression.Progression;
+import com.wierzbadev.exerciseengine.training.domain.progression.progression.RepsProgression;
 import org.springframework.stereotype.Component;
 
 @Component

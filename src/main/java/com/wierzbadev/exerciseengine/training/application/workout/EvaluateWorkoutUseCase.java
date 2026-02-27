@@ -1,12 +1,20 @@
 package com.wierzbadev.exerciseengine.training.application.workout;
 
 import com.wierzbadev.exerciseengine.training.WorkoutEvaluation;
-import com.wierzbadev.exerciseengine.training.domain.*;
 import com.wierzbadev.exerciseengine.training.domain.decision.ProgressionDecision;
-import com.wierzbadev.exerciseengine.training.domain.valueobject.RegressionRatio;
-import com.wierzbadev.exerciseengine.training.domain.valueobject.Reps;
-import com.wierzbadev.exerciseengine.training.domain.valueobject.Rpe;
-import com.wierzbadev.exerciseengine.training.domain.valueobject.Weight;
+import com.wierzbadev.exerciseengine.training.domain.plan.Exercise;
+import com.wierzbadev.exerciseengine.training.domain.plan.TrainingPlan;
+import com.wierzbadev.exerciseengine.training.domain.plan.TrainingPlanRepository;
+import com.wierzbadev.exerciseengine.training.domain.session.ExerciseHistory;
+import com.wierzbadev.exerciseengine.training.domain.session.ExerciseSession;
+import com.wierzbadev.exerciseengine.training.domain.session.ExerciseSessionRepository;
+import com.wierzbadev.exerciseengine.training.domain.session.ExerciseSet;
+import com.wierzbadev.exerciseengine.training.domain.shared.FailureType;
+import com.wierzbadev.exerciseengine.training.domain.shared.WorkoutContext;
+import com.wierzbadev.exerciseengine.training.domain.shared.valueobject.RegressionRatio;
+import com.wierzbadev.exerciseengine.training.domain.shared.valueobject.Reps;
+import com.wierzbadev.exerciseengine.training.domain.shared.valueobject.Rpe;
+import com.wierzbadev.exerciseengine.training.domain.shared.valueobject.Weight;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Isolation;

@@ -1,6 +1,6 @@
 package com.wierzbadev.exerciseengine.training.infrastructure.entity;
 
-import com.wierzbadev.exerciseengine.training.domain.FailureType;
+import com.wierzbadev.exerciseengine.training.domain.shared.FailureType;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;

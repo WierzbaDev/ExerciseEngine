@@ -1,14 +1,14 @@
-package com.wierzbadev.exerciseengine.training.domain;
+package com.wierzbadev.exerciseengine.training.domain.plan;
 
-import com.wierzbadev.exerciseengine.training.domain.progression.Progression;
-import com.wierzbadev.exerciseengine.training.domain.valueobject.ExerciseName;
-import com.wierzbadev.exerciseengine.training.domain.valueobject.Reps;
-import com.wierzbadev.exerciseengine.training.domain.valueobject.Weight;
+import com.wierzbadev.exerciseengine.training.domain.progression.progression.Progression;
+import com.wierzbadev.exerciseengine.training.domain.shared.valueobject.ExerciseName;
+import com.wierzbadev.exerciseengine.training.domain.shared.valueobject.Reps;
+import com.wierzbadev.exerciseengine.training.domain.shared.valueobject.Weight;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 
 @Getter
-@AllArgsConstructor
+@AllArgsConstructor //TODO change to 'PlanExercise'
 public class Exercise {
     private final Long id;
 

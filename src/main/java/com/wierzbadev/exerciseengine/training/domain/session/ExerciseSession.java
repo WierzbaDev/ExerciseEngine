@@ -1,4 +1,4 @@
-package com.wierzbadev.exerciseengine.training.domain;
+package com.wierzbadev.exerciseengine.training.domain.session;
 
 import java.util.List;
 

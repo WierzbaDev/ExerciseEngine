@@ -1,4 +1,4 @@
-package com.wierzbadev.exerciseengine.training.domain.valueobject;
+package com.wierzbadev.exerciseengine.training.domain.shared.valueobject;
 
 public record RegressionRatio(double value) {
     public RegressionRatio {

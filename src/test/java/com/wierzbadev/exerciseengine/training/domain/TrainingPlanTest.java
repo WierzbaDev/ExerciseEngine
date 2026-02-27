@@ -1,13 +1,15 @@
 package com.wierzbadev.exerciseengine.training.domain;
 
 import com.wierzbadev.exerciseengine.training.domain.decision.ProgressionDecision;
-import com.wierzbadev.exerciseengine.training.domain.progression.DoubleProgression;
-import com.wierzbadev.exerciseengine.training.domain.progression.LoadProgression;
-import com.wierzbadev.exerciseengine.training.domain.progression.Progression;
-import com.wierzbadev.exerciseengine.training.domain.progression.RepsProgression;
-import com.wierzbadev.exerciseengine.training.domain.valueobject.ExerciseName;
-import com.wierzbadev.exerciseengine.training.domain.valueobject.Reps;
-import com.wierzbadev.exerciseengine.training.domain.valueobject.Weight;
+import com.wierzbadev.exerciseengine.training.domain.plan.Exercise;
+import com.wierzbadev.exerciseengine.training.domain.plan.TrainingPlan;
+import com.wierzbadev.exerciseengine.training.domain.progression.progression.DoubleProgression;
+import com.wierzbadev.exerciseengine.training.domain.progression.progression.LoadProgression;
+import com.wierzbadev.exerciseengine.training.domain.progression.progression.Progression;
+import com.wierzbadev.exerciseengine.training.domain.progression.progression.RepsProgression;
+import com.wierzbadev.exerciseengine.training.domain.shared.valueobject.ExerciseName;
+import com.wierzbadev.exerciseengine.training.domain.shared.valueobject.Reps;
+import com.wierzbadev.exerciseengine.training.domain.shared.valueobject.Weight;
 import org.junit.jupiter.api.DynamicTest;
 import org.junit.jupiter.api.TestFactory;
 

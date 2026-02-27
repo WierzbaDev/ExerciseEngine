@@ -1,4 +1,4 @@
-package com.wierzbadev.exerciseengine.training.domain;
+package com.wierzbadev.exerciseengine.training.domain.progression;
 
 import com.wierzbadev.exerciseengine.training.domain.decision.DecisionContext;
 import com.wierzbadev.exerciseengine.training.domain.decision.DecisionRule;

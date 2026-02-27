@@ -1,8 +1,9 @@
-package com.wierzbadev.exerciseengine.training.domain;
+package com.wierzbadev.exerciseengine.training.domain.session;
 
-import com.wierzbadev.exerciseengine.training.domain.valueobject.Reps;
-import com.wierzbadev.exerciseengine.training.domain.valueobject.Rpe;
-import com.wierzbadev.exerciseengine.training.domain.valueobject.Weight;
+import com.wierzbadev.exerciseengine.training.domain.shared.FailureType;
+import com.wierzbadev.exerciseengine.training.domain.shared.valueobject.Reps;
+import com.wierzbadev.exerciseengine.training.domain.shared.valueobject.Rpe;
+import com.wierzbadev.exerciseengine.training.domain.shared.valueobject.Weight;
 
 public record ExerciseSet(
         Weight weight,

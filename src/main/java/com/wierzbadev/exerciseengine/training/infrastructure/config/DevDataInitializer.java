@@ -1,7 +1,7 @@
 package com.wierzbadev.exerciseengine.training.infrastructure.config;
 
-import com.wierzbadev.exerciseengine.training.domain.TrainingPlan;
-import com.wierzbadev.exerciseengine.training.domain.TrainingPlanRepository;
+import com.wierzbadev.exerciseengine.training.domain.plan.TrainingPlan;
+import com.wierzbadev.exerciseengine.training.domain.plan.TrainingPlanRepository;
 import com.wierzbadev.exerciseengine.training.infrastructure.entity.ExerciseStateEntity;
 import com.wierzbadev.exerciseengine.training.infrastructure.entity.TrainingPlanEntity;
 import com.wierzbadev.exerciseengine.training.infrastructure.mapper.TrainingPlanMapper;

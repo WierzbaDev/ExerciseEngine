@@ -1,10 +1,10 @@
 package com.wierzbadev.exerciseengine.training.infrastructure.mapper;
 
-import com.wierzbadev.exerciseengine.training.domain.ExerciseSession;
-import com.wierzbadev.exerciseengine.training.domain.ExerciseSet;
-import com.wierzbadev.exerciseengine.training.domain.valueobject.Reps;
-import com.wierzbadev.exerciseengine.training.domain.valueobject.Rpe;
-import com.wierzbadev.exerciseengine.training.domain.valueobject.Weight;
+import com.wierzbadev.exerciseengine.training.domain.session.ExerciseSession;
+import com.wierzbadev.exerciseengine.training.domain.session.ExerciseSet;
+import com.wierzbadev.exerciseengine.training.domain.shared.valueobject.Reps;
+import com.wierzbadev.exerciseengine.training.domain.shared.valueobject.Rpe;
+import com.wierzbadev.exerciseengine.training.domain.shared.valueobject.Weight;
 import com.wierzbadev.exerciseengine.training.infrastructure.entity.ExerciseSessionEntity;
 import com.wierzbadev.exerciseengine.training.infrastructure.entity.ExerciseSetEntity;
 import org.springframework.stereotype.Component;

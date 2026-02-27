@@ -1,6 +1,10 @@
 package com.wierzbadev.exerciseengine.training.domain;
 
-import com.wierzbadev.exerciseengine.training.domain.valueobject.Rpe;
+import com.wierzbadev.exerciseengine.training.domain.session.ExerciseHistory;
+import com.wierzbadev.exerciseengine.training.domain.session.ExerciseSession;
+import com.wierzbadev.exerciseengine.training.domain.session.ExerciseSet;
+import com.wierzbadev.exerciseengine.training.domain.shared.FailureType;
+import com.wierzbadev.exerciseengine.training.domain.shared.valueobject.Rpe;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;

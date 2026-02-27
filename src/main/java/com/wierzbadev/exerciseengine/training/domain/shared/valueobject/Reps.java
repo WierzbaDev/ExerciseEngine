@@ -1,4 +1,4 @@
-package com.wierzbadev.exerciseengine.training.domain.valueobject;
+package com.wierzbadev.exerciseengine.training.domain.shared.valueobject;
 
 import lombok.Getter;
 

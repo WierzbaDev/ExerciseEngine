@@ -1,9 +1,9 @@
 package com.wierzbadev.exerciseengine.training.infrastructure.mapper;
 
-import com.wierzbadev.exerciseengine.training.domain.Exercise;
-import com.wierzbadev.exerciseengine.training.domain.valueobject.ExerciseName;
-import com.wierzbadev.exerciseengine.training.domain.valueobject.Reps;
-import com.wierzbadev.exerciseengine.training.domain.valueobject.Weight;
+import com.wierzbadev.exerciseengine.training.domain.plan.Exercise;
+import com.wierzbadev.exerciseengine.training.domain.shared.valueobject.ExerciseName;
+import com.wierzbadev.exerciseengine.training.domain.shared.valueobject.Reps;
+import com.wierzbadev.exerciseengine.training.domain.shared.valueobject.Weight;
 import com.wierzbadev.exerciseengine.training.infrastructure.entity.ExerciseStateEntity;
 import com.wierzbadev.exerciseengine.training.infrastructure.entity.TrainingPlanEntity;
 import lombok.RequiredArgsConstructor;

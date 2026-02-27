@@ -1,7 +1,7 @@
-package com.wierzbadev.exerciseengine.training.domain;
+package com.wierzbadev.exerciseengine.training.domain.shared;
 
-import com.wierzbadev.exerciseengine.training.domain.valueobject.RegressionRatio;
-import com.wierzbadev.exerciseengine.training.domain.valueobject.Rpe;
+import com.wierzbadev.exerciseengine.training.domain.shared.valueobject.RegressionRatio;
+import com.wierzbadev.exerciseengine.training.domain.shared.valueobject.Rpe;
 
 public record WorkoutContext(
         int weekInBlock,

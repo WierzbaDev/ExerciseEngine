@@ -1,6 +1,6 @@
-package com.wierzbadev.exerciseengine.training.domain.rule;
+package com.wierzbadev.exerciseengine.training.domain.progression.rule;
 
-import com.wierzbadev.exerciseengine.training.domain.ExerciseSession;
+import com.wierzbadev.exerciseengine.training.domain.session.ExerciseSession;
 import com.wierzbadev.exerciseengine.training.domain.decision.DecisionContext;
 import com.wierzbadev.exerciseengine.training.domain.decision.DecisionRule;
 import com.wierzbadev.exerciseengine.training.domain.decision.ProgressionDecision;

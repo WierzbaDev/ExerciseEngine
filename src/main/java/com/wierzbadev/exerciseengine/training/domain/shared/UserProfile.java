@@ -1,4 +1,4 @@
-package com.wierzbadev.exerciseengine.training.domain;
+package com.wierzbadev.exerciseengine.training.domain.shared;
 
 public record UserProfile(
         int trainingExperienceYears,
