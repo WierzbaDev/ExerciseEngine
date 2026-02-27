@@ -1,7 +1,7 @@
 package com.wierzbadev.exerciseengine.service.decision;
 
-import com.wierzbadev.exerciseengine.exercise.domain.decision.DecisionContext;
-import com.wierzbadev.exerciseengine.exercise.domain.decision.ProgressionDecision;
+import com.wierzbadev.exerciseengine.training.domain.decision.DecisionContext;
+import com.wierzbadev.exerciseengine.training.domain.decision.ProgressionDecision;
 import com.wierzbadev.exerciseengine.service.DecisionRule;
 import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;

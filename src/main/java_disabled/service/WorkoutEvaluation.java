@@ -1,7 +1,7 @@
 package com.wierzbadev.exerciseengine.service;
 
-import com.wierzbadev.exerciseengine.exercise.domain.decision.DecisionContext;
-import com.wierzbadev.exerciseengine.exercise.domain.TrainingPlan;
+import com.wierzbadev.exerciseengine.training.domain.decision.DecisionContext;
+import com.wierzbadev.exerciseengine.training.domain.TrainingPlan;
 import com.wierzbadev.exerciseengine.model.*;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;

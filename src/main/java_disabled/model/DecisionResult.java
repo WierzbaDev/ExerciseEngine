@@ -1,6 +1,6 @@
 package com.wierzbadev.exerciseengine.model;
 
-import com.wierzbadev.exerciseengine.exercise.domain.decision.ProgressionDecision;
+import com.wierzbadev.exerciseengine.training.domain.decision.ProgressionDecision;
 
 public record DecisionResult(
         ProgressionDecision decision,

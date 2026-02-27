@@ -1,8 +1,8 @@
 package com.wierzbadev.exerciseengine.service;
 
 import com.wierzbadev.exerciseengine.model.Exercise;
-import com.wierzbadev.exerciseengine.exercise.domain.decision.ProgressionDecision;
-import com.wierzbadev.exerciseengine.exercise.domain.TrainingPlan;
+import com.wierzbadev.exerciseengine.training.domain.decision.ProgressionDecision;
+import com.wierzbadev.exerciseengine.training.domain.TrainingPlan;
 
 public interface ProgressionApplier {
     boolean supports(ProgressionDecision decision);

@@ -1,8 +1,8 @@
 package com.wierzbadev.exerciseengine.service;
 
-import com.wierzbadev.exerciseengine.exercise.domain.decision.DecisionContext;
+import com.wierzbadev.exerciseengine.training.domain.decision.DecisionContext;
 import com.wierzbadev.exerciseengine.model.DecisionResult;
-import com.wierzbadev.exerciseengine.exercise.domain.decision.ProgressionDecision;
+import com.wierzbadev.exerciseengine.training.domain.decision.ProgressionDecision;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 

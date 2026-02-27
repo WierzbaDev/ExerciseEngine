@@ -1,8 +1,8 @@
 package com.wierzbadev.exerciseengine.service.progression;
 
 import com.wierzbadev.exerciseengine.model.Exercise;
-import com.wierzbadev.exerciseengine.exercise.domain.decision.ProgressionDecision;
-import com.wierzbadev.exerciseengine.exercise.domain.TrainingPlan;
+import com.wierzbadev.exerciseengine.training.domain.decision.ProgressionDecision;
+import com.wierzbadev.exerciseengine.training.domain.TrainingPlan;
 import com.wierzbadev.exerciseengine.service.ProgressionApplier;
 import org.springframework.stereotype.Component;
 

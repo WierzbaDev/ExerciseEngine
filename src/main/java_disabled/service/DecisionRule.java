@@ -1,7 +1,7 @@
 package com.wierzbadev.exerciseengine.service;
 
-import com.wierzbadev.exerciseengine.exercise.domain.decision.DecisionContext;
-import com.wierzbadev.exerciseengine.exercise.domain.decision.ProgressionDecision;
+import com.wierzbadev.exerciseengine.training.domain.decision.DecisionContext;
+import com.wierzbadev.exerciseengine.training.domain.decision.ProgressionDecision;
 
 public interface DecisionRule {
     boolean matches(DecisionContext ctx);

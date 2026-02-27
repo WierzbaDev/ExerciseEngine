@@ -1,6 +1,6 @@
 package com.wierzbadev.exerciseengine.model;
 
-import com.wierzbadev.exerciseengine.exercise.domain.FailureType;
+import com.wierzbadev.exerciseengine.training.domain.FailureType;
 
 public record ExerciseSet(
         double weight,

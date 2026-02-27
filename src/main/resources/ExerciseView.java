@@ -1,4 +1,4 @@
-package com.wierzbadev.exerciseengine.exercise.application;
+package com.wierzbadev.exerciseengine.training.application;
 
 public record ExerciseView(
         Long id,
