@@ -19,4 +19,9 @@ public class JpaExerciseDefinitionRepository implements ExerciseDefinitionReposi
     public void save(ExerciseDefinition definition) {
         repository.save(mapper.toEntity(definition));
     }
+
+    @Override
+    public boolean existsById(Long id) {
+        return repository.existsById(id);
+    }
 }
