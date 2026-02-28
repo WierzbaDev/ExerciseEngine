@@ -17,9 +17,14 @@ public class TemplateExerciseEntity {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "exercise_definition_id", nullable = false)
+    private ExerciseDefinitionEntity exerciseDefinition;
+
     private int repRangeMin;
     private int repRangeMax;
 
+    @Enumerated(EnumType.STRING)
     private ProgressionType progressionType;
 
     private double increment;

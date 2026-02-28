@@ -10,6 +10,7 @@ import lombok.Getter;
 @AllArgsConstructor
 public class TemplateExercise {
 
+    private final Long id;
     private final Long exerciseDefinitionId;
 
     private Reps repRangeMin;
