@@ -1,0 +1,12 @@
+package com.wierzbadev.exerciseengine.training.application.trainingplan;
+
+import com.wierzbadev.exerciseengine.training.domain.template.valueobject.ProgressionType;
+
+public record CreateTemplateExerciseCommand(
+        Long exerciseDefinitionId,
+        int repMin,
+        int repMax,
+        ProgressionType progressionType,
+        double increment
+) {
+}

@@ -1,0 +1,21 @@
+package com.wierzbadev.exerciseengine.training.infrastructure.persistence.jpa;
+
+import com.wierzbadev.exerciseengine.training.domain.template.PlanTemplate;
+import com.wierzbadev.exerciseengine.training.domain.template.PlanTemplateRepository;
+import com.wierzbadev.exerciseengine.training.infrastructure.persistence.repository.SpringBootPlanTemplateRepository;
+import com.wierzbadev.exerciseengine.training.infrastructure.mapper.PlanTemplateMapper;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Repository;
+
+@Repository
+@RequiredArgsConstructor
+public class JpaPlanTemplateRepository implements PlanTemplateRepository {
+
+    private final SpringBootPlanTemplateRepository repository;
+    private final PlanTemplateMapper mapper;
+
+    @Override
+    public void save(PlanTemplate template) {
+        repository.save(mapper.toEntity(template));
+    }
+}

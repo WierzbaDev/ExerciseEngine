@@ -1,0 +1,23 @@
+package com.wierzbadev.exerciseengine.training.infrastructure.controller;
+
+import com.wierzbadev.exerciseengine.training.application.trainingplan.CreateTrainingPlanCommand;
+import com.wierzbadev.exerciseengine.training.application.trainingplan.CreateTrainingPlanUseCase;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+@RequiredArgsConstructor
+@RequestMapping("/api/v1/plan-templates")
+public class PlanTemplateController {
+
+    private final CreateTrainingPlanUseCase useCase;
+
+    @PostMapping
+    public ResponseEntity<Long> createTrainingPlan(@RequestBody CreateTrainingPlanCommand createTrainingPlanCommand) {
+        return ResponseEntity.ok(useCase.execute(createTrainingPlanCommand));
+    }
+}

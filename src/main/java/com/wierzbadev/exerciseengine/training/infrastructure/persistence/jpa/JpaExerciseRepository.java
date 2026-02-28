@@ -1,7 +1,8 @@
-package com.wierzbadev.exerciseengine.training.infrastructure;
+package com.wierzbadev.exerciseengine.training.infrastructure.persistence.jpa;
 
 import com.wierzbadev.exerciseengine.training.domain.plan.TrainingPlanRepository;
 import com.wierzbadev.exerciseengine.training.domain.plan.TrainingPlan;
+import com.wierzbadev.exerciseengine.training.infrastructure.persistence.repository.SpringJpaTrainingPlan;
 import com.wierzbadev.exerciseengine.training.infrastructure.mapper.TrainingPlanMapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Repository;

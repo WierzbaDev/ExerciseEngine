@@ -1,7 +1,8 @@
-package com.wierzbadev.exerciseengine.training.infrastructure;
+package com.wierzbadev.exerciseengine.training.infrastructure.persistence.jpa;
 
 import com.wierzbadev.exerciseengine.training.domain.session.ExerciseSession;
 import com.wierzbadev.exerciseengine.training.domain.session.ExerciseSessionRepository;
+import com.wierzbadev.exerciseengine.training.infrastructure.persistence.repository.SpringJpaExerciseSessionRepository;
 import com.wierzbadev.exerciseengine.training.infrastructure.entity.ExerciseSessionEntity;
 import com.wierzbadev.exerciseengine.training.infrastructure.mapper.ExerciseSessionMapper;
 import lombok.RequiredArgsConstructor;

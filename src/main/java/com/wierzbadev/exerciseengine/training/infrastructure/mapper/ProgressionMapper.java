@@ -10,7 +10,7 @@ import org.springframework.stereotype.Component;
 public class ProgressionMapper {
 
     public Progression toDomain(String type) {
-        return switch (type) {
+        return switch (type.toUpperCase()) {
             case "LOAD" -> new LoadProgression();
             case "REPS" -> new RepsProgression();
             case "DOUBLE" -> new DoubleProgression();

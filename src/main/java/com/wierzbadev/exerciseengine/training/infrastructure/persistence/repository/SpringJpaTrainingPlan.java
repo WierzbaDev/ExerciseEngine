@@ -1,4 +1,4 @@
-package com.wierzbadev.exerciseengine.training.infrastructure;
+package com.wierzbadev.exerciseengine.training.infrastructure.persistence.repository;
 
 import com.wierzbadev.exerciseengine.training.infrastructure.entity.TrainingPlanEntity;
 import org.springframework.data.jpa.repository.EntityGraph;
