@@ -22,6 +22,7 @@ public class TrainingExceptionHandler {
     public ResponseEntity<?> exerciseDefinitionExceptionHandler(ExerciseDefinitionException ex) {
         return switch (ex.getError()) {
             case PRIMARY_EQUALS_SECONDARY ->  ResponseEntity.badRequest().build();
+            case NOT_FOUND ->   ResponseEntity.notFound().build();
             default -> ResponseEntity.status(422).build();
         };
     }
