@@ -1,0 +1,22 @@
+package com.wierzbadev.exerciseengine.training.infrastructure.persistence.jpa;
+
+import com.wierzbadev.exerciseengine.training.domain.template.ExerciseDefinition;
+import com.wierzbadev.exerciseengine.training.domain.template.ExerciseDefinitionRepository;
+import com.wierzbadev.exerciseengine.training.infrastructure.mapper.ExerciseDefinitionMapper;
+import com.wierzbadev.exerciseengine.training.infrastructure.persistence.repository.SpringJpaExerciseDefinitionRepository;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Repository;
+
+@Repository
+@RequiredArgsConstructor
+public class JpaExerciseDefinitionRepository implements ExerciseDefinitionRepository {
+
+    private final SpringJpaExerciseDefinitionRepository repository;
+    private final ExerciseDefinitionMapper mapper;
+
+
+    @Override
+    public void save(ExerciseDefinition definition) {
+        repository.save(mapper.toEntity(definition));
+    }
+}

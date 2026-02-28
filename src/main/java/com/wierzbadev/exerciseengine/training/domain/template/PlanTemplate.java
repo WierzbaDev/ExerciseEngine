@@ -20,4 +20,8 @@ public class PlanTemplate {
     public void addExercise(TemplateExercise exercise) {
         exercises.add(exercise);
     }
+
+    public List<TemplateExercise> getExercises() {
+        return List.copyOf(exercises);
+    }
 }
