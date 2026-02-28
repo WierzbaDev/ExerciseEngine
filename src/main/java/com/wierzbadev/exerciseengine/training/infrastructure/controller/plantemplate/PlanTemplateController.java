@@ -1,4 +1,4 @@
-package com.wierzbadev.exerciseengine.training.infrastructure.controller;
+package com.wierzbadev.exerciseengine.training.infrastructure.controller.plantemplate;
 
 import com.wierzbadev.exerciseengine.training.application.trainingplan.CreateTrainingPlanCommand;
 import com.wierzbadev.exerciseengine.training.application.trainingplan.CreateTrainingPlanUseCase;
