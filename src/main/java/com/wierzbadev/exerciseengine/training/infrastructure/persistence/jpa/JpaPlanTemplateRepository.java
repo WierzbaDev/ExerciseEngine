@@ -19,8 +19,9 @@ public class JpaPlanTemplateRepository implements PlanTemplateRepository {
     private final PlanTemplateMapper mapper;
 
     @Override
-    public void save(PlanTemplate template) {
-        repository.save(mapper.toEntity(template));
+    public PlanTemplate save(PlanTemplate template) {
+        var entity = repository.save(mapper.toEntity(template));
+        return mapper.toDomain(entity);
     }
 
     @Override

@@ -52,8 +52,8 @@ public class JpaExerciseRepository implements TrainingPlanRepository {
                         )
                 );
 
-        entityManager.persist(entity);
+        var saved = entityManager.merge(entity);
 
-        return trainingPlanMapper.toDomain(entity);
+        return trainingPlanMapper.toDomain(saved);
     }
 }

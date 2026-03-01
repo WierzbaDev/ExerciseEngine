@@ -1,7 +1,7 @@
 package com.wierzbadev.exerciseengine.training.infrastructure.controller;
 
+import com.wierzbadev.exerciseengine.training.application.trainingplan.view.TrainingPlanView;
 import com.wierzbadev.exerciseengine.training.application.workout.GetTrainingPlanUseCase;
-import com.wierzbadev.exerciseengine.training.application.workout.TrainingPlanView;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;

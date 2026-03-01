@@ -1,6 +1,6 @@
 package com.wierzbadev.exerciseengine.training.infrastructure.controller.plantemplate;
 
-import com.wierzbadev.exerciseengine.training.application.trainingplan.CreateTrainingPlanCommand;
+import com.wierzbadev.exerciseengine.training.application.trainingplan.command.CreateTrainingPlanCommand;
 import com.wierzbadev.exerciseengine.training.application.trainingplan.CreateTrainingPlanUseCase;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;

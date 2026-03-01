@@ -1,5 +1,7 @@
 package com.wierzbadev.exerciseengine.training.application.trainingplan;
 
+import com.wierzbadev.exerciseengine.training.application.trainingplan.command.CreateTemplateExerciseCommand;
+import com.wierzbadev.exerciseengine.training.application.trainingplan.command.CreateTrainingPlanCommand;
 import com.wierzbadev.exerciseengine.training.domain.exceptions.definition.ExerciseDefinitionError;
 import com.wierzbadev.exerciseengine.training.domain.exceptions.definition.ExerciseDefinitionException;
 import com.wierzbadev.exerciseengine.training.domain.progression.progression.Progression;

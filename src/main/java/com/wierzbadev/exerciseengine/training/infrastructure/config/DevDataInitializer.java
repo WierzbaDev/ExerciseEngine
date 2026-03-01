@@ -2,42 +2,74 @@ package com.wierzbadev.exerciseengine.training.infrastructure.config;
 
 import com.wierzbadev.exerciseengine.training.domain.plan.TrainingPlan;
 import com.wierzbadev.exerciseengine.training.domain.plan.TrainingPlanRepository;
-import com.wierzbadev.exerciseengine.training.infrastructure.entity.ExerciseStateEntity;
-import com.wierzbadev.exerciseengine.training.infrastructure.entity.TrainingPlanEntity;
-import com.wierzbadev.exerciseengine.training.infrastructure.mapper.TrainingPlanMapper;
+import com.wierzbadev.exerciseengine.training.domain.progression.progression.ProgressionFactory;
+import com.wierzbadev.exerciseengine.training.domain.shared.valueobject.ExerciseName;
+import com.wierzbadev.exerciseengine.training.domain.shared.valueobject.Reps;
+import com.wierzbadev.exerciseengine.training.domain.shared.valueobject.Weight;
+import com.wierzbadev.exerciseengine.training.domain.template.*;
+import com.wierzbadev.exerciseengine.training.domain.template.valueobject.*;
 import lombok.RequiredArgsConstructor;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Component;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.util.List;
+import java.util.Set;
 
 @Component
 @Profile("dev")
 @RequiredArgsConstructor
+@Transactional
 public class DevDataInitializer implements CommandLineRunner {
 
+    private final ExerciseDefinitionRepository definitionRepository;
+    private final PlanTemplateRepository templateRepository;
     private final TrainingPlanRepository trainingPlanRepository;
-    private final TrainingPlanMapper mapper;
 
     @Override
-    public void run(String... args) throws Exception {
-        TrainingPlanEntity plan = new TrainingPlanEntity();
-        plan.setUserId(1L);
+    public void run(String... args) {
 
-        ExerciseStateEntity bench = new ExerciseStateEntity();
-        
-        bench.setCurrentLoad(100);
-        bench.setCurrentReps(5);
-        bench.setIncrementWeight(2.5);
-        bench.setRepsIncrement(1);
-        bench.setRepRangeMin(5);
-        bench.setRepRangeMax(8);
-        bench.setProgressionType("LOAD");
+        ExerciseDefinition benchDefinition =
+                ExerciseDefinition.create(
+                        null,
+                        new ExerciseName("Bench Press"),
+                        MuscleGroup.CHEST,
+                        Set.of(MuscleGroup.TRICEPS),
+                        ExerciseType.MAIN_LIFT
+                );
 
-        bench.setTrainingPlan(plan);
-        plan.getExercises().add(bench);
+        benchDefinition = definitionRepository.save(benchDefinition);
 
-        TrainingPlan entity = mapper.toDomain(plan);
 
-        trainingPlanRepository.saveTrainingPlan(entity);
+        PlanTemplate template = PlanTemplate.create(
+                "Beginner Push",
+                TrainingGoal.HYPERTROPHY,
+                ExperienceLevel.BEGINNER,
+                FatigueProfile.LOW,
+                SplitType.UPPER_LOWER,
+                3,
+                45,
+                75,
+                4
+        );
+
+        template.addExercise(
+                new TemplateExercise(
+                        null,
+                        benchDefinition.getId(),
+                        new Reps(5),
+                        new Reps(8),
+                        ProgressionFactory.create(ProgressionType.DOUBLE),
+                        new Weight(2.5)
+                )
+        );
+
+        template = templateRepository.save(template);
+
+        TrainingPlan plan =
+                TrainingPlan.createFromTemplate(1L, template);
+
+        trainingPlanRepository.saveTrainingPlan(plan);
     }
 }
