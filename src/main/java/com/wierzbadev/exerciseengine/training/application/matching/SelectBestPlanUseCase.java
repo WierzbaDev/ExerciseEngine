@@ -1,5 +1,7 @@
 package com.wierzbadev.exerciseengine.training.application.matching;
 
+import com.wierzbadev.exerciseengine.training.domain.exceptions.plan.PlanError;
+import com.wierzbadev.exerciseengine.training.domain.exceptions.plan.PlanException;
 import com.wierzbadev.exerciseengine.training.domain.matching.PlanMatchingService;
 import com.wierzbadev.exerciseengine.training.domain.plan.TrainingPlan;
 import com.wierzbadev.exerciseengine.training.domain.plan.TrainingPlanRepository;
@@ -46,7 +48,7 @@ public class SelectBestPlanUseCase {
                                 .percent()
 
                 ))
-                .orElseThrow(() -> new IllegalArgumentException("No matching template found"));
+                .orElseThrow(() -> new PlanException(PlanError.PLAN_TEMPLATE_NOT_FOUND));
 
         TrainingPlan trainingPlan = TrainingPlan.createFromTemplate(
                 userId,

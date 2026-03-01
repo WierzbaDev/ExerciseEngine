@@ -1,7 +1,15 @@
 package com.wierzbadev.exerciseengine.training.infrastructure.exceptionhandler;
 
 import com.wierzbadev.exerciseengine.training.domain.exceptions.definition.ExerciseDefinitionException;
+import com.wierzbadev.exerciseengine.training.domain.exceptions.exercise.ExerciseException;
+import com.wierzbadev.exerciseengine.training.domain.exceptions.plan.PlanException;
+import com.wierzbadev.exerciseengine.training.domain.exceptions.progression.ProgressionException;
+import com.wierzbadev.exerciseengine.training.domain.exceptions.regression.RegressionException;
+import com.wierzbadev.exerciseengine.training.domain.exceptions.reps.RepsException;
+import com.wierzbadev.exerciseengine.training.domain.exceptions.rpe.RpeException;
+import com.wierzbadev.exerciseengine.training.domain.exceptions.session.SessionException;
 import com.wierzbadev.exerciseengine.training.domain.exceptions.template.PlanTemplateException;
+import com.wierzbadev.exerciseengine.training.domain.exceptions.weight.WeightException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -37,6 +45,134 @@ public class TrainingExceptionHandler {
             case NOT_FOUND -> HttpStatus.NOT_FOUND;
             case PRIMARY_EQUALS_SECONDARY ->  HttpStatus.BAD_REQUEST;
             default -> HttpStatus.BAD_REQUEST;
+        };
+
+        ErrorResponse response = new ErrorResponse(
+                ex.getError().name(),
+                ex.getMessage(),
+                Instant.now()
+        );
+
+        return ResponseEntity.status(status).body(response);
+    }
+
+    @ExceptionHandler(ExerciseException.class)
+    public ResponseEntity<?> exerciseExceptionHandler(ExerciseException ex) {
+
+        HttpStatus status = switch (ex.getError()) {
+            case EXERCISE_NAME_NOT_BLANK ->  HttpStatus.BAD_REQUEST;
+        };
+
+        ErrorResponse response = new ErrorResponse(
+                ex.getError().name(),
+                ex.getMessage(),
+                Instant.now()
+        );
+
+        return ResponseEntity.status(status).body(response);
+    }
+
+    @ExceptionHandler(PlanException.class)
+    public ResponseEntity<?> planExceptionHandler(PlanException ex) {
+
+        HttpStatus status = switch (ex.getError()) {
+            case NO_FOUND_PLAN_FOR_USER, PLAN_TEMPLATE_NOT_FOUND -> HttpStatus.NOT_FOUND;
+            case EXERCISE_ALREADY_EXISTS, EQUIPMENT_ALREADY_EXISTS -> HttpStatus.CONFLICT;
+            default -> HttpStatus.BAD_REQUEST;
+        };
+
+        ErrorResponse response = new ErrorResponse(
+                ex.getError().name(),
+                ex.getMessage(),
+                Instant.now()
+        );
+
+        return ResponseEntity.status(status).body(response);
+    }
+
+    @ExceptionHandler(ProgressionException.class)
+    public ResponseEntity<?> progressionExceptionHandler(ProgressionException ex) {
+
+        HttpStatus status = switch (ex.getError()) {
+            case UNKNOWN_PROGRESSION_TYPE ->  HttpStatus.BAD_REQUEST;
+        };
+
+        ErrorResponse response = new ErrorResponse(
+                ex.getError().name(),
+                ex.getMessage(),
+                Instant.now()
+        );
+
+        return ResponseEntity.status(status).body(response);
+    }
+
+    @ExceptionHandler(RegressionException.class)
+    public ResponseEntity<?> regressionExceptionHandler(RegressionException ex) {
+        HttpStatus status = switch (ex.getError()) {
+            case REGRESSION_RATIO_INVALID_RANGE ->  HttpStatus.BAD_REQUEST;
+        };
+
+        ErrorResponse response = new ErrorResponse(
+                ex.getError().name(),
+                ex.getMessage(),
+                Instant.now()
+        );
+
+        return ResponseEntity.status(status).body(response);
+    }
+
+    @ExceptionHandler(RepsException.class)
+    public ResponseEntity<?> repsExceptionHandler(RepsException ex) {
+        HttpStatus status = switch (ex.getError()) {
+            case NOT_NULL, INVALID_REPS_RANGE ->  HttpStatus.BAD_REQUEST;
+        };
+
+        ErrorResponse response = new ErrorResponse(
+                ex.getError().name(),
+                ex.getMessage(),
+                Instant.now()
+        );
+
+        return ResponseEntity.status(status).body(response);
+    }
+
+    @ExceptionHandler(RpeException.class)
+    public ResponseEntity<?> rpeExceptionHandler(RpeException ex) {
+        HttpStatus status = switch (ex.getError()) {
+            case RPE_INVALID_RANGE ->   HttpStatus.BAD_REQUEST;
+        };
+
+        ErrorResponse response = new ErrorResponse(
+                ex.getError().name(),
+                ex.getMessage(),
+                Instant.now()
+        );
+
+        return ResponseEntity.status(status).body(response);
+    }
+
+    @ExceptionHandler(SessionException.class)
+    public ResponseEntity<?> sessionExceptionHandler(SessionException ex) {
+        HttpStatus status = switch (ex.getError()) {
+            case INVALID_DAYS_RANGE,
+                 CYCLE_LENGTH_TOO_LOW,
+                 INVALID_MINUTES_RANGE,
+                 MIN_MINUTES_HIGH_THAN_MAX ->   HttpStatus.BAD_REQUEST;
+        };
+
+        ErrorResponse response = new ErrorResponse(
+                ex.getError().name(),
+                ex.getMessage(),
+                Instant.now()
+        );
+
+        return ResponseEntity.status(status).body(response);
+    }
+
+    @ExceptionHandler(WeightException.class)
+    public ResponseEntity<?> weightExceptionHandler(WeightException ex) {
+        HttpStatus status = switch (ex.getError()) {
+            case WEIGHT_INVALID_RANGE ->   HttpStatus.BAD_REQUEST;
         };
 
         ErrorResponse response = new ErrorResponse(

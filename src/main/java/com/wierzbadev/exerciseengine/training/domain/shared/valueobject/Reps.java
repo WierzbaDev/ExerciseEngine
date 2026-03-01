@@ -1,5 +1,7 @@
 package com.wierzbadev.exerciseengine.training.domain.shared.valueobject;
 
+import com.wierzbadev.exerciseengine.training.domain.exceptions.reps.RepsError;
+import com.wierzbadev.exerciseengine.training.domain.exceptions.reps.RepsException;
 import lombok.Getter;
 
 @Getter
@@ -9,7 +11,7 @@ public class Reps {
 
     public Reps(int reps) {
         if (reps < 0 || reps > 30) {
-            throw new IllegalArgumentException();
+            throw new RepsException(RepsError.INVALID_REPS_RANGE);
         }
 
         this.reps = reps;
@@ -32,11 +34,11 @@ public class Reps {
 
     private void repsValidator(Reps reps) {
         if (reps == null) {
-            throw new IllegalArgumentException();
+            throw new RepsException(RepsError.NOT_NULL);
         }
 
         if (reps.getReps() < 0 || reps.getReps() > 30) {
-            throw new IllegalArgumentException();
+            throw new RepsException(RepsError.INVALID_REPS_RANGE);
         }
     }
 }
