@@ -18,6 +18,7 @@ public class Exercise {
 
     private Weight load;
     private Reps reps;
+    private final int sets;
     private final Progression progression;
     private final Weight incrementLoad;
     private final Reps repsIncrement;

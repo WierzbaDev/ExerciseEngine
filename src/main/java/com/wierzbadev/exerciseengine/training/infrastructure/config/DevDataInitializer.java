@@ -60,6 +60,7 @@ public class DevDataInitializer implements CommandLineRunner {
                         benchDefinition.getId(),
                         new Reps(5),
                         new Reps(8),
+                        3,
                         ProgressionFactory.create(ProgressionType.DOUBLE),
                         new Weight(2.5)
                 )

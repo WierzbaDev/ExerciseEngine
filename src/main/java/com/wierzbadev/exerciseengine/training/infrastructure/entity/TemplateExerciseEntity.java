@@ -27,6 +27,7 @@ public class TemplateExerciseEntity {
     @Enumerated(EnumType.STRING)
     private ProgressionType progressionType;
 
+    private int sets;
     private double increment;
 
     @ManyToOne(fetch = FetchType.LAZY)

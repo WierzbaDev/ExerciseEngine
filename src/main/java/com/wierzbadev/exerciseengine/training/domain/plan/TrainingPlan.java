@@ -56,6 +56,7 @@ public class TrainingPlan {
                         te.getExerciseDefinitionId(),
                         new Weight(0.0),
                         te.getRepRangeMin(),
+                        te.getSets(),
                         te.getProgression(),
                         te.getIncrement(),
                         new Reps(1),

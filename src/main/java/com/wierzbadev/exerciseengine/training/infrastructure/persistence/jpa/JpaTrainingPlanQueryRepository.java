@@ -25,7 +25,8 @@ public class JpaTrainingPlanQueryRepository implements TrainingPlanQueryReposito
                 es.id,
                 d.name,
                 es.currentLoad,
-                es.currentReps
+                es.currentReps,
+                es.sets
             from ExerciseStateEntity  es
             join es.trainingPlan tp
             join es.exerciseDefinition d
@@ -47,7 +48,8 @@ public class JpaTrainingPlanQueryRepository implements TrainingPlanQueryReposito
                         (Long) r[3],
                         (String) r[4],
                         (Double) r[5],
-                        (Integer) r[6]
+                        (Integer) r[6],
+                        (Integer) r[7]
                 ))
                 .toList();
 

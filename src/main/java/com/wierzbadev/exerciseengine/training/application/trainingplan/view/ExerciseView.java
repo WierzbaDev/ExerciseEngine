@@ -4,6 +4,7 @@ public record ExerciseView(
         Long id,
         String name,
         double currentLoad,
-        int currentReps
+        int currentReps,
+        int sets
 ) {
 }

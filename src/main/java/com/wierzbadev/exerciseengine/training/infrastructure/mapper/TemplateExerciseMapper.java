@@ -28,6 +28,7 @@ public class TemplateExerciseMapper {
                 e.getExerciseDefinition().getId(),
                 new Reps(e.getRepRangeMin()),
                 new Reps(e.getRepRangeMax()),
+                e.getSets(),
                 progression,
                 new Weight(e.getIncrement())
         );
@@ -51,6 +52,7 @@ public class TemplateExerciseMapper {
         entity.setRepRangeMin(d.getRepRangeMin().getReps());
         entity.setRepRangeMax(d.getRepRangeMax().getReps());
         entity.setPlanTemplate(e);
+        entity.setSets(d.getSets());
         entity.setProgressionType(type);
         entity.setIncrement(d.getIncrement().getWeight());
 

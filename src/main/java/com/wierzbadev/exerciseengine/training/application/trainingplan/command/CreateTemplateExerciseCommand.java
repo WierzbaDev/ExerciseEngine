@@ -6,6 +6,7 @@ public record CreateTemplateExerciseCommand(
         Long exerciseDefinitionId,
         int repMin,
         int repMax,
+        int sets,
         ProgressionType progressionType,
         double increment
 ) {

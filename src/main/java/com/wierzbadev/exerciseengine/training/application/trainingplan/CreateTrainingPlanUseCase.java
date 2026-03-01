@@ -61,6 +61,7 @@ public class CreateTrainingPlanUseCase {
                     e.exerciseDefinitionId(),
                     new Reps(e.repMin()),
                     new Reps(e.repMax()),
+                    e.sets(),
                     progression,
                     new Weight(e.increment())
             );

@@ -22,6 +22,7 @@ public class ExerciseMapper {
                 e.getExerciseDefinition().getId(),
                 new Weight(e.getCurrentLoad()),
                 new Reps(e.getCurrentReps()),
+                e.getSets(),
                 mapper.toDomain(e.getProgressionType()),
                 new Weight(e.getIncrementWeight()),
                 new Reps(e.getRepsIncrement()),
@@ -40,6 +41,7 @@ public class ExerciseMapper {
 
         entity.setId(e.getId());
         entity.setExerciseDefinition(definitionEntity);
+        entity.setSets(e.getSets());
         entity.setCurrentLoad(e.getLoad().getWeight());
         entity.setCurrentReps(e.getReps().getReps());
         entity.setIncrementWeight(e.getIncrementLoad().getWeight());

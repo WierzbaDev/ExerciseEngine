@@ -22,6 +22,8 @@ public class ExerciseStateEntity {
     @JoinColumn(name = "exercise_definition_id", nullable = false)
     private ExerciseDefinitionEntity exerciseDefinition;
 
+    private int sets;
+
     private double currentLoad;
     private int currentReps;
 
