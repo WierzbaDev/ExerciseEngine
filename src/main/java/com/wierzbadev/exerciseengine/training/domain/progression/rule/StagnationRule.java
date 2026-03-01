@@ -9,7 +9,7 @@ import org.springframework.stereotype.Component;
 import java.util.Optional;
 
 @Component
-@Order(5)
+@Order(6)
 public class StagnationRule implements DecisionRule {
 
     @Override

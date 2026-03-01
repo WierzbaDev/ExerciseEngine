@@ -1,0 +1,31 @@
+name: maintain_due_to_moderate_effort
+
+template:
+  repRangeMin: 8
+  repRangeMax: 12
+  increment: 2.5
+  sets: 3
+  progressionType: DOUBLE
+
+initialState:
+  load: 30
+  reps: 9
+
+session:
+  - weight: 30
+    reps: 9
+    rpe: 8.5
+    failed: false
+  - weight: 30
+    reps: 9
+    rpe: 8.7
+    failed: false
+  - weight: 30
+    reps: 9
+    rpe: 8.9
+    failed: false
+
+expected:
+  decision: MAINTAIN
+  nextLoad: 30
+  nextReps: 9

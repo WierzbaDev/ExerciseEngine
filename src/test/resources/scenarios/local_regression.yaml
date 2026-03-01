@@ -1,0 +1,31 @@
+name: regression_due_to_high_rpe
+
+template:
+  repRangeMin: 8
+  repRangeMax: 12
+  increment: 2.5
+  sets: 3
+  progressionType: DOUBLE
+
+initialState:
+  load: 40
+  reps: 10
+
+session:
+  - weight: 40
+    reps: 8
+    rpe: 9.5
+    failed: false
+  - weight: 40
+    reps: 7
+    rpe: 10.0
+    failed: true
+  - weight: 40
+    reps: 6
+    rpe: 10.0
+    failed: true
+
+expected:
+  decision: LOCAL_REGRESSION
+  nextLoad: 38
+  nextReps: 6
