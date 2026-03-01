@@ -1,6 +1,7 @@
 package com.wierzbadev.exerciseengine.training.domain.plan;
 
 import com.wierzbadev.exerciseengine.training.domain.decision.ProgressionDecision;
+import com.wierzbadev.exerciseengine.training.domain.session.ExerciseSession;
 import com.wierzbadev.exerciseengine.training.domain.shared.valueobject.Reps;
 import com.wierzbadev.exerciseengine.training.domain.shared.valueobject.Weight;
 import com.wierzbadev.exerciseengine.training.domain.template.PlanTemplate;
@@ -71,5 +72,14 @@ public class TrainingPlan {
                 template.getCycleLengthWeeks().value(),
                 exercises
         );
+    }
+
+    public void completeSession(
+            Exercise exercise,
+            ExerciseSession session,
+            ProgressionDecision decision
+    ) {
+        exercise.updateFromSession(session);
+        apply(decision, exercise);
     }
 }

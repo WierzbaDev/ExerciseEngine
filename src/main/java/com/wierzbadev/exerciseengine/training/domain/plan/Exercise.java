@@ -1,6 +1,8 @@
 package com.wierzbadev.exerciseengine.training.domain.plan;
 
 import com.wierzbadev.exerciseengine.training.domain.progression.progression.Progression;
+import com.wierzbadev.exerciseengine.training.domain.session.ExerciseSession;
+import com.wierzbadev.exerciseengine.training.domain.session.ExerciseSet;
 import com.wierzbadev.exerciseengine.training.domain.shared.valueobject.ExerciseName;
 import com.wierzbadev.exerciseengine.training.domain.shared.valueobject.Reps;
 import com.wierzbadev.exerciseengine.training.domain.shared.valueobject.Weight;
@@ -32,5 +34,13 @@ public class Exercise {
 
     public void regress(double percent) {
         load.regress(percent);
+    }
+
+    public void updateFromSession(ExerciseSession session) {
+        ExerciseSet last = session.sets()
+                .get(session.sets().size() -1);
+
+        this.load = last.weight();
+        this.reps = last.reps();
     }
 }
