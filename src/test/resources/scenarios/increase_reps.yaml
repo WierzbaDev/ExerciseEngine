@@ -1,0 +1,31 @@
+name: double_progression_increase_reps
+
+template:
+  repRangeMin: 8
+  repRangeMax: 12
+  increment: 2.5
+  sets: 3
+  progressionType: DOUBLE
+
+initialState:
+  load: 16
+  reps: 8
+
+session:
+  - weight: 16
+    reps: 8
+    rpe: 7.0
+    failed: false
+  - weight: 16
+    reps: 8
+    rpe: 7.5
+    failed: false
+  - weight: 16
+    reps: 8
+    rpe: 8.0
+    failed: false
+
+expected:
+  decision: INCREASE
+  nextLoad: 16
+  nextReps: 9

@@ -1,0 +1,81 @@
+package com.wierzbadev.exerciseengine.training.application.trainingplan;
+
+import com.wierzbadev.exerciseengine.training.application.trainingplan.command.CreateTemplateExerciseCommand;
+import com.wierzbadev.exerciseengine.training.application.trainingplan.command.CreateTrainingPlanCommand;
+import com.wierzbadev.exerciseengine.training.domain.exceptions.definition.ExerciseDefinitionError;
+import com.wierzbadev.exerciseengine.training.domain.exceptions.definition.ExerciseDefinitionException;
+import com.wierzbadev.exerciseengine.training.domain.progression.progression.Progression;
+import com.wierzbadev.exerciseengine.training.domain.progression.progression.ProgressionFactory;
+import com.wierzbadev.exerciseengine.training.domain.shared.valueobject.Reps;
+import com.wierzbadev.exerciseengine.training.domain.shared.valueobject.Weight;
+import com.wierzbadev.exerciseengine.training.domain.template.ExerciseDefinitionRepository;
+import com.wierzbadev.exerciseengine.training.domain.template.PlanTemplate;
+import com.wierzbadev.exerciseengine.training.domain.template.PlanTemplateRepository;
+import com.wierzbadev.exerciseengine.training.domain.template.TemplateExercise;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Isolation;
+import org.springframework.transaction.annotation.Propagation;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.util.Set;
+import java.util.stream.Collectors;
+
+@Service
+@RequiredArgsConstructor
+public class CreateTrainingPlanUseCase {
+    private final PlanTemplateRepository repository;
+    private final ExerciseDefinitionRepository exerciseDefinitionRepository;
+
+    @Transactional(isolation = Isolation.READ_COMMITTED, propagation = Propagation.REQUIRED)
+    public Long execute(CreateTrainingPlanCommand command) {
+
+        PlanTemplate template = PlanTemplate.create(
+                command.name(),
+                command.goal(),
+                command.level(),
+                command.profile(),
+                command.splitType(),
+                command.sessionPerWeek(),
+                command.minMinutes(),
+                command.maxMinutes(),
+                command.cycleLengthWeeks()
+        );
+
+        Set<Long> ids = command.exercises().stream()
+                        .map(CreateTemplateExerciseCommand::exerciseDefinitionId)
+                        .collect(Collectors.toSet());
+
+        Set<Long> existing = exerciseDefinitionRepository.findExistingIds(ids);
+
+        if (existing.size() != ids.size()) {
+            throw new ExerciseDefinitionException(ExerciseDefinitionError.NOT_FOUND);
+        }
+
+        command.exercises().forEach(e -> {
+
+            Progression progression = ProgressionFactory.create(e.progressionType());
+
+            TemplateExercise exercise = new TemplateExercise(
+                    null,
+                    e.exerciseDefinitionId(),
+                    new Reps(e.repMin()),
+                    new Reps(e.repMax()),
+                    e.sets(),
+                    progression,
+                    new Weight(e.increment())
+            );
+
+            template.addExercise(exercise);
+        });
+
+        if (command.requiredEquipments() != null) {
+            command.requiredEquipments()
+                    .forEach(template::addRequiredEquipment);
+        }
+
+        repository.save(template);
+
+        return template.getId();
+    }
+}
