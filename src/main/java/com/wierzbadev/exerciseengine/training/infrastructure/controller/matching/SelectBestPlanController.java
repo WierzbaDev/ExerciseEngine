@@ -2,6 +2,7 @@ package com.wierzbadev.exerciseengine.training.infrastructure.controller.matchin
 
 import com.wierzbadev.exerciseengine.training.application.matching.SelectBestPlanCommand;
 import com.wierzbadev.exerciseengine.training.application.matching.SelectBestPlanUseCase;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.repository.query.Param;
 import org.springframework.http.ResponseEntity;
@@ -20,7 +21,18 @@ public class SelectBestPlanController {
     @PostMapping
     public ResponseEntity<Long> selectBestPlan(
             @Param("id") Long userId,
-            @RequestBody SelectBestPlanCommand command) {
+            @RequestBody @Valid SelectBestPlanRequest request) {
+
+        SelectBestPlanCommand command = new SelectBestPlanCommand(
+                request.goal(),
+                request.level(),
+                request.fatigue(),
+                request.minMinutes(),
+                request.maxMinutes(),
+                request.daysPerWeek(),
+                request.availableEquipment()
+        );
+
         return ResponseEntity.ok(useCase.execute(userId, command));
     }
 }
