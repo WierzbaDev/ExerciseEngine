@@ -10,14 +10,14 @@ import com.wierzbadev.exerciseengine.training.domain.template.ExerciseDefinition
 import com.wierzbadev.exerciseengine.training.domain.template.PlanTemplate;
 import com.wierzbadev.exerciseengine.training.domain.template.PlanTemplateRepository;
 import com.wierzbadev.exerciseengine.training.domain.template.TemplateExercise;
-import com.wierzbadev.exerciseengine.training.domain.template.valueobject.PlanTemplateName;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Isolation;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.util.ArrayList;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
@@ -28,21 +28,29 @@ public class CreateTrainingPlanUseCase {
     @Transactional(isolation = Isolation.READ_COMMITTED, propagation = Propagation.REQUIRED)
     public Long execute(CreateTrainingPlanCommand command) {
 
-        PlanTemplate template = new PlanTemplate(
-                null,
-                new PlanTemplateName(command.name()),
+        PlanTemplate template = PlanTemplate.create(
+                command.name(),
                 command.goal(),
-                command.dayPerWeek(),
-                new ArrayList<>()
+                command.level(),
+                command.profile(),
+                command.splitType(),
+                command.sessionPerWeek(),
+                command.minMinutes(),
+                command.maxMinutes(),
+                command.cycleLengthWeeks()
         );
 
+        Set<Long> ids = command.exercises().stream()
+                        .map(CreateTemplateExerciseCommand::exerciseDefinitionId)
+                        .collect(Collectors.toSet());
+
+        Set<Long> existing = exerciseDefinitionRepository.findExistingIds(ids);
+
+        if (existing.size() != ids.size()) {
+            throw new ExerciseDefinitionException(ExerciseDefinitionError.NOT_FOUND);
+        }
+
         command.exercises().forEach(e -> {
-
-            boolean exists = exerciseDefinitionRepository.existsById(e.exerciseDefinitionId());
-
-            if (!exists) {
-                throw new ExerciseDefinitionException(ExerciseDefinitionError.NOT_FOUND);
-            }
 
             Progression progression = ProgressionFactory.create(e.progressionType());
 
@@ -57,6 +65,11 @@ public class CreateTrainingPlanUseCase {
 
             template.addExercise(exercise);
         });
+
+        if (command.requiredEquipments() != null) {
+            command.requiredEquipments()
+                    .forEach(template::addRequiredEquipment);
+        }
 
         repository.save(template);
 

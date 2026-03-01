@@ -7,6 +7,8 @@ import com.wierzbadev.exerciseengine.training.infrastructure.persistence.reposit
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Repository;
 
+import java.util.Set;
+
 @Repository
 @RequiredArgsConstructor
 public class JpaExerciseDefinitionRepository implements ExerciseDefinitionRepository {
@@ -23,5 +25,10 @@ public class JpaExerciseDefinitionRepository implements ExerciseDefinitionReposi
     @Override
     public boolean existsById(Long id) {
         return repository.existsById(id);
+    }
+
+    @Override
+    public Set<Long> findExistingIds(Set<Long> ids) {
+        return repository.findExistingIds(ids);
     }
 }

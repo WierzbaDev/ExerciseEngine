@@ -1,13 +1,21 @@
 package com.wierzbadev.exerciseengine.training.application.trainingplan;
 
-import com.wierzbadev.exerciseengine.training.domain.template.valueobject.TrainingGoal;
+import com.wierzbadev.exerciseengine.training.domain.template.valueobject.*;
 
 import java.util.List;
+import java.util.Set;
 
 public record CreateTrainingPlanCommand(
         String name,
         TrainingGoal goal,
-        int dayPerWeek,
+        ExperienceLevel level,
+        FatigueProfile profile,
+        SplitType splitType,
+        int sessionPerWeek,
+        int minMinutes,
+        int maxMinutes,
+        int cycleLengthWeeks,
+        Set<EquipmentType> requiredEquipments,
         List<CreateTemplateExerciseCommand> exercises
 ) {
 }
