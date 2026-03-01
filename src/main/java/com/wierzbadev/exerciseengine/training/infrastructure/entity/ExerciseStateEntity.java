@@ -18,7 +18,11 @@ public class ExerciseStateEntity {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    private String name;
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "exercise_definition_id", nullable = false)
+    private ExerciseDefinitionEntity exerciseDefinition;
+
+    private int sets;
 
     private double currentLoad;
     private int currentReps;

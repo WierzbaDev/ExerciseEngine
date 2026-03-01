@@ -2,6 +2,8 @@ package com.wierzbadev.exerciseengine.training.application.workout;
 
 import com.wierzbadev.exerciseengine.training.WorkoutEvaluation;
 import com.wierzbadev.exerciseengine.training.domain.decision.ProgressionDecision;
+import com.wierzbadev.exerciseengine.training.domain.exceptions.plan.PlanError;
+import com.wierzbadev.exerciseengine.training.domain.exceptions.plan.PlanException;
 import com.wierzbadev.exerciseengine.training.domain.plan.Exercise;
 import com.wierzbadev.exerciseengine.training.domain.plan.TrainingPlan;
 import com.wierzbadev.exerciseengine.training.domain.plan.TrainingPlanRepository;
@@ -38,7 +40,7 @@ public class EvaluateWorkoutUseCase {
             List<SetInput> setInputs
     ) {
         TrainingPlan plan = repository.findTrainingPlanByUserId(userId)
-                .orElseThrow(() -> new IllegalArgumentException("No training plan found for id: " + userId));
+                .orElseThrow(() -> new PlanException(PlanError.NO_FOUND_PLAN_FOR_USER));
 
         Exercise exercise = plan.findExercise(exerciseId);
 

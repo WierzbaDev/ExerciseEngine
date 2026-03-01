@@ -18,8 +18,9 @@ public class JpaExerciseDefinitionRepository implements ExerciseDefinitionReposi
 
 
     @Override
-    public void save(ExerciseDefinition definition) {
-        repository.save(mapper.toEntity(definition));
+    public ExerciseDefinition save(ExerciseDefinition definition) {
+        var entity = repository.save(mapper.toEntity(definition));
+        return mapper.toDomain(entity);
     }
 
     @Override

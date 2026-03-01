@@ -32,7 +32,13 @@ public class WorkoutEvaluation {
 
         ProgressionDecision decision = engine.decide(context);
 
-        trainingPlan.apply(decision, exercise);
+        //trainingPlan.apply(decision, exercise);
+
+        trainingPlan.completeSession(
+                exercise,
+                currentSession,
+                decision
+        );
 
         return decision;
     }

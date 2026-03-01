@@ -16,6 +16,8 @@ public class TemplateExercise {
     private Reps repRangeMin;
     private Reps repRangeMax;
 
+    private int sets;
+
     private Progression progression;
 
     private Weight increment;

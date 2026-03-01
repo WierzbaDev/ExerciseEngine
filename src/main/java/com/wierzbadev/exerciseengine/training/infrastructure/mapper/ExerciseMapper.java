@@ -4,6 +4,7 @@ import com.wierzbadev.exerciseengine.training.domain.plan.Exercise;
 import com.wierzbadev.exerciseengine.training.domain.shared.valueobject.ExerciseName;
 import com.wierzbadev.exerciseengine.training.domain.shared.valueobject.Reps;
 import com.wierzbadev.exerciseengine.training.domain.shared.valueobject.Weight;
+import com.wierzbadev.exerciseengine.training.infrastructure.entity.ExerciseDefinitionEntity;
 import com.wierzbadev.exerciseengine.training.infrastructure.entity.ExerciseStateEntity;
 import com.wierzbadev.exerciseengine.training.infrastructure.entity.TrainingPlanEntity;
 import lombok.RequiredArgsConstructor;
@@ -18,9 +19,10 @@ public class ExerciseMapper {
     public Exercise toDomain(ExerciseStateEntity e) {
         return new Exercise(
                 e.getId(),
-                new ExerciseName(e.getName()),
+                e.getExerciseDefinition().getId(),
                 new Weight(e.getCurrentLoad()),
                 new Reps(e.getCurrentReps()),
+                e.getSets(),
                 mapper.toDomain(e.getProgressionType()),
                 new Weight(e.getIncrementWeight()),
                 new Reps(e.getRepsIncrement()),
@@ -29,19 +31,26 @@ public class ExerciseMapper {
         );
     }
 
-    public ExerciseStateEntity toEntity(Exercise e, TrainingPlanEntity parent) {
+    public ExerciseStateEntity toEntity(
+            Exercise e,
+            TrainingPlanEntity parent,
+            ExerciseDefinitionEntity definitionEntity
+    ) {
 
         ExerciseStateEntity entity = new ExerciseStateEntity();
 
         entity.setId(e.getId());
-        entity.setName(e.getName().name());
+        entity.setExerciseDefinition(definitionEntity);
+        entity.setSets(e.getSets());
         entity.setCurrentLoad(e.getLoad().getWeight());
         entity.setCurrentReps(e.getReps().getReps());
         entity.setIncrementWeight(e.getIncrementLoad().getWeight());
         entity.setRepsIncrement(e.getRepsIncrement().getReps());
         entity.setRepRangeMin(e.getRepRangeMin().getReps());
         entity.setRepRangeMax(e.getRepRangeMax().getReps());
-        entity.setProgressionType(mapper.progressionToString(e.getProgression()));
+        entity.setProgressionType(
+                mapper.progressionToString(e.getProgression())
+        );
         entity.setTrainingPlan(parent);
 
         return entity;

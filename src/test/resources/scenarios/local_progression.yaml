@@ -1,0 +1,31 @@
+name: load_progression_direct_increase
+
+template:
+  repRangeMin: 5
+  repRangeMax: 5
+  increment: 2.5
+  sets: 3
+  progressionType: LOAD
+
+initialState:
+  load: 100
+  reps: 5
+
+session:
+  - weight: 100
+    reps: 5
+    rpe: 7.5
+    failed: false
+  - weight: 100
+    reps: 5
+    rpe: 8.0
+    failed: false
+  - weight: 100
+    reps: 5
+    rpe: 8.5
+    failed: false
+
+expected:
+  decision: INCREASE
+  nextLoad: 102.5
+  nextReps: 5

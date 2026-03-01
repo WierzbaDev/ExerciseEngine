@@ -24,6 +24,10 @@ public class TrainingPlanEntity {
     private int currentWeek;
     private int blockLength;
 
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "plan_template_id", nullable = false)
+    private PlanTemplateEntity template;
+
     @OneToMany(
             mappedBy = "trainingPlan",
             cascade = CascadeType.ALL

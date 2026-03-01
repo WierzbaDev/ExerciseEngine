@@ -5,5 +5,6 @@ import com.wierzbadev.exerciseengine.training.domain.template.PlanTemplate;
 
 public interface MatchingRule {
 
+    int maxScore();
     int score(PlanTemplate plan, UserProfile profile);
 }

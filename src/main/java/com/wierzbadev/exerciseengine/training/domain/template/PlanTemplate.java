@@ -1,5 +1,7 @@
 package com.wierzbadev.exerciseengine.training.domain.template;
 
+import com.wierzbadev.exerciseengine.training.domain.exceptions.plan.PlanError;
+import com.wierzbadev.exerciseengine.training.domain.exceptions.plan.PlanException;
 import com.wierzbadev.exerciseengine.training.domain.template.valueobject.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -65,7 +67,7 @@ public class PlanTemplate {
                         );
 
         if (duplicate) {
-            throw new IllegalArgumentException("Exercise already exists");
+            throw new PlanException(PlanError.EXERCISE_ALREADY_EXISTS);
         }
 
         exercises.add(exercise);
@@ -77,7 +79,7 @@ public class PlanTemplate {
 
     public void addRequiredEquipment(EquipmentType equipment) {
         if (requiredEquipments.contains(equipment)) {
-            throw new IllegalArgumentException("Equipment already exists");
+            throw new PlanException(PlanError.EQUIPMENT_ALREADY_EXISTS);
         }
 
         requiredEquipments.add(equipment);

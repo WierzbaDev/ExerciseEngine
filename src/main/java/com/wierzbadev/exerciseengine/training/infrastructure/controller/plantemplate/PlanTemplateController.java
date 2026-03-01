@@ -1,6 +1,6 @@
 package com.wierzbadev.exerciseengine.training.infrastructure.controller.plantemplate;
 
-import com.wierzbadev.exerciseengine.training.application.trainingplan.CreateTrainingPlanCommand;
+import com.wierzbadev.exerciseengine.training.application.trainingplan.command.CreateTrainingPlanCommand;
 import com.wierzbadev.exerciseengine.training.application.trainingplan.CreateTrainingPlanUseCase;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
@@ -17,7 +17,22 @@ public class PlanTemplateController {
     private final CreateTrainingPlanUseCase useCase;
 
     @PostMapping
-    public ResponseEntity<Long> createTrainingPlan(@RequestBody CreateTrainingPlanCommand createTrainingPlanCommand) {
-        return ResponseEntity.ok(useCase.execute(createTrainingPlanCommand));
+    public ResponseEntity<Long> createTrainingPlan(@RequestBody CreateTrainingPlanRequest request) {
+
+        CreateTrainingPlanCommand command = new CreateTrainingPlanCommand(
+                request.name(),
+                request.goal(),
+                request.level(),
+                request.profile(),
+                request.splitType(),
+                request.sessionPerWeek(),
+                request.minMinutes(),
+                request.maxMinutes(),
+                request.cycleLengthWeeks(),
+                request.requiredEquipments(),
+                request.exercises()
+        );
+
+        return ResponseEntity.ok(useCase.execute(command));
     }
 }
