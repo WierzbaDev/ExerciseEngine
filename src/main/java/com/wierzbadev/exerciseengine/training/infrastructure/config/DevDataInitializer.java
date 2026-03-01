@@ -24,7 +24,7 @@ public class DevDataInitializer implements CommandLineRunner {
         plan.setUserId(1L);
 
         ExerciseStateEntity bench = new ExerciseStateEntity();
-        bench.setName("Bench Press");
+        
         bench.setCurrentLoad(100);
         bench.setCurrentReps(5);
         bench.setIncrementWeight(2.5);

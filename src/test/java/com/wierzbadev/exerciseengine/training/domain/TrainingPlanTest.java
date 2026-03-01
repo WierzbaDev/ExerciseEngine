@@ -96,7 +96,6 @@ class TrainingPlanTest {
 
                     Exercise exercise = new Exercise(
                             1L,
-                            new ExerciseName("Bench"),
                             new Weight(tc.initialWeight()),
                             new Reps(tc.initialReps()),
                             (Progression) tc.progression(),

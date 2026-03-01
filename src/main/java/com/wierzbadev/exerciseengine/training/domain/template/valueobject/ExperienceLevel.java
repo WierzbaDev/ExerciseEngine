@@ -11,6 +11,10 @@ public enum ExperienceLevel {
 
     private final int rank;
 
+    public int rank() {
+        return rank;
+    }
+
     public boolean isCloseTo(ExperienceLevel other) {
         return Math.abs(this.rank - other.rank) == 1;
     }

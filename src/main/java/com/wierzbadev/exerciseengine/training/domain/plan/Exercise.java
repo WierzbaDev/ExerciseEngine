@@ -12,9 +12,10 @@ import lombok.Getter;
 public class Exercise {
     private final Long id;
 
-    private final ExerciseName name;
-    private final Weight load;
-    private final Reps reps;
+    private final Long exerciseDefinitionId;
+
+    private Weight load;
+    private Reps reps;
     private final Progression progression;
     private final Weight incrementLoad;
     private final Reps repsIncrement;

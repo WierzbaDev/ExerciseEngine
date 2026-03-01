@@ -2,8 +2,12 @@ package com.wierzbadev.exerciseengine.training.infrastructure.persistence.jpa;
 
 import com.wierzbadev.exerciseengine.training.domain.plan.TrainingPlanRepository;
 import com.wierzbadev.exerciseengine.training.domain.plan.TrainingPlan;
+import com.wierzbadev.exerciseengine.training.infrastructure.entity.ExerciseDefinitionEntity;
+import com.wierzbadev.exerciseengine.training.infrastructure.entity.PlanTemplateEntity;
+import com.wierzbadev.exerciseengine.training.infrastructure.entity.TrainingPlanEntity;
 import com.wierzbadev.exerciseengine.training.infrastructure.persistence.repository.SpringJpaTrainingPlan;
 import com.wierzbadev.exerciseengine.training.infrastructure.mapper.TrainingPlanMapper;
+import jakarta.persistence.EntityManager;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Repository;
 
@@ -15,6 +19,7 @@ public class JpaExerciseRepository implements TrainingPlanRepository {
 
     private final TrainingPlanMapper trainingPlanMapper;
     private final SpringJpaTrainingPlan jpaTrainingPlan;
+    private final EntityManager entityManager;
 
     @Override
     public Optional<TrainingPlan> findTrainingPlanByUserId(Long userId) {
@@ -29,7 +34,26 @@ public class JpaExerciseRepository implements TrainingPlanRepository {
     }
 
     @Override
-    public void saveTrainingPlan(TrainingPlan trainingPlan) {
-        jpaTrainingPlan.save(trainingPlanMapper.toEntity(trainingPlan));
+    public TrainingPlan saveTrainingPlan(TrainingPlan trainingPlan) {
+
+        PlanTemplateEntity templateRef =
+                entityManager.getReference(
+                        PlanTemplateEntity.class,
+                        trainingPlan.getTemplateId()
+                );
+
+        TrainingPlanEntity entity =
+                trainingPlanMapper.toEntity(
+                        trainingPlan,
+                        templateRef,
+                        id -> entityManager.getReference(
+                                ExerciseDefinitionEntity.class,
+                                id
+                        )
+                );
+
+        entityManager.persist(entity);
+
+        return trainingPlanMapper.toDomain(entity);
     }
 }
