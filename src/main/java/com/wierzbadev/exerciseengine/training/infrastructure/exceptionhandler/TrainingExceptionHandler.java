@@ -1,5 +1,6 @@
 package com.wierzbadev.exerciseengine.training.infrastructure.exceptionhandler;
 
+import com.wierzbadev.exerciseengine.common.shared.ErrorResponse;
 import com.wierzbadev.exerciseengine.training.domain.exceptions.definition.ExerciseDefinitionException;
 import com.wierzbadev.exerciseengine.training.domain.exceptions.exercise.ExerciseException;
 import com.wierzbadev.exerciseengine.training.domain.exceptions.plan.PlanException;
