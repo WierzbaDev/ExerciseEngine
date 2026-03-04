@@ -1,13 +1,16 @@
 package com.wierzbadev.exerciseengine.identity.domain.valueobject;
 
+import com.wierzbadev.exerciseengine.identity.domain.exception.username.EmptyValueUsernameException;
+import com.wierzbadev.exerciseengine.identity.domain.exception.username.InvalidLengthUsernameException;
+
 public record Username(String value) {
     public Username {
         if (value == null || value.isBlank()) {
-            throw new IllegalArgumentException("value is null or blank");
+            throw new EmptyValueUsernameException();
         }
 
         if (value.length() < 2) {
-            throw new IllegalArgumentException("value is less than 2 characters");
+            throw new InvalidLengthUsernameException();
         }
     }
 
