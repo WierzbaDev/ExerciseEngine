@@ -18,7 +18,7 @@ import java.util.UUID;
                 @UniqueConstraint(
                         name = "uk_terms_acceptances_user_terms",
                         columnNames = {
-                                "userId",
+                                "keycloakId",
                                 "termsId"
                         }
                 )
@@ -31,7 +31,7 @@ public class TermsAcceptanceEntity {
     private Long id;
 
     @Column(nullable = false)
-    private Long userId;
+    private String keycloakId;
 
     @Column(nullable = false)
     private UUID termsId;

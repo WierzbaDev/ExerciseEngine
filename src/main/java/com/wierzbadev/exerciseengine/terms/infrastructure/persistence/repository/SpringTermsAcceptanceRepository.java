@@ -6,5 +6,5 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import java.util.UUID;
 
 public interface SpringTermsAcceptanceRepository extends JpaRepository<TermsAcceptanceEntity, Long> {
-    boolean existsByUserIdAndTermsId(Long userId, UUID termsId);
+    boolean existsByKeycloakIdAndTermsId(String keycloakId, UUID termsId);
 }

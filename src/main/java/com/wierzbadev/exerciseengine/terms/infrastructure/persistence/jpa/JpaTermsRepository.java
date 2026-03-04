@@ -32,10 +32,4 @@ public class JpaTermsRepository implements TermsRepository {
     public void save(Terms terms) {
         repository.save(mapper.toEntity(terms));
     }
-
-    @Override
-    public Optional<Terms> findByTermsId(TermsId termsId) {
-        return repository.findById(termsId.value())
-                .map(mapper::toDomain);
-    }
 }

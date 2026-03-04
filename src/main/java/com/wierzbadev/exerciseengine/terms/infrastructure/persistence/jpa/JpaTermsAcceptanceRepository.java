@@ -16,8 +16,8 @@ public class JpaTermsAcceptanceRepository implements TermsAcceptanceRepository {
     private final TermsAcceptanceMapper mapper;
 
     @Override
-    public boolean existsByUserIdAndTermsId(Long userId, TermsId termsId) {
-        return repository.existsByUserIdAndTermsId(userId, termsId.value());
+    public boolean existsByKeycloakIdAndTermsId(String keycloakId, TermsId termsId) {
+        return repository.existsByKeycloakIdAndTermsId(keycloakId, termsId.value());
     }
 
     @Override

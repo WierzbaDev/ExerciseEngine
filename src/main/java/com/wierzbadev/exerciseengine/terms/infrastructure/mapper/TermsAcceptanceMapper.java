@@ -11,7 +11,7 @@ public class TermsAcceptanceMapper {
     public TermsAcceptance toDomain(TermsAcceptanceEntity e) {
         return TermsAcceptance.restore(
                 e.getId(),
-                e.getUserId(),
+                e.getKeycloakId(),
                 new TermsId(e.getTermsId()),
                 e.getAcceptedAt()
         );
@@ -20,7 +20,7 @@ public class TermsAcceptanceMapper {
     public TermsAcceptanceEntity toEntity(TermsAcceptance d) {
         TermsAcceptanceEntity entity = new TermsAcceptanceEntity();
 
-        entity.setUserId(d.getUserId());
+        entity.setKeycloakId(d.getKeycloakId());
         entity.setTermsId(d.getTermsId().value());
         entity.setAcceptedAt(d.getAcceptedAt());
 

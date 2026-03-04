@@ -16,19 +16,19 @@ public class ConfirmLatestTermsUseCase {
     private final TermsAcceptanceRepository acceptanceRepository;
 
     @Transactional
-    public void execute(Long userId) {
+    public void execute(String keycloakId) {
         Terms terms = repository.findLatest()
                 .orElseThrow(() -> new IllegalArgumentException("Terms not found"));
 
-        boolean alreadyConfirmed = acceptanceRepository.existsByUserIdAndTermsId(
-                userId, terms.getId()
+        boolean alreadyConfirmed = acceptanceRepository.existsByKeycloakIdAndTermsId(
+                keycloakId, terms.getId()
         );
 
         if (alreadyConfirmed) {
             return;
         }
 
-        TermsAcceptance acceptance = TermsAcceptance.accept(userId, terms.getId());
+        TermsAcceptance acceptance = TermsAcceptance.accept(keycloakId, terms.getId());
 
         acceptanceRepository.save(acceptance);
     }

@@ -12,17 +12,17 @@ import java.time.Instant;
 public class TermsAcceptance {
 
     private final Long id;
-    private final Long userId;
+    private final String keycloakId;
     private final TermsId termsId;
     private final Instant acceptedAt;
 
-    public static TermsAcceptance accept(Long userId, TermsId termsId) {
-        return new TermsAcceptance(null, userId, termsId, Instant.now());
+    public static TermsAcceptance accept(String keycloakId, TermsId termsId) {
+        return new TermsAcceptance(null, keycloakId, termsId, Instant.now());
     }
 
     public static TermsAcceptance restore(
-            Long id, Long userId, TermsId termsId, Instant acceptedAt
+            Long id, String keycloakId, TermsId termsId, Instant acceptedAt
     ) {
-        return new TermsAcceptance(id, userId, termsId, acceptedAt);
+        return new TermsAcceptance(id, keycloakId, termsId, acceptedAt);
     }
 }

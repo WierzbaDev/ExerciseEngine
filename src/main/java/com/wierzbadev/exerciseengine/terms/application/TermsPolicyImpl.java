@@ -14,11 +14,11 @@ public class TermsPolicyImpl implements TermsPolicy{
     private final TermsAcceptanceRepository acceptanceRepository;
 
     @Override
-    public boolean hasAccepted(Long userId) {
+    public boolean hasAccepted(String keycloakId) {
 
         Terms terms = repository.findLatest()
                 .orElseThrow(() -> new IllegalArgumentException("Terms not found"));
 
-        return acceptanceRepository.existsByUserIdAndTermsId(userId, terms.getId());
+        return acceptanceRepository.existsByKeycloakIdAndTermsId(keycloakId, terms.getId());
     }
 }
