@@ -3,6 +3,8 @@ package com.wierzbadev.exerciseengine.training.infrastructure.persistence.jpa;
 import com.wierzbadev.exerciseengine.training.application.trainingplan.query.TrainingPlanQueryRepository;
 import com.wierzbadev.exerciseengine.training.application.trainingplan.view.ExerciseView;
 import com.wierzbadev.exerciseengine.training.application.trainingplan.view.TrainingPlanView;
+import com.wierzbadev.exerciseengine.training.domain.exceptions.plan.PlanError;
+import com.wierzbadev.exerciseengine.training.domain.exceptions.plan.PlanException;
 import jakarta.persistence.EntityManager;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Repository;
@@ -36,7 +38,7 @@ public class JpaTrainingPlanQueryRepository implements TrainingPlanQueryReposito
         .getResultList();
 
         if (rows.isEmpty()) {
-            throw new RuntimeException("not found");
+            throw new PlanException(PlanError.NO_FOUND_PLAN_FOR_USER);
         }
 
         Long planId = (Long) rows.get(0)[0];
