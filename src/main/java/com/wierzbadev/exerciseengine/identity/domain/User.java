@@ -27,13 +27,6 @@ public class User {
         status = UserStatus.ACTIVE;
     }
 
-    public void changeUsername(Username newUsername) {
-        if (username.areEquals(newUsername)) {
-            throw new IllegalArgumentException("New username must be different than current");
-        }
-        this.username = newUsername;
-    }
-
     public void changeDateOfBirth(LocalDate newDateOfBirth) {
         DateOfBirth obj = new DateOfBirth(newDateOfBirth);
 
