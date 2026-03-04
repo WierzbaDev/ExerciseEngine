@@ -1,0 +1,24 @@
+package com.wierzbadev.exerciseengine.terms.application;
+
+import com.wierzbadev.exerciseengine.terms.domain.Terms;
+import com.wierzbadev.exerciseengine.terms.domain.TermsAcceptanceRepository;
+import com.wierzbadev.exerciseengine.terms.domain.TermsRepository;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
+
+@Service
+@RequiredArgsConstructor
+public class TermsPolicyImpl implements TermsPolicy{
+
+    private final TermsRepository repository;
+    private final TermsAcceptanceRepository acceptanceRepository;
+
+    @Override
+    public boolean hasAccepted(Long userId) {
+
+        Terms terms = repository.findLatest()
+                .orElseThrow(() -> new IllegalArgumentException("Terms not found"));
+
+        return acceptanceRepository.existsByUserIdAndTermsId(userId, terms.getId());
+    }
+}

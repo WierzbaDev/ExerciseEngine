@@ -53,7 +53,7 @@ public class TermsAcceptedFilter extends OncePerRequestFilter {
 
            String subject = jwtAuth.getToken().getSubject();
 
-           boolean accepted = termsPolicy.hasAccepted(subject);
+           boolean accepted = termsPolicy.hasAccepted(1L);
 
            if (!accepted) {
                response.setStatus(HttpServletResponse.SC_FORBIDDEN);

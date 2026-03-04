@@ -1,5 +1,5 @@
 package com.wierzbadev.exerciseengine.terms.application;
 
 public interface TermsPolicy {
-    boolean hasAccepted(String keycloakId);
+    boolean hasAccepted(Long userId);
 }
