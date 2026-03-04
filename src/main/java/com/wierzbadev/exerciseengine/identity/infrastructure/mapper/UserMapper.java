@@ -25,7 +25,10 @@ public class UserMapper {
     public UserEntity toEntity(User d) {
         UserEntity entity = new UserEntity();
 
-        entity.setId(d.getId().value());
+        if (d.getId() != null) {
+            entity.setId(d.getId().value());
+        }
+
         entity.setKeycloakId(d.getKeycloakId());
         entity.setEmail(d.getEmail().value());
         entity.setUsername(d.getUsername().value());

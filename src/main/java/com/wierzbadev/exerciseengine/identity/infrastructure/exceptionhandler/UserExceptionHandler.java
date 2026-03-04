@@ -1,7 +1,7 @@
 package com.wierzbadev.exerciseengine.identity.infrastructure.exceptionhandler;
 
 import com.wierzbadev.exerciseengine.common.shared.ErrorResponse;
-import com.wierzbadev.exerciseengine.identity.domain.exception.UserException;
+import com.wierzbadev.exerciseengine.identity.domain.exception.user.UserException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -17,7 +17,7 @@ public class UserExceptionHandler {
 
         HttpStatus status = switch (ex.getError()) {
             case USER_NOT_FOUND -> HttpStatus.NOT_FOUND;
-            case USERNAME_ALREADY_EXISTS, ACCOUNT_ALREADY_EXISTS -> HttpStatus.CONFLICT;
+            case USERNAME_ALREADY_EXISTS, ACCOUNT_ALREADY_COMPLETED -> HttpStatus.CONFLICT;
         };
 
         ErrorResponse response = new ErrorResponse(

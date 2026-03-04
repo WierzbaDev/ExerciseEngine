@@ -4,6 +4,8 @@ import com.wierzbadev.exerciseengine.identity.application.command.CompleteProfil
 import com.wierzbadev.exerciseengine.identity.domain.CurrentUserProvider;
 import com.wierzbadev.exerciseengine.identity.domain.User;
 import com.wierzbadev.exerciseengine.identity.domain.UserRepository;
+import com.wierzbadev.exerciseengine.identity.domain.exception.user.UserError;
+import com.wierzbadev.exerciseengine.identity.domain.exception.user.UserException;
 import com.wierzbadev.exerciseengine.identity.domain.valueobject.CurrentIdentity;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -17,14 +19,14 @@ public class RegisterProfileUseCase {
 
     public void execute(CompleteProfileCommand command) {
         if (repository.existsByUsername(command.username())) {
-            throw new IllegalArgumentException("Username already exists");
+            throw new UserException(UserError.USERNAME_ALREADY_EXISTS);
         }
 
         CurrentIdentity identity = service.getCurrentIdentity();
         String email = identity.email();
 
         if (repository.existsByKeycloakId(identity.keycloakId())) {
-            throw new IllegalArgumentException("KeycloakId already exists");
+            throw new UserException(UserError.ACCOUNT_ALREADY_COMPLETED);
         }
 
         User user = User.register(
