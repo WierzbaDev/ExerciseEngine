@@ -1,4 +1,4 @@
-package com.wierzbadev.exerciseengine.training.infrastructure.exceptionhandler;
+package com.wierzbadev.exerciseengine.common.shared;
 
 import java.time.Instant;
 
