@@ -1,4 +1,4 @@
-package com.wierzbadev.exerciseengine.identity.domain.exception;
+package com.wierzbadev.exerciseengine.identity.domain.exception.user;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;

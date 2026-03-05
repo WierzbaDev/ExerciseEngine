@@ -1,4 +1,4 @@
-package com.wierzbadev.exerciseengine.identity.infrastructure.rest;
+package com.wierzbadev.exerciseengine.identity.infrastructure.rest.request;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;

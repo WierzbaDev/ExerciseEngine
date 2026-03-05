@@ -2,6 +2,7 @@ package com.wierzbadev.exerciseengine.identity.infrastructure.rest;
 
 import com.wierzbadev.exerciseengine.identity.application.RegisterProfileUseCase;
 import com.wierzbadev.exerciseengine.identity.application.command.CompleteProfileCommand;
+import com.wierzbadev.exerciseengine.identity.infrastructure.rest.request.CompleteProfileRequest;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
