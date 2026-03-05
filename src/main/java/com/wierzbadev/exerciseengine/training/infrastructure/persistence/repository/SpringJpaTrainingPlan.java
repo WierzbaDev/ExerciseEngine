@@ -9,5 +9,5 @@ import java.util.Optional;
 public interface SpringJpaTrainingPlan extends JpaRepository<TrainingPlanEntity, Long> {
 
     @EntityGraph(attributePaths = "exercises")
-    Optional<TrainingPlanEntity> findTrainingPlanEntityByUserId(Long userId);
+    Optional<TrainingPlanEntity> findFirstByUserIdOrderByIdDesc(Long userId);
 }

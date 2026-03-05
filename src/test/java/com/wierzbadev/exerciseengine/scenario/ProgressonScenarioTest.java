@@ -99,6 +99,7 @@ class ProgressionScenarioTest {
                         1L,
                         1,
                         4,
+                        null,
                         List.of(exercise)
                 );
 

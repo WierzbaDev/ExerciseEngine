@@ -31,6 +31,7 @@ public class TrainingPlanMapper {
                 entity.getTemplate().getId(),
                 entity.getCurrentWeek(),
                 entity.getBlockLength(),
+                entity.getTemplate().getCycleLengthWeeks(),
                 exercises
         );
     }

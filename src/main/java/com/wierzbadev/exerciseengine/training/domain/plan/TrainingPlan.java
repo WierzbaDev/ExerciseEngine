@@ -20,6 +20,7 @@ public class TrainingPlan {
     private final Long templateId;
     private final int currentWeek;
     private final int blockLength;
+    private final Integer cycleLengthWeeks;
     private final List<Exercise> exercises;
 
     public void apply(ProgressionDecision decision, Exercise exercise) {
@@ -71,6 +72,7 @@ public class TrainingPlan {
                 template.getId(),
                 1,
                 template.getCycleLengthWeeks().value(),
+                null,
                 exercises
         );
     }
@@ -82,5 +84,9 @@ public class TrainingPlan {
     ) {
         exercise.updateFromSession(session);
         apply(decision, exercise);
+    }
+
+    public boolean isCompletedPlan() {
+        return currentWeek >= cycleLengthWeeks;
     }
 }
