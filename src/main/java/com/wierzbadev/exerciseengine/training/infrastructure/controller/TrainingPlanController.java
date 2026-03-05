@@ -4,6 +4,8 @@ import com.wierzbadev.exerciseengine.training.application.trainingplan.view.Trai
 import com.wierzbadev.exerciseengine.training.application.workout.GetTrainingPlanUseCase;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -16,8 +18,9 @@ public class TrainingPlanController {
 
     private final GetTrainingPlanUseCase useCase;
 
-    @GetMapping("/{userId}") // FIXME IDOR
-    public ResponseEntity<TrainingPlanView> getTrainingPlan(@PathVariable Long userId) {
-        return ResponseEntity.ok(useCase.execute(userId));
+    @GetMapping
+    public ResponseEntity<TrainingPlanView> getTrainingPlan(@AuthenticationPrincipal Jwt jwt) {
+        String keycloakId = jwt.getSubject();
+        return ResponseEntity.ok(useCase.execute(keycloakId));
     }
 }

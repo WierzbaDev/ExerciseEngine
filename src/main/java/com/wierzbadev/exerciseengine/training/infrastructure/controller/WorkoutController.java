@@ -19,12 +19,11 @@ public class WorkoutController {
 
     private final EvaluateWorkoutUseCase useCase;
 
-    @PostMapping("/evaluate") // FIXME IDOR
+    @PostMapping("/evaluate")
     public ResponseEntity<ProgressionDecision> evaluate(@AuthenticationPrincipal Jwt jwt, @RequestBody WorkoutRequest request) {
         String keycloakId = jwt.getSubject();
         ProgressionDecision decision = useCase.execute(
                 keycloakId,
-                request.userId(),
                 request.exerciseId(),
                 request.setInputs()
         );

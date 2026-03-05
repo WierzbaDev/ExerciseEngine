@@ -22,8 +22,8 @@ public class JpaExerciseRepository implements TrainingPlanRepository {
     private final EntityManager entityManager;
 
     @Override
-    public Optional<TrainingPlan> findTrainingPlanByUserId(Long userId) {
-        var entity = jpaTrainingPlan.findFirstByUserIdOrderByIdDesc(userId);
+    public Optional<TrainingPlan> findTrainingPlanByUserId(String keycloakId) {
+        var entity = jpaTrainingPlan.findFirstByKeycloakIdOrderByIdDesc(keycloakId);
 
         if (entity.isPresent()) {
             var domain = trainingPlanMapper.toDomain(entity.get());
@@ -55,5 +55,11 @@ public class JpaExerciseRepository implements TrainingPlanRepository {
         var saved = entityManager.merge(entity);
 
         return trainingPlanMapper.toDomain(saved);
+    }
+
+    @Override
+    public Optional<TrainingPlan> findActiveByKeycloakId(String keycloakId) {
+        return jpaTrainingPlan.findByActiveAndKeycloakId(true, keycloakId)
+                .map(trainingPlanMapper::toDomain);
     }
 }

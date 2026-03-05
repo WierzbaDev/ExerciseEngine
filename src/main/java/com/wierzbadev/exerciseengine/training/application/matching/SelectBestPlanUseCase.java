@@ -25,7 +25,7 @@ public class SelectBestPlanUseCase {
     private final TrainingPlanRepository trainingPlanRepository;
 
     @Transactional
-    public Long execute(Long userId, SelectBestPlanCommand command) {
+    public Long execute(String keycloakId, SelectBestPlanCommand command) {
 
         UserProfile profile = new UserProfile(
                 command.goal(),
@@ -39,6 +39,12 @@ public class SelectBestPlanUseCase {
                 )
         );
 
+        trainingPlanRepository.findActiveByKeycloakId(keycloakId)
+                .ifPresent(plan -> {
+                    plan.deactivate();
+                    trainingPlanRepository.saveTrainingPlan(plan);
+                });
+
         List<PlanTemplate> templates = templateRepository.findAll();
 
         PlanTemplate bestPlan = templates.stream()
@@ -51,7 +57,7 @@ public class SelectBestPlanUseCase {
                 .orElseThrow(() -> new PlanException(PlanError.PLAN_TEMPLATE_NOT_FOUND));
 
         TrainingPlan trainingPlan = TrainingPlan.createFromTemplate(
-                userId,
+                keycloakId,
                 bestPlan
         );
 

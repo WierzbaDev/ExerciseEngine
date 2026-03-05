@@ -1,7 +1,6 @@
 package com.wierzbadev.exerciseengine.training.infrastructure.mapper;
 
 import com.wierzbadev.exerciseengine.training.domain.plan.Exercise;
-import com.wierzbadev.exerciseengine.training.domain.shared.valueobject.ExerciseName;
 import com.wierzbadev.exerciseengine.training.domain.shared.valueobject.Reps;
 import com.wierzbadev.exerciseengine.training.domain.shared.valueobject.Weight;
 import com.wierzbadev.exerciseengine.training.infrastructure.entity.ExerciseDefinitionEntity;

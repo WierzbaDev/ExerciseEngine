@@ -62,6 +62,8 @@ public class TrainingExceptionHandler {
 
         HttpStatus status = switch (ex.getError()) {
             case EXERCISE_NAME_NOT_BLANK ->  HttpStatus.BAD_REQUEST;
+            case EXERCISE_NOT_FOUND ->   HttpStatus.NOT_FOUND;
+            default -> HttpStatus.BAD_REQUEST;
         };
 
         ErrorResponse response = new ErrorResponse(

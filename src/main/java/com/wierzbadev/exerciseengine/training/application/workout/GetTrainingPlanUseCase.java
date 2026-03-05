@@ -15,7 +15,7 @@ public class GetTrainingPlanUseCase {
 
     private final TrainingPlanQueryRepository queryRepository;
 
-    public TrainingPlanView execute(Long userId) {
-        return queryRepository.findByUserId(userId);
+    public TrainingPlanView execute(String keycloakId) {
+        return queryRepository.findByKeycloakId(keycloakId);
     }
 }
