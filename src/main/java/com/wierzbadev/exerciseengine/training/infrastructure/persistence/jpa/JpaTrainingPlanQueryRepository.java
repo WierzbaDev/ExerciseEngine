@@ -28,10 +28,12 @@ public class JpaTrainingPlanQueryRepository implements TrainingPlanQueryReposito
                 d.name,
                 es.currentLoad,
                 es.currentReps,
-                es.sets
+                es.sets,
+                ttp.sessionsPerWeek
             from ExerciseStateEntity  es
             join es.trainingPlan tp
             join es.exerciseDefinition d
+            join tp.template ttp
             where tp.keycloakId = :keycloakId
             and tp.active = true
         """, Object[].class)
@@ -56,11 +58,14 @@ public class JpaTrainingPlanQueryRepository implements TrainingPlanQueryReposito
                 ))
                 .toList();
 
+        Integer sessionsPerWeek = (Integer) rows.get(0)[8];
+
         return new TrainingPlanView(
                 planId,
                 keycloakId,
                 currentWeek,
                 blockLength,
+                sessionsPerWeek,
                 exercises
         );
     }

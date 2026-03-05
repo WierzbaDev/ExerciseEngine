@@ -1,5 +1,6 @@
 package com.wierzbadev.exerciseengine.notifications.application.handler;
 
+import com.wierzbadev.exerciseengine.common.shared.events.WorkoutCompletedEvent;
 import com.wierzbadev.exerciseengine.notifications.application.service.NotificationService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.event.EventListener;
@@ -12,9 +13,9 @@ public class NotifyExerciseSessionCompletedHandler {
     private final NotificationService notificationService;
 
     @EventListener
-    public void handle(String id) {
+    public void handle(WorkoutCompletedEvent event) {
         notificationService.create(
-                id,
+                event.keycloakId(),
                 "title...",
                 "message..."
         );
