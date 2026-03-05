@@ -13,16 +13,25 @@ import java.util.List;
 @NoArgsConstructor
 @Entity
 @Table(name = "training_plans")
+
+/*
+CREATE UNIQUE INDEX unique_active_plan_per_user
+ON training_plan(keycloak_id)
+WHERE active = true;
+ */
+
 public class TrainingPlanEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    private Long userId;
+    private String keycloakId;
 
     private int currentWeek;
     private int blockLength;
+
+    private boolean active;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "plan_template_id", nullable = false)

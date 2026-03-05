@@ -69,7 +69,7 @@ public class DevDataInitializer implements CommandLineRunner {
         template = templateRepository.save(template);
 
         TrainingPlan plan =
-                TrainingPlan.createFromTemplate(1L, template);
+                TrainingPlan.createFromTemplate("483ec00d-3b9c-46ff-a454-43d6c28dd9c7", template);
 
         trainingPlanRepository.saveTrainingPlan(plan);
     }

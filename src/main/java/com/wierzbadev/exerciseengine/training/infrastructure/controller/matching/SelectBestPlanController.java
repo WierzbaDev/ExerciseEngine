@@ -6,6 +6,8 @@ import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.repository.query.Param;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -20,8 +22,10 @@ public class SelectBestPlanController {
 
     @PostMapping
     public ResponseEntity<Long> selectBestPlan(
-            @Param("id") Long userId,
+            @AuthenticationPrincipal Jwt jwt,
             @RequestBody @Valid SelectBestPlanRequest request) {
+
+        String keycloakId = jwt.getSubject();
 
         SelectBestPlanCommand command = new SelectBestPlanCommand(
                 request.goal(),
@@ -33,6 +37,6 @@ public class SelectBestPlanController {
                 request.availableEquipment()
         );
 
-        return ResponseEntity.ok(useCase.execute(userId, command));
+        return ResponseEntity.ok(useCase.execute(keycloakId, command));
     }
 }

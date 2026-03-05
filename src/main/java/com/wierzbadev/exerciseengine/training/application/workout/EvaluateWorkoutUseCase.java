@@ -42,11 +42,10 @@ public class EvaluateWorkoutUseCase {
     @Transactional(isolation = Isolation.READ_COMMITTED, propagation = Propagation.REQUIRES_NEW)
     public ProgressionDecision execute(
             String keycloakId,
-            Long userId, // after mvp refactor userId to keycloakId
             Long exerciseId,
             List<SetInput> setInputs
     ) {
-        TrainingPlan plan = repository.findTrainingPlanByUserId(userId)
+        TrainingPlan plan = repository.findTrainingPlanByUserId(keycloakId)
                 .orElseThrow(() -> new PlanException(PlanError.NO_FOUND_PLAN_FOR_USER));
 
         Exercise exercise = plan.findExercise(exerciseId); // FIXME issue after change next plan

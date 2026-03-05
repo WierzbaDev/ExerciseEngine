@@ -18,7 +18,7 @@ public class JpaTrainingPlanQueryRepository implements TrainingPlanQueryReposito
     private final EntityManager entityManager;
 
     @Override
-    public TrainingPlanView findByUserId(Long userId) {
+    public TrainingPlanView findByKeycloakId(String keycloakId) {
         var rows = entityManager.createQuery("""
             select
                 tp.id,
@@ -32,9 +32,10 @@ public class JpaTrainingPlanQueryRepository implements TrainingPlanQueryReposito
             from ExerciseStateEntity  es
             join es.trainingPlan tp
             join es.exerciseDefinition d
-            where tp.userId = :userId
+            where tp.keycloakId = :keycloakId
+            and tp.active = true
         """, Object[].class)
-        .setParameter("userId", userId)
+        .setParameter("keycloakId", keycloakId)
         .getResultList();
 
         if (rows.isEmpty()) {
@@ -57,7 +58,7 @@ public class JpaTrainingPlanQueryRepository implements TrainingPlanQueryReposito
 
         return new TrainingPlanView(
                 planId,
-                userId,
+                keycloakId,
                 currentWeek,
                 blockLength,
                 exercises

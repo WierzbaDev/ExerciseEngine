@@ -27,12 +27,13 @@ public class TrainingPlanMapper {
 
         return new TrainingPlan(
                 entity.getId(),
-                entity.getUserId(),
+                entity.getKeycloakId(),
                 entity.getTemplate().getId(),
                 entity.getCurrentWeek(),
                 entity.getBlockLength(),
                 entity.getTemplate().getCycleLengthWeeks(),
-                exercises
+                exercises,
+                entity.isActive()
         );
     }
 
@@ -45,7 +46,7 @@ public class TrainingPlanMapper {
         TrainingPlanEntity entity = new TrainingPlanEntity();
 
         entity.setId(trainingPlan.getId());
-        entity.setUserId(trainingPlan.getUserId());
+        entity.setKeycloakId(trainingPlan.getKeycloakId());
         entity.setCurrentWeek(trainingPlan.getCurrentWeek());
         entity.setBlockLength(trainingPlan.getBlockLength());
         entity.setTemplate(templateEntity);
@@ -62,6 +63,8 @@ public class TrainingPlanMapper {
 
             entity.getExercises().add(exerciseEntity);
         }
+
+        entity.setActive(trainingPlan.isActive());
 
         return entity;
     }

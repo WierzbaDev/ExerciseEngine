@@ -95,7 +95,7 @@ class ProgressionScenarioTest {
         TrainingPlan plan =
                 new TrainingPlan(
                         null,
-                        1L,
+                        "abc",
                         1L,
                         1,
                         4,

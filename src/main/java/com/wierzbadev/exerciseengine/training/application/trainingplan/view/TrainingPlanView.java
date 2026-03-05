@@ -4,7 +4,7 @@ import java.util.List;
 
 public record TrainingPlanView(
         Long planId,
-        Long userId,
+        String keycloakId,
         int currentWeek,
         int blockLength,
         List<ExerciseView> exercises

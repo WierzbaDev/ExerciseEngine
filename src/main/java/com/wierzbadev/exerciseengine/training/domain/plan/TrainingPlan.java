@@ -1,6 +1,9 @@
 package com.wierzbadev.exerciseengine.training.domain.plan;
 
 import com.wierzbadev.exerciseengine.training.domain.decision.ProgressionDecision;
+import com.wierzbadev.exerciseengine.training.domain.exceptions.exercise.ExerciseError;
+import com.wierzbadev.exerciseengine.training.domain.exceptions.exercise.ExerciseException;
+import com.wierzbadev.exerciseengine.training.domain.exceptions.plan.PlanException;
 import com.wierzbadev.exerciseengine.training.domain.session.ExerciseSession;
 import com.wierzbadev.exerciseengine.training.domain.shared.valueobject.Reps;
 import com.wierzbadev.exerciseengine.training.domain.shared.valueobject.Weight;
@@ -16,12 +19,14 @@ import java.util.stream.Collectors;
 @AllArgsConstructor
 public class TrainingPlan {
     private final Long id;
-    private final Long userId;
+    private final String keycloakId;
     private final Long templateId;
     private final int currentWeek;
     private final int blockLength;
     private final Integer cycleLengthWeeks;
     private final List<Exercise> exercises;
+
+    private boolean active;
 
     public void apply(ProgressionDecision decision, Exercise exercise) {
 
@@ -39,15 +44,19 @@ public class TrainingPlan {
         }
     }
 
+    public void deactivate() {
+        active = false;
+    }
+
     public Exercise findExercise(Long exerciseId) {
         return exercises.stream()
                 .filter(e -> e.getId().equals(exerciseId))
                 .findFirst()
-                .orElseThrow();
+                .orElseThrow(() -> new ExerciseException(ExerciseError.EXERCISE_NOT_FOUND));
     }
 
     public static TrainingPlan createFromTemplate(
-            Long userId,
+            String keycloakId,
             PlanTemplate template
     ) {
 
@@ -68,12 +77,13 @@ public class TrainingPlan {
 
         return new TrainingPlan(
                 null,
-                userId,
+                keycloakId,
                 template.getId(),
                 1,
                 template.getCycleLengthWeeks().value(),
                 null,
-                exercises
+                exercises,
+                true
         );
     }
 
