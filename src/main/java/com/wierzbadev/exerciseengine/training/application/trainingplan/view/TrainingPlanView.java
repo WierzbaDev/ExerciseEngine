@@ -7,6 +7,7 @@ public record TrainingPlanView(
         String keycloakId,
         int currentWeek,
         int blockLength,
+        int sessionsPerWeek,
         List<ExerciseView> exercises
 ) {
 }
