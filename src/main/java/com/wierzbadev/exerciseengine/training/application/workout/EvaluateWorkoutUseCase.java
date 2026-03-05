@@ -1,6 +1,8 @@
 package com.wierzbadev.exerciseengine.training.application.workout;
 
+import com.wierzbadev.exerciseengine.common.shared.events.ExerciseSessionCompletedEvent;
 import com.wierzbadev.exerciseengine.training.WorkoutEvaluation;
+import com.wierzbadev.exerciseengine.training.application.matching.SelectBestPlanUseCase;
 import com.wierzbadev.exerciseengine.training.domain.decision.ProgressionDecision;
 import com.wierzbadev.exerciseengine.training.domain.exceptions.plan.PlanError;
 import com.wierzbadev.exerciseengine.training.domain.exceptions.plan.PlanException;
@@ -18,11 +20,13 @@ import com.wierzbadev.exerciseengine.training.domain.shared.valueobject.Reps;
 import com.wierzbadev.exerciseengine.training.domain.shared.valueobject.Rpe;
 import com.wierzbadev.exerciseengine.training.domain.shared.valueobject.Weight;
 import lombok.RequiredArgsConstructor;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Isolation;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Service
@@ -32,21 +36,26 @@ public class EvaluateWorkoutUseCase {
     private final TrainingPlanRepository repository;
     private final WorkoutEvaluation workoutEvaluation;
     private final ExerciseSessionRepository sessionRepository;
+    private final SelectBestPlanUseCase selectNextPlan;
+    private final ApplicationEventPublisher eventPublisher;
 
-    @Transactional(isolation = Isolation.READ_COMMITTED, propagation = Propagation.REQUIRED)
+    @Transactional(isolation = Isolation.READ_COMMITTED, propagation = Propagation.REQUIRES_NEW)
     public ProgressionDecision execute(
-            Long userId,
+            String keycloakId,
+            Long userId, // after mvp refactor userId to keycloakId
             Long exerciseId,
             List<SetInput> setInputs
     ) {
         TrainingPlan plan = repository.findTrainingPlanByUserId(userId)
                 .orElseThrow(() -> new PlanException(PlanError.NO_FOUND_PLAN_FOR_USER));
 
-        Exercise exercise = plan.findExercise(exerciseId);
+        Exercise exercise = plan.findExercise(exerciseId); // FIXME issue after change next plan
 
         ExerciseSession currentSession = buildSession(exerciseId, setInputs);
 
         sessionRepository.save(currentSession);
+
+        publishSessionCompleteEvent(keycloakId, exerciseId, currentSession);
 
         List<ExerciseSession> history =
                 sessionRepository.findLastSessions(exerciseId, 5);
@@ -66,6 +75,10 @@ public class EvaluateWorkoutUseCase {
                 );
 
         repository.saveTrainingPlan(plan);
+
+        /*TODO if (plan.isCompletedPlan()) {
+            selectNextPlan.execute(userId, null);
+        }*/
 
         return decision;
     }
@@ -127,5 +140,24 @@ public class EvaluateWorkoutUseCase {
                 .count();
 
         return (double) regressionCount / history.lastSessions().size();
+    }
+
+    private void publishSessionCompleteEvent(String keycloakId, Long exerciseId, ExerciseSession currentSession) {
+
+        List<ExerciseSessionCompletedEvent.SetData> setData = currentSession.sets().stream()
+                        .map(c -> new ExerciseSessionCompletedEvent.SetData(
+                           c.weight().getWeight(),
+                           c.reps().getReps(),
+                           c.rpe().value(),
+                           c.failed()
+                        )).toList();
+
+
+        eventPublisher.publishEvent(new ExerciseSessionCompletedEvent(
+                keycloakId,
+                exerciseId,
+                LocalDateTime.now(),
+                setData
+        ));
     }
 }

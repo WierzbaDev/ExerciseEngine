@@ -23,7 +23,7 @@ public class JpaExerciseRepository implements TrainingPlanRepository {
 
     @Override
     public Optional<TrainingPlan> findTrainingPlanByUserId(Long userId) {
-        var entity = jpaTrainingPlan.findTrainingPlanEntityByUserId(userId);
+        var entity = jpaTrainingPlan.findFirstByUserIdOrderByIdDesc(userId);
 
         if (entity.isPresent()) {
             var domain = trainingPlanMapper.toDomain(entity.get());
