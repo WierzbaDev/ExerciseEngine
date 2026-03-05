@@ -17,7 +17,7 @@ import org.springframework.web.filter.OncePerRequestFilter;
 import java.io.IOException;
 import java.util.List;
 
-@Profile("!test")
+@Profile("!test && !dev")
 @Component
 @RequiredArgsConstructor
 public class TermsAcceptedFilter extends OncePerRequestFilter {
