@@ -1,10 +1,10 @@
-package com.wierzbadev.exerciseengine.training.domain.shared;
+package com.wierzbadev.exerciseengine.training.application.profile.command;
 
 import com.wierzbadev.exerciseengine.training.domain.template.valueobject.*;
 
 import java.util.Set;
 
-public record UserProfile(
+public record CreateProfileCommand(
         TrainingGoal goal,
         ExperienceLevel level,
         FatigueProfile fatigueTolerance,

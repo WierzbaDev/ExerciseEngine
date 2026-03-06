@@ -2,13 +2,15 @@ package com.wierzbadev.exerciseengine.training.application.matching;
 
 import com.wierzbadev.exerciseengine.training.domain.exceptions.plan.PlanError;
 import com.wierzbadev.exerciseengine.training.domain.exceptions.plan.PlanException;
+import com.wierzbadev.exerciseengine.training.domain.exceptions.userprofile.UserProfileError;
+import com.wierzbadev.exerciseengine.training.domain.exceptions.userprofile.UserProfileException;
 import com.wierzbadev.exerciseengine.training.domain.matching.PlanMatchingService;
 import com.wierzbadev.exerciseengine.training.domain.plan.TrainingPlan;
 import com.wierzbadev.exerciseengine.training.domain.plan.TrainingPlanRepository;
-import com.wierzbadev.exerciseengine.training.domain.shared.UserProfile;
+import com.wierzbadev.exerciseengine.training.domain.profile.UserProfile;
+import com.wierzbadev.exerciseengine.training.domain.profile.UserProfileRepository;
 import com.wierzbadev.exerciseengine.training.domain.template.PlanTemplate;
 import com.wierzbadev.exerciseengine.training.domain.template.PlanTemplateRepository;
-import com.wierzbadev.exerciseengine.training.domain.template.valueobject.SessionDurationRange;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -23,21 +25,13 @@ public class SelectBestPlanUseCase {
     private final PlanTemplateRepository templateRepository;
     private final PlanMatchingService matchingService;
     private final TrainingPlanRepository trainingPlanRepository;
+    private final UserProfileRepository userProfileRepository;
 
     @Transactional
     public Long execute(String keycloakId, SelectBestPlanCommand command) {
 
-        UserProfile profile = new UserProfile(
-                command.goal(),
-                command.level(),
-                command.fatigue(),
-                command.daysPerWeek(),
-                command.availableEquipment(),
-                new SessionDurationRange(
-                        command.minMinutes(),
-                        command.maxMinutes()
-                )
-        );
+        UserProfile profile = userProfileRepository.findByKeycloakId(keycloakId)
+                        .orElseThrow(() -> new UserProfileException(UserProfileError.USER_PROFILE_NOT_FOUND));
 
         trainingPlanRepository.findActiveByKeycloakId(keycloakId)
                 .ifPresent(plan -> {
