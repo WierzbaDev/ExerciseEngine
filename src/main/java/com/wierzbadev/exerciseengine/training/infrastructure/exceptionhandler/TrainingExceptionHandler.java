@@ -10,6 +10,7 @@ import com.wierzbadev.exerciseengine.training.domain.exceptions.reps.RepsExcepti
 import com.wierzbadev.exerciseengine.training.domain.exceptions.rpe.RpeException;
 import com.wierzbadev.exerciseengine.training.domain.exceptions.session.SessionException;
 import com.wierzbadev.exerciseengine.training.domain.exceptions.template.PlanTemplateException;
+import com.wierzbadev.exerciseengine.training.domain.exceptions.userprofile.UserProfileException;
 import com.wierzbadev.exerciseengine.training.domain.exceptions.weight.WeightException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -176,6 +177,22 @@ public class TrainingExceptionHandler {
     public ResponseEntity<?> weightExceptionHandler(WeightException ex) {
         HttpStatus status = switch (ex.getError()) {
             case WEIGHT_INVALID_RANGE ->   HttpStatus.BAD_REQUEST;
+        };
+
+        ErrorResponse response = new ErrorResponse(
+                ex.getError().name(),
+                ex.getMessage(),
+                Instant.now()
+        );
+
+        return ResponseEntity.status(status).body(response);
+    }
+
+    @ExceptionHandler(UserProfileException.class)
+    public ResponseEntity<?> userProfileExceptionHandler(UserProfileException ex) {
+        HttpStatus status = switch (ex.getError()) {
+            case USER_PROFILE_NOT_FOUND -> HttpStatus.NOT_FOUND;
+            case USER_PROFILE_INVALID_DATE_OF_WEEK ->  HttpStatus.BAD_REQUEST;
         };
 
         ErrorResponse response = new ErrorResponse(

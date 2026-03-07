@@ -1,6 +1,6 @@
 package com.wierzbadev.exerciseengine.training.domain.matching;
 
-import com.wierzbadev.exerciseengine.training.domain.shared.UserProfile;
+import com.wierzbadev.exerciseengine.training.domain.profile.UserProfile;
 import com.wierzbadev.exerciseengine.training.domain.template.PlanTemplate;
 import com.wierzbadev.exerciseengine.training.domain.template.valueobject.ExperienceLevel;
 
