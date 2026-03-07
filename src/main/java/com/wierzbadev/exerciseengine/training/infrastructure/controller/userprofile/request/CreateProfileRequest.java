@@ -1,4 +1,4 @@
-package com.wierzbadev.exerciseengine.training.infrastructure.controller.userprofile;
+package com.wierzbadev.exerciseengine.training.infrastructure.controller.userprofile.request;
 
 import com.wierzbadev.exerciseengine.training.domain.template.valueobject.*;
 import jakarta.validation.constraints.NotNull;

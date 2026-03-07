@@ -192,6 +192,7 @@ public class TrainingExceptionHandler {
     public ResponseEntity<?> userProfileExceptionHandler(UserProfileException ex) {
         HttpStatus status = switch (ex.getError()) {
             case USER_PROFILE_NOT_FOUND -> HttpStatus.NOT_FOUND;
+            case USER_PROFILE_INVALID_DATE_OF_WEEK ->  HttpStatus.BAD_REQUEST;
         };
 
         ErrorResponse response = new ErrorResponse(

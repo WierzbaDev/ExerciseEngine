@@ -16,7 +16,8 @@ public class UserProfileMapper {
                 e.getDurationRange().getMaxMinutes()
         );
 
-        return UserProfile.create(
+        return UserProfile.restore(
+                e.getId(),
                 e.getKeycloakId(),
                 e.getGoal(),
                 e.getLevel(),

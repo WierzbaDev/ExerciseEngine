@@ -1,16 +1,16 @@
 package com.wierzbadev.exerciseengine.training.infrastructure.controller.userprofile;
 
+import com.wierzbadev.exerciseengine.training.application.profile.ChangeProfileUseCase;
 import com.wierzbadev.exerciseengine.training.application.profile.CreateProfileUseCase;
 import com.wierzbadev.exerciseengine.training.application.profile.command.CreateProfileCommand;
+import com.wierzbadev.exerciseengine.training.application.profile.command.UpdateUserProfile;
+import com.wierzbadev.exerciseengine.training.infrastructure.controller.userprofile.request.CreateProfileRequest;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.oauth2.jwt.Jwt;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequiredArgsConstructor
@@ -18,6 +18,7 @@ import org.springframework.web.bind.annotation.RestController;
 public class UserProfileController {
 
     private final CreateProfileUseCase createProfileUseCase;
+    private final ChangeProfileUseCase changeProfileUseCase;
 
     @PostMapping
     public ResponseEntity<Void> createProfile(@AuthenticationPrincipal Jwt jwt,
@@ -33,6 +34,18 @@ public class UserProfileController {
         );
 
         createProfileUseCase.execute(keycloakId, command);
+        return ResponseEntity.noContent().build();
+    }
+
+    @PatchMapping
+    public ResponseEntity<Void> updateProfile(
+            @AuthenticationPrincipal Jwt jwt,
+            @RequestBody UpdateUserProfile command
+            ) {
+        String keycloakId = jwt.getSubject();
+
+        changeProfileUseCase.execute(keycloakId, command);
+
         return ResponseEntity.noContent().build();
     }
 }

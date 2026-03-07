@@ -1,16 +1,22 @@
 package com.wierzbadev.exerciseengine.training.domain.profile;
 
+import com.wierzbadev.exerciseengine.training.domain.exceptions.userprofile.UserProfileError;
+import com.wierzbadev.exerciseengine.training.domain.exceptions.userprofile.UserProfileException;
 import com.wierzbadev.exerciseengine.training.domain.template.valueobject.*;
 import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
+import lombok.ToString;
 import lombok.experimental.Accessors;
+import lombok.extern.slf4j.Slf4j;
 
 import java.util.Set;
 
+@Slf4j
 @Getter
 @Accessors(fluent = true)
 @AllArgsConstructor(access = AccessLevel.PRIVATE)
+@ToString
 public class UserProfile {
     private final Long id;
     private final String keycloakId;
@@ -69,31 +75,24 @@ public class UserProfile {
         );
     }
 
-    public void changeGoal(TrainingGoal newGoal) {
-        this.goal = newGoal;
-    }
+    public void update(
+            TrainingGoal goal,
+            ExperienceLevel level,
+            FatigueProfile fatigueTolerance,
+            Integer daysPerWeek,
+            Set<EquipmentType> availableEquipments,
+            SessionDurationRange sessionDuration
+    ) {
 
-    public void changeLevel(ExperienceLevel newLevel) {
-        this.level = newLevel;
-    }
+        if (daysPerWeek != null)
+            if (daysPerWeek < 1 || daysPerWeek > 7) {
+                throw new UserProfileException(UserProfileError.USER_PROFILE_INVALID_DATE_OF_WEEK);
+            }
 
-    public void changeFatigueTolerance(FatigueProfile newFatigueTolerance) {
-        this.fatigueTolerance = newFatigueTolerance;
-    }
-
-    public void changeSessionDuration(SessionDurationRange newSessionDuratio) {
-        this.sessionDuration = newSessionDuratio;
-    }
-
-    public void changeAvailableEquipments(Set<EquipmentType> newAvailableEquipments) {
-        this.availableEquipments = Set.copyOf(newAvailableEquipments);
-    }
-
-    public void changeDaysPerWeek(int newDaysPerWeek) {
-        if (newDaysPerWeek < 1 || newDaysPerWeek > 7) {
-            throw new IllegalArgumentException("Days per week must be between 1 and 7");
-        }
-
-        this.daysPerWeek = newDaysPerWeek;
+        if (goal != null) this.goal = goal;
+        if (level != null) this.level = level;
+        if (fatigueTolerance != null) this.fatigueTolerance = fatigueTolerance;
+        if (sessionDuration != null) this.sessionDuration = sessionDuration;
+        if (availableEquipments != null) this.availableEquipments = availableEquipments;
     }
 }
