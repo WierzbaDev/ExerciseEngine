@@ -3,6 +3,7 @@ package com.wierzbadev.exerciseengine.billing.infrastructure.persistence.jpa;
 import com.wierzbadev.exerciseengine.billing.domain.payment.valueobject.UserId;
 import com.wierzbadev.exerciseengine.billing.domain.subscription.Subscription;
 import com.wierzbadev.exerciseengine.billing.domain.subscription.SubscriptionRepository;
+import com.wierzbadev.exerciseengine.billing.infrastructure.mapper.SubscriptionMapper;
 import com.wierzbadev.exerciseengine.billing.infrastructure.persistence.repository.SpringSubscriptionRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Repository;
@@ -14,10 +15,12 @@ import java.util.Optional;
 public class JpaSubscriptionRepository implements SubscriptionRepository {
 
     private final SpringSubscriptionRepository repository;
+    private final SubscriptionMapper mapper;
 
     @Override
     public Optional<Subscription> findByUserId(UserId userId) {
-        return Optional.empty();
+        return repository.findByKeycloakId(userId.keycloakId())
+                .map(mapper::toDomain);
     }
 
     @Override
@@ -27,6 +30,6 @@ public class JpaSubscriptionRepository implements SubscriptionRepository {
 
     @Override
     public void save(Subscription subscription) {
-
+        repository.save(mapper.toEntity(subscription));
     }
 }
