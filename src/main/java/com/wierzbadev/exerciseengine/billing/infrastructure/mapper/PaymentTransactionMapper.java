@@ -15,7 +15,7 @@ public class PaymentTransactionMapper {
                 e.getProvider(),
                 e.getProductId(),
                 e.getStatus(),
-                e.getRecipe(),
+                e.getProviderTransactionId(),
                 e.getCreatedAt()
         );
     }
@@ -27,7 +27,7 @@ public class PaymentTransactionMapper {
         entity.setKeycloakId(d.getUserId().keycloakId());
         entity.setProvider(d.getProvider());
         entity.setStatus(d.getStatus());
-        entity.setRecipe(d.getRecipe());
+        entity.setProviderTransactionId(d.getProviderTransactionId());
         entity.setCreatedAt(d.getCreatedAt());
 
         return entity;

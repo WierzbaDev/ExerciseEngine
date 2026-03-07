@@ -14,9 +14,6 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.time.Instant;
-import java.time.temporal.ChronoUnit;
-
 @Slf4j
 @Service
 @RequiredArgsConstructor
@@ -30,7 +27,7 @@ public class VerifyPaymentTransactionUseCase {
     public void execute(String keycloakId, PaymentVerificationCommand cmd) {
 
         VerificationProvider provider = factory.getProvider(cmd.provider());
-        boolean valid = provider.verify(cmd.receipt());
+        boolean valid = provider.verify(cmd.providerTransactionId());
 
         var userId = new UserId(keycloakId);
 
@@ -38,8 +35,8 @@ public class VerifyPaymentTransactionUseCase {
             throw new PaymentException(PaymentError.INVALID_PAYMENT);
         }
 
-        if (repository.existsByReceipt(cmd.receipt())) {
-            log.warn("Payment transaction already exists for receipt {}", cmd.receipt());
+        if (repository.existsByProviderTransactionId(cmd.providerTransactionId())) {
+            log.warn("Payment transaction already exists for providerTransactionId {}", cmd.providerTransactionId());
             return;
         }
 
@@ -47,7 +44,7 @@ public class VerifyPaymentTransactionUseCase {
                 userId,
                 cmd.provider(),
                 cmd.productId(),
-                cmd.receipt()
+                cmd.providerTransactionId()
         );
 
         repository.save(paymentTransaction);

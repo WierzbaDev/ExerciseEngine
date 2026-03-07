@@ -23,19 +23,19 @@ public class PaymentTransaction {
 
     private PaymentStatus status;
 
-    private String recipe;
+    private String providerTransactionId;
 
     private Instant createdAt;
 
     public static PaymentTransaction create(
-            UserId id,
+            UserId userId,
             Provider provider,
             String productId,
             String recipe
     ) {
         return new PaymentTransaction(
                 null,
-                id,
+                userId,
                 provider,
                 productId,
                 PaymentStatus.SUCCESS,
@@ -62,9 +62,5 @@ public class PaymentTransaction {
                 recipe,
                 creationTime
         );
-    }
-
-    public void updateReceipt(String receipt) {
-        this.recipe = receipt;
     }
 }

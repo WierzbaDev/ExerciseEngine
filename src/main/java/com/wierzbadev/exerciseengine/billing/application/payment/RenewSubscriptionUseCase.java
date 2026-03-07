@@ -19,26 +19,27 @@ public class RenewSubscriptionUseCase {
     private final PaymentTransactionRepository paymentRepository;
 
     @Transactional
-    public void execute(String keycloakId, String receipt) {
+    public void execute(String keycloakId, RenewSubscribeCommand cmd) {
 
         var userId = new UserId(keycloakId);
+
+        if (paymentRepository.existsByProviderTransactionId(cmd.providerTransactionId())) {
+            log.warn("Duplicate renew providerTransactionId found for providerTransactionId: {}", cmd.providerTransactionId());
+            return;
+        }
 
         Subscription subscription = repository.findByUserId(userId)
                 .orElseThrow();
 
-        if (paymentRepository.existsByReceipt(receipt)) {
-            log.warn("Duplicate renew receipt found for receipt: {}", receipt);
-            return;
-        }
-
-
         subscription.extendPremiumForDays(30);
 
 
-        PaymentTransaction transaction = paymentRepository.findByUserId(userId)
-                        .orElseThrow();
-
-        transaction.updateReceipt(receipt);
+        PaymentTransaction transaction = PaymentTransaction.create(
+                userId,
+                cmd.provider(),
+                cmd.productId(),
+                cmd.providerTransactionId()
+        );
 
         repository.save(subscription);
         paymentRepository.save(transaction);

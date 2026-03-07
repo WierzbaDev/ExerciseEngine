@@ -30,7 +30,7 @@ public class PaymentTransactionEntity {
     @Enumerated(EnumType.STRING)
     private PaymentStatus status;
 
-    private String recipe;
+    private String providerTransactionId;
 
     private Instant createdAt;
 }

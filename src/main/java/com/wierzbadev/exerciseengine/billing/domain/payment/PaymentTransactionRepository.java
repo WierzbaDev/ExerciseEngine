@@ -6,6 +6,6 @@ import java.util.Optional;
 
 public interface PaymentTransactionRepository {
     void save(PaymentTransaction transaction);
-    boolean existsByReceipt(String receipt);
+    boolean existsByProviderTransactionId(String providerTransactionId);
     Optional<PaymentTransaction> findByUserId(UserId userId);
 }

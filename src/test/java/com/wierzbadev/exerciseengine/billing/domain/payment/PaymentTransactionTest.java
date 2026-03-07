@@ -30,7 +30,7 @@ class PaymentTransactionTest {
         assertEquals(Provider.GOOGLE, transaction.getProvider());
         assertEquals("cda", transaction.getProductId());
         assertEquals(PaymentStatus.SUCCESS, transaction.getStatus());
-        assertEquals("qwerty", transaction.getRecipe());
+        assertEquals("qwerty", transaction.getProviderTransactionId());
         assertNotNull(transaction.getCreatedAt());
     }
 
@@ -42,7 +42,7 @@ class PaymentTransactionTest {
         var provider = Provider.GOOGLE;
         var productId = "product";
         var status = PaymentStatus.SUCCESS;
-        var recipe = "receipt";
+        var recipe = "providerTransactionId";
         var createdAt = Instant.now();
 
         PaymentTransaction restored = PaymentTransaction.restore(
@@ -60,24 +60,7 @@ class PaymentTransactionTest {
         assertEquals(provider, restored.getProvider());
         assertEquals(productId, restored.getProductId());
         assertEquals(status, restored.getStatus());
-        assertEquals(recipe, restored.getRecipe());
+        assertEquals(recipe, restored.getProviderTransactionId());
         assertEquals(createdAt, restored.getCreatedAt());
-    }
-
-    @Test
-    void should_update_receipt() {
-
-        var userId = new UserId("abc");
-
-        PaymentTransaction transaction = PaymentTransaction.create(
-                userId,
-                Provider.GOOGLE,
-                "cda",
-                "qwerty"
-        );
-
-        transaction.updateReceipt("qwe");
-
-        assertEquals("qwe", transaction.getRecipe());
     }
 }

@@ -23,8 +23,8 @@ public class JpaPaymentTransactionRepository implements PaymentTransactionReposi
     }
 
     @Override
-    public boolean existsByReceipt(String receipt) {
-        return repository.existsByRecipe(receipt);
+    public boolean existsByProviderTransactionId(String providerTransactionId) {
+        return repository.existsByProviderTransactionId(providerTransactionId);
     }
 
     @Override
