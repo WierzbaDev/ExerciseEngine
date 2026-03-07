@@ -1,0 +1,28 @@
+package com.wierzbadev.exerciseengine.billing.application.entitlement;
+
+import com.wierzbadev.exerciseengine.billing.domain.payment.valueobject.UserId;
+import com.wierzbadev.exerciseengine.billing.domain.subscription.Subscription;
+import com.wierzbadev.exerciseengine.billing.domain.subscription.SubscriptionRepository;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
+
+@Service
+@RequiredArgsConstructor
+public class EntitlementService {
+
+    private final SubscriptionRepository repository;
+
+    public boolean canWorkout(String userId) {
+        Subscription subscription = repository.findByUserId(new UserId(userId))
+                .orElseThrow(() -> new IllegalStateException(""));
+
+        return subscription.canWorkout();
+    }
+
+    public boolean isPremium(String userId) {
+        Subscription subscription = repository.findByUserId(new UserId(userId))
+                .orElseThrow(() -> new IllegalStateException(""));
+
+        return subscription.isPremiumActive();
+    }
+}
