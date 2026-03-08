@@ -2,6 +2,7 @@ package com.wierzbadev.exerciseengine.training.application.workout;
 
 import com.wierzbadev.exerciseengine.billing.application.entitlement.port.EntitlementQuery;
 import com.wierzbadev.exerciseengine.common.shared.events.ExerciseSessionCompletedEvent;
+import com.wierzbadev.exerciseengine.common.shared.events.WorkoutCompletedEvent;
 import com.wierzbadev.exerciseengine.training.WorkoutEvaluation;
 import com.wierzbadev.exerciseengine.training.application.matching.SelectBestPlanUseCase;
 import com.wierzbadev.exerciseengine.training.domain.decision.ProgressionDecision;
@@ -43,7 +44,6 @@ public class EvaluateWorkoutUseCase {
     private final SelectBestPlanUseCase selectNextPlan;
     private final ApplicationEventPublisher eventPublisher;
     private final EntitlementQuery entitlementQuery;
-    //private final WorkoutSessionRepository workoutSessionRepository;
 
     @Transactional(isolation = Isolation.READ_COMMITTED, propagation = Propagation.REQUIRES_NEW)
     public ProgressionDecision execute(
@@ -61,12 +61,6 @@ public class EvaluateWorkoutUseCase {
         // ===== find plan
         TrainingPlan plan = repository.findTrainingPlanByUserId(keycloakId)
                 .orElseThrow(() -> new PlanException(PlanError.NO_FOUND_PLAN_FOR_USER));
-
-//        WorkoutSession workoutSession = workoutSessionRepository.findActiveByUserId(keycloakId)
-//                .orElseGet(WorkoutSession.start(
-//                        keycloakId,
-//                        plan.getExercises().
-//                ));
 
         Exercise exercise = plan.findExercise(exerciseId); // FIXME issue after change next plan
 
@@ -87,21 +81,15 @@ public class EvaluateWorkoutUseCase {
 
         // start workout
         if (doneExercises == 1) {
-            // start workout
-            System.out.println("====== STARTED EXERCISE");
             log.info("Started workout: {} for user: {}", plan.getId(), keycloakId);
         }
-
-        System.out.println("+++++ LOG " + doneExercises);
 
         // finished workout
         if (doneExercises == totalExercises) {
             // completed
-            System.out.println("====== FINISHED WORKOUT");
-
             log.info("Finished workout: {} for user: {}", plan.getId(), keycloakId);
-
             plan.workoutCompleted();
+            eventPublisher.publishEvent(new WorkoutCompletedEvent(keycloakId));
         }
 
         // publish completed session event
@@ -125,10 +113,6 @@ public class EvaluateWorkoutUseCase {
                 );
 
         repository.saveTrainingPlan(plan);
-
-        /*TODO if (plan.isCompletedPlan()) {
-            selectNextPlan.execute(userId, null);
-        }*/
 
         if (plan.isCompletedPlan()) {
             log.info("Completed plan {} for user {}", plan.getId(), keycloakId);
