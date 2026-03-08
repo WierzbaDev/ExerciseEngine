@@ -10,6 +10,7 @@ import com.wierzbadev.exerciseengine.training.domain.shared.valueobject.Reps;
 import com.wierzbadev.exerciseengine.training.domain.shared.valueobject.Weight;
 import com.wierzbadev.exerciseengine.training.domain.template.*;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Isolation;
 import org.springframework.transaction.annotation.Propagation;
@@ -20,6 +21,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.stream.Collectors;
 
+@Slf4j
 @Service
 @RequiredArgsConstructor
 public class CreateTrainingPlanUseCase {
@@ -85,6 +87,8 @@ public class CreateTrainingPlanUseCase {
         }
 
         repository.save(template);
+
+        log.info("Created training plan for {}", command.name());
 
         return template.getId();
     }

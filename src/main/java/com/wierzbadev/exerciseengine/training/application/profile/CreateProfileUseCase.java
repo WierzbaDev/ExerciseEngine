@@ -6,14 +6,18 @@ import com.wierzbadev.exerciseengine.training.domain.exceptions.userprofile.User
 import com.wierzbadev.exerciseengine.training.domain.profile.UserProfile;
 import com.wierzbadev.exerciseengine.training.domain.profile.UserProfileRepository;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
+@Slf4j
 @Service
 @RequiredArgsConstructor
 public class CreateProfileUseCase {
 
     private final UserProfileRepository repository;
 
+    @Transactional
     public void execute(String keycloakId, CreateProfileCommand command) {
 
         if (repository.existsByKeycloakId(keycloakId)) {
@@ -29,6 +33,8 @@ public class CreateProfileUseCase {
                 command.availableEquipments(),
                 command.sessionDuration()
         );
+
+        log.info("Created profile: {}", profile);
 
         repository.save(profile);
     }
