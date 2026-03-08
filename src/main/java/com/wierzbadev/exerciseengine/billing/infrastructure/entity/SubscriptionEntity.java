@@ -22,8 +22,10 @@ public class SubscriptionEntity {
 
     private String keycloakId;
 
+    @Enumerated(EnumType.STRING)
     private PlanType planType;
 
+    @Enumerated(EnumType.STRING)
     private SubscriptionStatus status;
 
     private Instant expiresAt;

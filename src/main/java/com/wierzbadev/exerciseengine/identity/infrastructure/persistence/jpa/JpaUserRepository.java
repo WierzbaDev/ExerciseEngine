@@ -17,8 +17,9 @@ public class JpaUserRepository implements UserRepository {
     private final UserMapper mapper;
 
     @Override
-    public void save(User user) {
-        repository.save(mapper.toEntity(user));
+    public User save(User user) {
+        var entity = repository.save(mapper.toEntity(user));
+        return mapper.toDomain(entity);
     }
 
     @Override
