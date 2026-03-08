@@ -19,6 +19,7 @@ public class ExerciseMapper {
         return new Exercise(
                 e.getId(),
                 e.getExerciseDefinition().getId(),
+                e.getDayIndex(),
                 new Weight(e.getCurrentLoad()),
                 new Reps(e.getCurrentReps()),
                 e.getSets(),

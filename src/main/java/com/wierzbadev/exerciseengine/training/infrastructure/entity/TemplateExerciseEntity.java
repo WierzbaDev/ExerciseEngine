@@ -31,6 +31,6 @@ public class TemplateExerciseEntity {
     private double increment;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "plan_template_id")
-    private PlanTemplateEntity planTemplate;
+    @JoinColumn(name = "workout_day_id")
+    private TemplateWorkoutDayEntity workoutDay;
 }

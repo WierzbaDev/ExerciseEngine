@@ -2,6 +2,7 @@ package com.wierzbadev.exerciseengine.training.infrastructure.mapper;
 
 import com.wierzbadev.exerciseengine.training.domain.template.PlanTemplate;
 import com.wierzbadev.exerciseengine.training.domain.template.TemplateExercise;
+import com.wierzbadev.exerciseengine.training.domain.template.TemplateWorkoutDay;
 import com.wierzbadev.exerciseengine.training.domain.template.valueobject.CycleLengthWeeks;
 import com.wierzbadev.exerciseengine.training.domain.template.valueobject.PlanTemplateName;
 import com.wierzbadev.exerciseengine.training.domain.template.valueobject.SessionDurationRange;
@@ -9,6 +10,7 @@ import com.wierzbadev.exerciseengine.training.domain.template.valueobject.Sessio
 import com.wierzbadev.exerciseengine.training.infrastructure.entity.PlanTemplateEntity;
 import com.wierzbadev.exerciseengine.training.infrastructure.entity.SessionDurationRangeEmbeddable;
 import com.wierzbadev.exerciseengine.training.infrastructure.entity.TemplateExerciseEntity;
+import com.wierzbadev.exerciseengine.training.infrastructure.entity.TemplateWorkoutDayEntity;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
@@ -21,13 +23,14 @@ import java.util.stream.Collectors;
 @RequiredArgsConstructor
 public class PlanTemplateMapper {
 
-    private final TemplateExerciseMapper mapper;
+    private final TemplateWorkoutDayMapper mapper;
 
     public PlanTemplate toDomain(PlanTemplateEntity e) {
 
-        List<TemplateExercise> exercises = e.getExercises().stream()
+        List<TemplateWorkoutDay> workoutDays = e.getWorkoutDays().stream()
                 .map(mapper::toDomain)
                 .toList();
+
 
         return new PlanTemplate(
                 e.getId(),
@@ -43,16 +46,16 @@ public class PlanTemplateMapper {
                 ),
                 new CycleLengthWeeks(e.getCycleLengthWeeks()),
                 e.getRequiredEquipments(),
-                exercises
+                workoutDays
         );
     }
 
     public PlanTemplateEntity toEntity(PlanTemplate d) {
         PlanTemplateEntity entity = new PlanTemplateEntity();
 
-        List<TemplateExerciseEntity> exercises = d.getExercises().stream()
-                        .map(exercise -> mapper.toEntity(exercise, entity))
-                        .collect(Collectors.toCollection(ArrayList::new));
+        List<TemplateWorkoutDayEntity> dayEntities = d.getWorkoutDays().stream()
+                .map(mapper::toEntity)
+                .collect(Collectors.toCollection(ArrayList::new));
 
         entity.setName(d.getName().value());
         entity.setGoal(d.getGoal());
@@ -70,7 +73,7 @@ public class PlanTemplateMapper {
                 new HashSet<>(d.getRequiredEquipments())
         );
 
-        entity.setExercises(exercises);
+        entity.setWorkoutDays(dayEntities);
 
         return entity;
     }

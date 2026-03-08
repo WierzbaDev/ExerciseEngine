@@ -10,10 +10,7 @@ import com.wierzbadev.exerciseengine.training.domain.exceptions.plan.PlanExcepti
 import com.wierzbadev.exerciseengine.training.domain.plan.Exercise;
 import com.wierzbadev.exerciseengine.training.domain.plan.TrainingPlan;
 import com.wierzbadev.exerciseengine.training.domain.plan.TrainingPlanRepository;
-import com.wierzbadev.exerciseengine.training.domain.session.ExerciseHistory;
-import com.wierzbadev.exerciseengine.training.domain.session.ExerciseSession;
-import com.wierzbadev.exerciseengine.training.domain.session.ExerciseSessionRepository;
-import com.wierzbadev.exerciseengine.training.domain.session.ExerciseSet;
+import com.wierzbadev.exerciseengine.training.domain.session.*;
 import com.wierzbadev.exerciseengine.training.domain.shared.FailureType;
 import com.wierzbadev.exerciseengine.training.domain.shared.WorkoutContext;
 import com.wierzbadev.exerciseengine.training.domain.shared.valueobject.RegressionRatio;
@@ -40,6 +37,7 @@ public class EvaluateWorkoutUseCase {
     private final SelectBestPlanUseCase selectNextPlan;
     private final ApplicationEventPublisher eventPublisher;
     private final EntitlementQuery entitlementQuery;
+    //private final WorkoutSessionRepository workoutSessionRepository;
 
     @Transactional(isolation = Isolation.READ_COMMITTED, propagation = Propagation.REQUIRES_NEW)
     public ProgressionDecision execute(
@@ -54,6 +52,12 @@ public class EvaluateWorkoutUseCase {
 
         TrainingPlan plan = repository.findTrainingPlanByUserId(keycloakId)
                 .orElseThrow(() -> new PlanException(PlanError.NO_FOUND_PLAN_FOR_USER));
+
+//        WorkoutSession workoutSession = workoutSessionRepository.findActiveByUserId(keycloakId)
+//                .orElseGet(WorkoutSession.start(
+//                        keycloakId,
+//                        plan.getExercises().
+//                ));
 
         Exercise exercise = plan.findExercise(exerciseId); // FIXME issue after change next plan
 

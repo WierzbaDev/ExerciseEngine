@@ -8,6 +8,7 @@ import com.wierzbadev.exerciseengine.training.domain.template.valueobject.Progre
 import com.wierzbadev.exerciseengine.training.infrastructure.entity.ExerciseDefinitionEntity;
 import com.wierzbadev.exerciseengine.training.infrastructure.entity.PlanTemplateEntity;
 import com.wierzbadev.exerciseengine.training.infrastructure.entity.TemplateExerciseEntity;
+import com.wierzbadev.exerciseengine.training.infrastructure.entity.TemplateWorkoutDayEntity;
 import jakarta.persistence.EntityManager;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
@@ -34,7 +35,7 @@ public class TemplateExerciseMapper {
         );
     }
 
-    public TemplateExerciseEntity toEntity(TemplateExercise d, PlanTemplateEntity e) {
+    public TemplateExerciseEntity toEntity(TemplateExercise d, TemplateWorkoutDayEntity e) {
         TemplateExerciseEntity entity = new TemplateExerciseEntity();
 
         var progression = mapper.progressionToString(d.getProgression());
@@ -51,7 +52,7 @@ public class TemplateExerciseMapper {
         entity.setExerciseDefinition(definitionRef);
         entity.setRepRangeMin(d.getRepRangeMin().getReps());
         entity.setRepRangeMax(d.getRepRangeMax().getReps());
-        entity.setPlanTemplate(e);
+        entity.setWorkoutDay(e);
         entity.setSets(d.getSets());
         entity.setProgressionType(type);
         entity.setIncrement(d.getIncrement().getWeight());

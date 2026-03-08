@@ -41,6 +41,8 @@ public class SelectBestPlanUseCase {
 
         List<PlanTemplate> templates = templateRepository.findAll();
 
+        System.out.println("plany========== " + templates.size());
+
         PlanTemplate bestPlan = templates.stream()
                 .max(Comparator.comparing(
                         template -> matchingService

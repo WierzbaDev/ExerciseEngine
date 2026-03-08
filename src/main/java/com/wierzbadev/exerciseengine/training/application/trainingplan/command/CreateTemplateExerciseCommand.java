@@ -4,6 +4,7 @@ import com.wierzbadev.exerciseengine.training.domain.template.valueobject.Progre
 
 public record CreateTemplateExerciseCommand(
         Long exerciseDefinitionId,
+        int dayIndex,
         int repMin,
         int repMax,
         int sets,

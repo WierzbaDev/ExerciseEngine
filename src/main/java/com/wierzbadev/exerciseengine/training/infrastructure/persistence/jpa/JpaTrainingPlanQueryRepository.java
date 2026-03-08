@@ -29,6 +29,7 @@ public class JpaTrainingPlanQueryRepository implements TrainingPlanQueryReposito
                 es.currentLoad,
                 es.currentReps,
                 es.sets,
+                es.dayIndex,
                 ttp.sessionsPerWeek
             from ExerciseStateEntity  es
             join es.trainingPlan tp
@@ -54,11 +55,12 @@ public class JpaTrainingPlanQueryRepository implements TrainingPlanQueryReposito
                         (String) r[4],
                         (Double) r[5],
                         (Integer) r[6],
-                        (Integer) r[7]
+                        (Integer) r[7],
+                        (Integer) r[8]
                 ))
                 .toList();
 
-        Integer sessionsPerWeek = (Integer) rows.get(0)[8];
+        Integer sessionsPerWeek = (Integer) rows.get(0)[9];
 
         return new TrainingPlanView(
                 planId,

@@ -1,11 +1,8 @@
 package com.wierzbadev.exerciseengine.integration;
 
-import com.wierzbadev.exerciseengine.training.application.matching.SelectBestPlanCommand;
 import com.wierzbadev.exerciseengine.training.application.matching.SelectBestPlanUseCase;
 import com.wierzbadev.exerciseengine.training.application.workout.EvaluateWorkoutUseCase;
 import com.wierzbadev.exerciseengine.training.application.workout.GetTrainingPlanUseCase;
-import com.wierzbadev.exerciseengine.training.application.workout.SetInput;
-import com.wierzbadev.exerciseengine.training.domain.decision.ProgressionDecision;
 import com.wierzbadev.exerciseengine.training.domain.progression.progression.ProgressionFactory;
 import com.wierzbadev.exerciseengine.training.domain.shared.valueobject.ExerciseName;
 import com.wierzbadev.exerciseengine.training.domain.shared.valueobject.Reps;
@@ -18,7 +15,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
 
-import java.util.List;
 import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -71,7 +67,7 @@ class WorkoutIntegrationTest {
                 4
         );
 
-        template.addExercise(
+        template.addTrainingDay(
                 new TemplateExercise(
                         null,
                         def.getId(),
