@@ -1,11 +1,13 @@
 package com.wierzbadev.exerciseengine.training.domain.session;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 public record ExerciseSession(
         Long exerciseId,
         int orderInWorkout,
-        List<ExerciseSet> sets
+        List<ExerciseSet> sets,
+        LocalDateTime performedAt
 ) {
 //    public boolean isComfortable(double threshold) {
 //        return sets.stream()

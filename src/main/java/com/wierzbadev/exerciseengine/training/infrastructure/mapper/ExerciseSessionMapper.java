@@ -9,7 +9,6 @@ import com.wierzbadev.exerciseengine.training.infrastructure.entity.ExerciseSess
 import com.wierzbadev.exerciseengine.training.infrastructure.entity.ExerciseSetEntity;
 import org.springframework.stereotype.Component;
 
-import java.time.LocalDateTime;
 import java.util.List;
 
 @Component
@@ -23,14 +22,15 @@ public class ExerciseSessionMapper {
         return new ExerciseSession(
                 e.getExerciseStateId(),
                 0,
-                sets
+                sets,
+                e.getPerformedAt()
         );
     }
 
     public ExerciseSessionEntity toEntity(ExerciseSession d) {
         ExerciseSessionEntity e = new ExerciseSessionEntity();
         e.setExerciseStateId(d.exerciseId());
-        e.setPerformedAt(LocalDateTime.now());
+        e.setPerformedAt(d.performedAt());
 
         List<ExerciseSetEntity> setEntities = d.sets().stream()
                 .map(set -> toEntity(set, e))
