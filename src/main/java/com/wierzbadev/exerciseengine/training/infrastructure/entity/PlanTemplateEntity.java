@@ -56,5 +56,5 @@ public class PlanTemplateEntity {
             cascade = CascadeType.ALL,
             orphanRemoval = true
     )
-    private List<TemplateExerciseEntity> exercises;
+    private List<TemplateWorkoutDayEntity> workoutDays;
 }

@@ -6,14 +6,12 @@ import com.wierzbadev.exerciseengine.training.domain.template.valueobject.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Set;
+import java.util.*;
 
 @Getter
 @AllArgsConstructor
 public class PlanTemplate {
+
     private final Long id;
     private final PlanTemplateName name;
 
@@ -22,13 +20,12 @@ public class PlanTemplate {
     private final FatigueProfile fatigue;
     private final SplitType splitType;
 
-
     private final SessionPerWeek sessionPerWeek;
     private final SessionDurationRange sessionDuration;
     private final CycleLengthWeeks cycleLengthWeeks;
 
     private Set<EquipmentType> requiredEquipments;
-    private List<TemplateExercise> exercises;
+    private List<TemplateWorkoutDay> workoutDays;
 
     public static PlanTemplate create(
             String name,
@@ -41,6 +38,7 @@ public class PlanTemplate {
             int maxMinutes,
             int cycleLengthWeeks
     ) {
+
         return new PlanTemplate(
                 null,
                 new PlanTemplateName(name),
@@ -49,35 +47,32 @@ public class PlanTemplate {
                 profile,
                 splitType,
                 new SessionPerWeek(sessionPerWeek),
-                new SessionDurationRange(
-                        minMinutes,
-                        maxMinutes
-                ),
+                new SessionDurationRange(minMinutes, maxMinutes),
                 new CycleLengthWeeks(cycleLengthWeeks),
                 new HashSet<>(),
                 new ArrayList<>()
         );
     }
 
-    public void addExercise(TemplateExercise exercise) {
+    public void addTrainingDay(TemplateWorkoutDay workoutDay) {
 
-        boolean duplicate = exercises.stream()
-                        .anyMatch(e ->
-                                e.getExerciseDefinitionId().equals(exercise.getExerciseDefinitionId())
-                        );
+        boolean duplicate =
+                workoutDays.stream()
+                        .anyMatch(d -> d.getDayIndex() == workoutDay.getDayIndex());
 
         if (duplicate) {
             throw new PlanException(PlanError.EXERCISE_ALREADY_EXISTS);
         }
 
-        exercises.add(exercise);
+        workoutDays.add(workoutDay);
     }
 
-    public List<TemplateExercise> getExercises() {
-        return List.copyOf(exercises);
+    public List<TemplateWorkoutDay> getWorkoutDays() {
+        return List.copyOf(workoutDays);
     }
 
     public void addRequiredEquipment(EquipmentType equipment) {
+
         if (requiredEquipments.contains(equipment)) {
             throw new PlanException(PlanError.EQUIPMENT_ALREADY_EXISTS);
         }

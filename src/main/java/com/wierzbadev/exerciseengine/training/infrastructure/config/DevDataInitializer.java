@@ -14,7 +14,6 @@ import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.util.List;
 import java.util.Set;
 
 @Component
@@ -48,13 +47,14 @@ public class DevDataInitializer implements CommandLineRunner {
                 ExperienceLevel.BEGINNER,
                 FatigueProfile.LOW,
                 SplitType.UPPER_LOWER,
-                3,
+                1,
                 45,
                 75,
-                4
+                1
         );
 
-        template.addExercise(
+        TemplateWorkoutDay day = TemplateWorkoutDay.create(1);
+        day.addExercise(
                 new TemplateExercise(
                         null,
                         benchDefinition.getId(),
@@ -66,10 +66,12 @@ public class DevDataInitializer implements CommandLineRunner {
                 )
         );
 
+        template.addTrainingDay(day);
+
         template = templateRepository.save(template);
 
         TrainingPlan plan =
-                TrainingPlan.createFromTemplate("483ec00d-3b9c-46ff-a454-43d6c28dd9c7", template);
+                TrainingPlan.createFromTemplate("483ec00d-3b9c-46ff-a454-43d6c28dd9c7", template, 1);
 
         trainingPlanRepository.saveTrainingPlan(plan);
     }

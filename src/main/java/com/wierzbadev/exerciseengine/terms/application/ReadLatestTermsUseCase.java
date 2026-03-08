@@ -1,6 +1,7 @@
 package com.wierzbadev.exerciseengine.terms.application;
 
 import com.wierzbadev.exerciseengine.terms.domain.TermsRepository;
+import com.wierzbadev.exerciseengine.terms.domain.exception.TermsNotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -18,6 +19,6 @@ public class ReadLatestTermsUseCase {
                         t.getVersion(),
                         t.getContent()
                 ))
-                .orElseThrow(() -> new IllegalArgumentException("No latest terms found"));
+                .orElseThrow(() -> new TermsNotFoundException("Not found latest terms"));
     }
 }

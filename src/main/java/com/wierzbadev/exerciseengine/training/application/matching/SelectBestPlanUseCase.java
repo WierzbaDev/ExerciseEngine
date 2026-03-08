@@ -12,12 +12,15 @@ import com.wierzbadev.exerciseengine.training.domain.profile.UserProfileReposito
 import com.wierzbadev.exerciseengine.training.domain.template.PlanTemplate;
 import com.wierzbadev.exerciseengine.training.domain.template.PlanTemplateRepository;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Comparator;
 import java.util.List;
+import java.util.Map;
 
+@Slf4j
 @Service
 @RequiredArgsConstructor
 public class SelectBestPlanUseCase {
@@ -28,7 +31,7 @@ public class SelectBestPlanUseCase {
     private final UserProfileRepository userProfileRepository;
 
     @Transactional
-    public Long execute(String keycloakId, SelectBestPlanCommand command) {
+    public SelectedPlanView execute(String keycloakId) {
 
         UserProfile profile = userProfileRepository.findByKeycloakId(keycloakId)
                         .orElseThrow(() -> new UserProfileException(UserProfileError.USER_PROFILE_NOT_FOUND));
@@ -41,23 +44,33 @@ public class SelectBestPlanUseCase {
 
         List<PlanTemplate> templates = templateRepository.findAll();
 
-        PlanTemplate bestPlan = templates.stream()
-                .max(Comparator.comparing(
-                        template -> matchingService
-                                .match(template, profile)
-                                .percent()
+        log.info("Found {} plan templates", templates.size());
 
-                ))
-                .orElseThrow(() -> new PlanException(PlanError.PLAN_TEMPLATE_NOT_FOUND));
+        var bestMatch = templates.stream()
+                        .map(template -> Map.entry(
+                                template,
+                                matchingService.match(template, profile)
+                        ))
+                                .max(Comparator.comparing(e -> e.getValue().percent()))
+                                        .orElseThrow(() -> new PlanException(PlanError.PLAN_TEMPLATE_NOT_FOUND));
+
+        PlanTemplate bestPlan = bestMatch.getKey();
+        double percent = bestMatch.getValue().percent();
+
+        log.info("Best plan {} for user {} match: {}%", bestPlan.getId(), keycloakId, percent);
 
         TrainingPlan trainingPlan = TrainingPlan.createFromTemplate(
                 keycloakId,
-                bestPlan
+                bestPlan,
+                bestPlan.getSessionPerWeek().value()
         );
 
         var result = trainingPlanRepository.saveTrainingPlan(trainingPlan);
 
-        return result.getId();
+        return new SelectedPlanView(
+                result.getId(),
+                percent
+        );
     }
 
 

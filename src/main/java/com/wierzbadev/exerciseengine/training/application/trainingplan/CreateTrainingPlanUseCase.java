@@ -8,22 +8,24 @@ import com.wierzbadev.exerciseengine.training.domain.progression.progression.Pro
 import com.wierzbadev.exerciseengine.training.domain.progression.progression.ProgressionFactory;
 import com.wierzbadev.exerciseengine.training.domain.shared.valueobject.Reps;
 import com.wierzbadev.exerciseengine.training.domain.shared.valueobject.Weight;
-import com.wierzbadev.exerciseengine.training.domain.template.ExerciseDefinitionRepository;
-import com.wierzbadev.exerciseengine.training.domain.template.PlanTemplate;
-import com.wierzbadev.exerciseengine.training.domain.template.PlanTemplateRepository;
-import com.wierzbadev.exerciseengine.training.domain.template.TemplateExercise;
+import com.wierzbadev.exerciseengine.training.domain.template.*;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Isolation;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.HashMap;
+import java.util.Map;
 import java.util.Set;
 import java.util.stream.Collectors;
 
+@Slf4j
 @Service
 @RequiredArgsConstructor
 public class CreateTrainingPlanUseCase {
+
     private final PlanTemplateRepository repository;
     private final ExerciseDefinitionRepository exerciseDefinitionRepository;
 
@@ -43,14 +45,16 @@ public class CreateTrainingPlanUseCase {
         );
 
         Set<Long> ids = command.exercises().stream()
-                        .map(CreateTemplateExerciseCommand::exerciseDefinitionId)
-                        .collect(Collectors.toSet());
+                .map(CreateTemplateExerciseCommand::exerciseDefinitionId)
+                .collect(Collectors.toSet());
 
         Set<Long> existing = exerciseDefinitionRepository.findExistingIds(ids);
 
         if (existing.size() != ids.size()) {
             throw new ExerciseDefinitionException(ExerciseDefinitionError.NOT_FOUND);
         }
+
+        Map<Integer, TemplateWorkoutDay> days = new HashMap<>();
 
         command.exercises().forEach(e -> {
 
@@ -66,8 +70,16 @@ public class CreateTrainingPlanUseCase {
                     new Weight(e.increment())
             );
 
-            template.addExercise(exercise);
+            TemplateWorkoutDay day =
+                    days.computeIfAbsent(
+                            e.dayIndex(),
+                            TemplateWorkoutDay::create
+                    );
+
+            day.addExercise(exercise);
         });
+
+        days.values().forEach(template::addTrainingDay);
 
         if (command.requiredEquipments() != null) {
             command.requiredEquipments()
@@ -75,6 +87,8 @@ public class CreateTrainingPlanUseCase {
         }
 
         repository.save(template);
+
+        log.info("Created training plan for {}", command.name());
 
         return template.getId();
     }

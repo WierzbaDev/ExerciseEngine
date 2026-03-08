@@ -2,6 +2,7 @@ package com.wierzbadev.exerciseengine.training.application.workout;
 
 import com.wierzbadev.exerciseengine.billing.application.entitlement.port.EntitlementQuery;
 import com.wierzbadev.exerciseengine.common.shared.events.ExerciseSessionCompletedEvent;
+import com.wierzbadev.exerciseengine.common.shared.events.WorkoutCompletedEvent;
 import com.wierzbadev.exerciseengine.training.WorkoutEvaluation;
 import com.wierzbadev.exerciseengine.training.application.matching.SelectBestPlanUseCase;
 import com.wierzbadev.exerciseengine.training.domain.decision.ProgressionDecision;
@@ -21,15 +22,18 @@ import com.wierzbadev.exerciseengine.training.domain.shared.valueobject.Reps;
 import com.wierzbadev.exerciseengine.training.domain.shared.valueobject.Rpe;
 import com.wierzbadev.exerciseengine.training.domain.shared.valueobject.Weight;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Isolation;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 
+@Slf4j
 @Service
 @RequiredArgsConstructor
 public class EvaluateWorkoutUseCase {
@@ -48,10 +52,13 @@ public class EvaluateWorkoutUseCase {
             List<SetInput> setInputs
     ) {
 
+        // ===== validate subscription
         if (!entitlementQuery.canWorkout(keycloakId)) {
+            log.warn("User trying to use premium feature on basic account: {}", keycloakId);
             throw new PlanException(PlanError.PREMIUM_REQUIRED_SUBSCRIPTION);
         }
 
+        // ===== find plan
         TrainingPlan plan = repository.findTrainingPlanByUserId(keycloakId)
                 .orElseThrow(() -> new PlanException(PlanError.NO_FOUND_PLAN_FOR_USER));
 
@@ -61,6 +68,31 @@ public class EvaluateWorkoutUseCase {
 
         sessionRepository.save(currentSession);
 
+
+        // ===== count today sessions
+
+        int totalExercises = plan.exercisesForDay(
+                exercise.getDayIndex()
+        ).size();
+
+        LocalDateTime start = LocalDate.now().atStartOfDay();
+        LocalDateTime end = start.plusDays(1);
+        int doneExercises = sessionRepository.countTodaySessions(keycloakId, plan.getId(), start, end);
+
+        // start workout
+        if (doneExercises == 1) {
+            log.info("Started workout: {} for user: {}", plan.getId(), keycloakId);
+        }
+
+        // finished workout
+        if (doneExercises == totalExercises) {
+            // completed
+            log.info("Finished workout: {} for user: {}", plan.getId(), keycloakId);
+            plan.workoutCompleted();
+            eventPublisher.publishEvent(new WorkoutCompletedEvent(keycloakId));
+        }
+
+        // publish completed session event
         publishSessionCompleteEvent(keycloakId, exerciseId, currentSession);
 
         List<ExerciseSession> history =
@@ -82,9 +114,10 @@ public class EvaluateWorkoutUseCase {
 
         repository.saveTrainingPlan(plan);
 
-        /*TODO if (plan.isCompletedPlan()) {
-            selectNextPlan.execute(userId, null);
-        }*/
+        if (plan.isCompletedPlan()) {
+            log.info("Completed plan {} for user {}", plan.getId(), keycloakId);
+            selectNextPlan.execute(keycloakId);
+        }
 
         return decision;
     }
@@ -113,7 +146,8 @@ public class EvaluateWorkoutUseCase {
         return new ExerciseSession(
                 exerciseId,
                 0,
-                sets
+                sets,
+                LocalDateTime.now()
         );
     }
 
