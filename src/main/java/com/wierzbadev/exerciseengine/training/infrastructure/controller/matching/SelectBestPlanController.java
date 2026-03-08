@@ -1,6 +1,7 @@
 package com.wierzbadev.exerciseengine.training.infrastructure.controller.matching;
 
 import com.wierzbadev.exerciseengine.training.application.matching.SelectBestPlanUseCase;
+import com.wierzbadev.exerciseengine.training.application.matching.SelectedPlanView;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -17,7 +18,7 @@ public class SelectBestPlanController {
     private final SelectBestPlanUseCase useCase;
 
     @PostMapping
-    public ResponseEntity<Long> selectBestPlan(@AuthenticationPrincipal Jwt jwt) {
+    public ResponseEntity<SelectedPlanView> selectBestPlan(@AuthenticationPrincipal Jwt jwt) {
 
         String keycloakId = jwt.getSubject();
         return ResponseEntity.ok(useCase.execute(keycloakId));
