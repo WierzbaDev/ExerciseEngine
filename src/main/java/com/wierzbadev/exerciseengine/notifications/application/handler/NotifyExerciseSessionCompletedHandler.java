@@ -16,8 +16,8 @@ public class NotifyExerciseSessionCompletedHandler {
     public void handle(WorkoutCompletedEvent event) {
         notificationService.create(
                 event.keycloakId(),
-                "title...",
-                "message..."
+                "Workout completed \uD83D\uDCAA",
+                "Nice work! You're getting stronger every session."
         );
     }
 }
