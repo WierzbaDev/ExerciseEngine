@@ -1,5 +1,7 @@
 package com.wierzbadev.exerciseengine.identity.application;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.wierzbadev.exerciseengine.common.shared.events.UserCreatedEvent;
 import com.wierzbadev.exerciseengine.identity.application.command.CompleteProfileCommand;
 import com.wierzbadev.exerciseengine.identity.domain.CurrentUserProvider;
 import com.wierzbadev.exerciseengine.identity.domain.User;
@@ -9,6 +11,7 @@ import com.wierzbadev.exerciseengine.identity.domain.exception.user.UserExceptio
 import com.wierzbadev.exerciseengine.identity.domain.valueobject.CurrentIdentity;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
 @RequiredArgsConstructor
@@ -16,7 +19,10 @@ public class RegisterProfileUseCase {
 
     private final UserRepository repository;
     private final CurrentUserProvider service;
+    private final OutboxRepository outboxRepository;
+    private final ObjectMapper mapper;
 
+    @Transactional
     public void execute(CompleteProfileCommand command) {
         if (repository.existsByUsername(command.username())) {
             throw new UserException(UserError.USERNAME_ALREADY_EXISTS);
@@ -36,6 +42,18 @@ public class RegisterProfileUseCase {
                 command.dateOfBirth()
         );
 
-        repository.save(user);
+        user = repository.save(user);
+
+        UserCreatedEvent event = new UserCreatedEvent(identity.keycloakId());
+
+
+        OutboxUserEvent outbox = new OutboxUserEvent(
+                user.getId().value(),
+                identity.keycloakId(),
+                event,
+                mapper
+        );
+
+        outboxRepository.save(outbox);
     }
 }

@@ -1,5 +1,6 @@
 package com.wierzbadev.exerciseengine.training.application.workout;
 
+import com.wierzbadev.exerciseengine.billing.application.entitlement.port.EntitlementQuery;
 import com.wierzbadev.exerciseengine.common.shared.events.ExerciseSessionCompletedEvent;
 import com.wierzbadev.exerciseengine.training.WorkoutEvaluation;
 import com.wierzbadev.exerciseengine.training.application.matching.SelectBestPlanUseCase;
@@ -38,6 +39,7 @@ public class EvaluateWorkoutUseCase {
     private final ExerciseSessionRepository sessionRepository;
     private final SelectBestPlanUseCase selectNextPlan;
     private final ApplicationEventPublisher eventPublisher;
+    private final EntitlementQuery entitlementQuery;
 
     @Transactional(isolation = Isolation.READ_COMMITTED, propagation = Propagation.REQUIRES_NEW)
     public ProgressionDecision execute(
@@ -45,6 +47,11 @@ public class EvaluateWorkoutUseCase {
             Long exerciseId,
             List<SetInput> setInputs
     ) {
+
+        if (!entitlementQuery.canWorkout(keycloakId)) {
+            throw new PlanException(PlanError.PREMIUM_REQUIRED_SUBSCRIPTION);
+        }
+
         TrainingPlan plan = repository.findTrainingPlanByUserId(keycloakId)
                 .orElseThrow(() -> new PlanException(PlanError.NO_FOUND_PLAN_FOR_USER));
 
