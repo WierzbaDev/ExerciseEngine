@@ -22,9 +22,13 @@ public class TrainingPlan {
     private final String keycloakId;
     private final Long templateId;
 
-    private final int currentWeek;
+    private int currentWeek;
+
+    private final int sessionsPerWeek;
     private final int blockLength;
     private final Integer cycleLengthWeeks;
+
+    private int workoutsCompletedInWeek;
 
     private final List<Exercise> exercises;
 
@@ -66,7 +70,8 @@ public class TrainingPlan {
 
     public static TrainingPlan createFromTemplate(
             String keycloakId,
-            PlanTemplate template
+            PlanTemplate template,
+            int sessionsPerWeek
     ) {
 
         List<Exercise> exercises = new ArrayList<>();
@@ -100,6 +105,8 @@ public class TrainingPlan {
                 1,
                 template.getCycleLengthWeeks().value(),
                 template.getCycleLengthWeeks().value(),
+                0,
+                sessionsPerWeek,
                 exercises,
                 true
         );
@@ -123,5 +130,17 @@ public class TrainingPlan {
         }
 
         return currentWeek >= cycleLengthWeeks;
+    }
+
+    public void workoutCompleted() {
+        workoutsCompletedInWeek++;
+
+        if (workoutsCompletedInWeek >= sessionsPerWeek) {
+            workoutsCompletedInWeek = 0;
+
+            if (cycleLengthWeeks == null || currentWeek < cycleLengthWeeks) {
+                currentWeek++;
+            }
+        }
     }
 }

@@ -28,8 +28,12 @@ public class TrainingPlanEntity {
 
     private String keycloakId;
 
+    private int sessionsPerWeek;
+
     private int currentWeek;
     private int blockLength;
+
+    private int workoutsCompletedInWeek;
 
     private boolean active;
 

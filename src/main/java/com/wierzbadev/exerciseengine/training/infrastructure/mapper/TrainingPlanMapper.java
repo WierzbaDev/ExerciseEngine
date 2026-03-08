@@ -32,6 +32,8 @@ public class TrainingPlanMapper {
                 entity.getCurrentWeek(),
                 entity.getBlockLength(),
                 entity.getTemplate().getCycleLengthWeeks(),
+                entity.getWorkoutsCompletedInWeek(),
+                entity.getSessionsPerWeek(),
                 exercises,
                 entity.isActive()
         );
@@ -63,6 +65,9 @@ public class TrainingPlanMapper {
 
             entity.getExercises().add(exerciseEntity);
         }
+
+        entity.setSessionsPerWeek(templateEntity.getSessionsPerWeek());
+        entity.setWorkoutsCompletedInWeek(trainingPlan.getWorkoutsCompletedInWeek());
 
         entity.setActive(trainingPlan.isActive());
 
