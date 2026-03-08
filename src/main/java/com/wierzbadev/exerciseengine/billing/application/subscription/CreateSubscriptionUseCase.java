@@ -29,5 +29,6 @@ public class CreateSubscriptionUseCase {
         Subscription subscription = Subscription.create(new UserId(event.keycloakId()));
 
         repository.save(subscription);
+        log.info("Created subscription: {} for user: {}", subscription.getSubscriptionId(), event.keycloakId());
     }
 }

@@ -4,9 +4,11 @@ import com.wierzbadev.exerciseengine.terms.application.command.CreateTermsComman
 import com.wierzbadev.exerciseengine.terms.domain.Terms;
 import com.wierzbadev.exerciseengine.terms.domain.TermsRepository;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+@Slf4j
 @Service
 @RequiredArgsConstructor
 public class CreateTermsUseCase {
@@ -24,6 +26,8 @@ public class CreateTermsUseCase {
                 command.version(),
                 command.content()
         );
+
+        log.warn("Created terms with id {} for version {}", terms.getId(), command.version());
 
         repository.save(terms);
     }

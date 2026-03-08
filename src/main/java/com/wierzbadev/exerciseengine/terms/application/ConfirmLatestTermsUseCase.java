@@ -6,8 +6,10 @@ import com.wierzbadev.exerciseengine.terms.domain.TermsAcceptanceRepository;
 import com.wierzbadev.exerciseengine.terms.domain.TermsRepository;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
+@Slf4j
 @Service
 @RequiredArgsConstructor
 public class ConfirmLatestTermsUseCase {
@@ -25,11 +27,13 @@ public class ConfirmLatestTermsUseCase {
         );
 
         if (alreadyConfirmed) {
+            log.warn("Terms with id {} already confirmed for {}", terms.getId(), keycloakId);
             return;
         }
 
         TermsAcceptance acceptance = TermsAcceptance.accept(keycloakId, terms.getId());
 
+        log.info("Accepted terms with id {} for {}", terms.getId(), keycloakId);
         acceptanceRepository.save(acceptance);
     }
 }

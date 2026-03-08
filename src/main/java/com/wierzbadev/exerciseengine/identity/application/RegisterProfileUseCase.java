@@ -10,9 +10,11 @@ import com.wierzbadev.exerciseengine.identity.domain.exception.user.UserError;
 import com.wierzbadev.exerciseengine.identity.domain.exception.user.UserException;
 import com.wierzbadev.exerciseengine.identity.domain.valueobject.CurrentIdentity;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+@Slf4j
 @Service
 @RequiredArgsConstructor
 public class RegisterProfileUseCase {
@@ -25,6 +27,7 @@ public class RegisterProfileUseCase {
     @Transactional
     public void execute(CompleteProfileCommand command) {
         if (repository.existsByUsername(command.username())) {
+            log.warn("Username {} already exists", command.username());
             throw new UserException(UserError.USERNAME_ALREADY_EXISTS);
         }
 
@@ -32,6 +35,7 @@ public class RegisterProfileUseCase {
         String email = identity.email();
 
         if (repository.existsByKeycloakId(identity.keycloakId())) {
+            log.warn("Account already confirmed {}", identity.keycloakId());
             throw new UserException(UserError.ACCOUNT_ALREADY_COMPLETED);
         }
 
@@ -43,6 +47,7 @@ public class RegisterProfileUseCase {
         );
 
         user = repository.save(user);
+        log.info("User {} registered successfully", user.getId());
 
         UserCreatedEvent event = new UserCreatedEvent(identity.keycloakId());
 

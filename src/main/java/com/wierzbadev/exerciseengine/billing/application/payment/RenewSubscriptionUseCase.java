@@ -32,6 +32,7 @@ public class RenewSubscriptionUseCase {
                 .orElseThrow();
 
         subscription.extendPremiumForDays(30);
+        log.info("Renew subscription for providerTransactionId: {}", cmd.providerTransactionId());
 
 
         PaymentTransaction transaction = PaymentTransaction.create(

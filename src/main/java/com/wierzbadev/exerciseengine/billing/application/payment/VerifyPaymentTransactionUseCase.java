@@ -53,6 +53,7 @@ public class VerifyPaymentTransactionUseCase {
                         .orElseGet(() -> Subscription.create(userId));
 
         subscription.activatePremiumForDays(30);
+        log.info("Payment transaction activated for providerTransactionId {}", cmd.providerTransactionId());
 
         subscriptionRepository.save(subscription);
     }
