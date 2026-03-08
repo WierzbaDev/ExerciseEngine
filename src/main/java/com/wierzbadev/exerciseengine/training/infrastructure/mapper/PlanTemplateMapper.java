@@ -73,6 +73,8 @@ public class PlanTemplateMapper {
                 new HashSet<>(d.getRequiredEquipments())
         );
 
+        dayEntities.forEach(day -> day.setPlanTemplate(entity));
+
         entity.setWorkoutDays(dayEntities);
 
         return entity;
