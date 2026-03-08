@@ -47,13 +47,13 @@ public class DevDataInitializer implements CommandLineRunner {
                 ExperienceLevel.BEGINNER,
                 FatigueProfile.LOW,
                 SplitType.UPPER_LOWER,
-                3,
+                1,
                 45,
                 75,
-                4
+                1
         );
 
-        TemplateWorkoutDay day = TemplateWorkoutDay.create(0);
+        TemplateWorkoutDay day = TemplateWorkoutDay.create(1);
         day.addExercise(
                 new TemplateExercise(
                         null,
@@ -71,7 +71,7 @@ public class DevDataInitializer implements CommandLineRunner {
         template = templateRepository.save(template);
 
         TrainingPlan plan =
-                TrainingPlan.createFromTemplate("483ec00d-3b9c-46ff-a454-43d6c28dd9c7", template);
+                TrainingPlan.createFromTemplate("483ec00d-3b9c-46ff-a454-43d6c28dd9c7", template, 1);
 
         trainingPlanRepository.saveTrainingPlan(plan);
     }

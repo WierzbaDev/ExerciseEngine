@@ -28,7 +28,7 @@ public class SelectBestPlanUseCase {
     private final UserProfileRepository userProfileRepository;
 
     @Transactional
-    public Long execute(String keycloakId, SelectBestPlanCommand command) {
+    public Long execute(String keycloakId) {
 
         UserProfile profile = userProfileRepository.findByKeycloakId(keycloakId)
                         .orElseThrow(() -> new UserProfileException(UserProfileError.USER_PROFILE_NOT_FOUND));
@@ -54,7 +54,8 @@ public class SelectBestPlanUseCase {
 
         TrainingPlan trainingPlan = TrainingPlan.createFromTemplate(
                 keycloakId,
-                bestPlan
+                bestPlan,
+                bestPlan.getSessionPerWeek().value()
         );
 
         var result = trainingPlanRepository.saveTrainingPlan(trainingPlan);
