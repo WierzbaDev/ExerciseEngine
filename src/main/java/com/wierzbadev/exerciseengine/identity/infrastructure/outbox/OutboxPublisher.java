@@ -32,8 +32,6 @@ public class OutboxPublisher {
 
                 event.setProcessed(true);
 
-                repository.save(event);
-
             } catch (JsonProcessingException e) {
                 throw new RuntimeException(e);
             }
