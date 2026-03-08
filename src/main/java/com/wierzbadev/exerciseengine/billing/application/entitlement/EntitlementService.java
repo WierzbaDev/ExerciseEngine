@@ -1,5 +1,6 @@
 package com.wierzbadev.exerciseengine.billing.application.entitlement;
 
+import com.wierzbadev.exerciseengine.billing.application.entitlement.port.EntitlementQuery;
 import com.wierzbadev.exerciseengine.billing.domain.payment.valueobject.UserId;
 import com.wierzbadev.exerciseengine.billing.domain.subscription.Subscription;
 import com.wierzbadev.exerciseengine.billing.domain.subscription.SubscriptionRepository;
@@ -10,21 +11,22 @@ import org.springframework.stereotype.Service;
 
 @Service
 @RequiredArgsConstructor
-public class EntitlementService {
+public class EntitlementService implements EntitlementQuery {
 
     private final SubscriptionRepository repository;
 
+    @Override
     public boolean canWorkout(String userId) {
-        Subscription subscription = repository.findByUserId(new UserId(userId))
-                .orElseThrow(() -> new SubscriptionException(SubscriptionError.NOT_FOUND));
-
-        return subscription.canWorkout();
+        return getSubscription(userId).canWorkout();
     }
 
+    @Override
     public boolean isPremium(String userId) {
-        Subscription subscription = repository.findByUserId(new UserId(userId))
-                .orElseThrow(() -> new SubscriptionException(SubscriptionError.NOT_FOUND));
+        return getSubscription(userId).isPremiumActive();
+    }
 
-        return subscription.isPremiumActive();
+    private Subscription getSubscription(String userId) {
+        return repository.findByUserId(new UserId(userId))
+                .orElseThrow(() -> new SubscriptionException(SubscriptionError.NOT_FOUND));
     }
 }

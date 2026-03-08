@@ -19,7 +19,7 @@ public class PaymentSubscriptionHandler {
         };
 
         ErrorResponse response = new ErrorResponse(
-                status.getClass().getSimpleName(),
+                "Invalid Payment",
                 ex.getMessage(),
                 Instant.now()
         );

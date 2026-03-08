@@ -82,6 +82,7 @@ public class TrainingExceptionHandler {
         HttpStatus status = switch (ex.getError()) {
             case NO_FOUND_PLAN_FOR_USER, PLAN_TEMPLATE_NOT_FOUND -> HttpStatus.NOT_FOUND;
             case EXERCISE_ALREADY_EXISTS, EQUIPMENT_ALREADY_EXISTS -> HttpStatus.CONFLICT;
+            case PREMIUM_REQUIRED_SUBSCRIPTION -> HttpStatus.FORBIDDEN;
             default -> HttpStatus.BAD_REQUEST;
         };
 

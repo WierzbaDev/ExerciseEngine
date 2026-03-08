@@ -20,7 +20,7 @@ public class SubscriptionExceptionHandler {
         };
 
         ErrorResponse response = new ErrorResponse(
-                    status.getClass().getSimpleName(),
+                    "subscription not found",
                     ex.getMessage(),
                     Instant.now()
                 );
