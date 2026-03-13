@@ -22,6 +22,10 @@ import java.time.LocalDate;
                 @UniqueConstraint(name = "uk_users_username", columnNames = "username")
         }
 )
+/*
+CREATE UNIQUE INDEX idx_user_keycloak_id
+ON users(keycloak_id);
+ */
 public class UserEntity {
 
     @Id

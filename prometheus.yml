@@ -5,4 +5,4 @@ scrape_configs:
   - job_name: exercise-engine
     metrics_path: /actuator/prometheus
     static_configs:
-      - targets: ['exercise-engine:8000']
+      - targets: ['host.docker.internal:8000']

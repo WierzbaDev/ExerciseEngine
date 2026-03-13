@@ -8,6 +8,8 @@ import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.LocalDate;
+
 @Component
 public class KeycloakIAMService implements CurrentUserProvider {
 
@@ -22,9 +24,13 @@ public class KeycloakIAMService implements CurrentUserProvider {
             throw new IllegalStateException("Unauthenticated request");
         }
 
+        LocalDate dateOfBirth = LocalDate.parse(jwt.getClaim("birthdate"));
+
         return new CurrentIdentity(
                 jwt.getSubject(),
-                jwt.getClaim("email")
+                jwt.getClaim("email"),
+                jwt.getClaim("name"),
+                dateOfBirth
         );
     }
 }
