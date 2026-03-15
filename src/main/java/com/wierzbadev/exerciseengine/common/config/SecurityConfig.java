@@ -7,6 +7,7 @@ import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationConverter;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.access.expression.WebExpressionAuthorizationManager;
 
 @Configuration
 @EnableWebSecurity
@@ -17,6 +18,9 @@ public class SecurityConfig {
     public SecurityFilterChain securityFilterChain(HttpSecurity http, JwtAuthenticationConverter converter) throws Exception {
         http
                 .authorizeHttpRequests(auth -> auth
+                                .requestMatchers("/actuator/*")
+                                .access(new WebExpressionAuthorizationManager("hasIpAddress('10.0.0.5')"))
+
                                 .requestMatchers("/api/**").authenticated()
                         )
                 .oauth2ResourceServer(oauth2 -> oauth2

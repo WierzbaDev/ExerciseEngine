@@ -1,0 +1,6 @@
+FROM quay.io/keycloak/keycloak:24.0
+
+COPY /Users/mateuszwierzbianski/IdeaProjects/keycloak-age-validator/target/keycloak-age-validator-1.0-0.jar /opt/keycloak/providers/keycloak-age-validator.jar
+
+RUN /opt/keycloak/bin/kc.sh build
+

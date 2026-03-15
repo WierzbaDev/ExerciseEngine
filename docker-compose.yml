@@ -41,7 +41,7 @@ services:
 #      - exercise-engine-net
 
   keycloak:
-    image: quay.io/keycloak/keycloak:24.0
+    image: keycloak-age-validator
     container_name: keycloak
     restart: always
     command: start-dev
@@ -59,6 +59,22 @@ services:
       - postgres
     ports:
       - "8080:8080"
+    networks:
+      - exercise-engine-net
+
+  prometheus:
+    image: prom/prometheus
+    ports:
+      - "127.0.0.1:9090:9090"
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml
+    networks:
+      - exercise-engine-net
+
+  grafana:
+    image: grafana/grafana
+    ports:
+      - "127.0.0.1:3000:3000"
     networks:
       - exercise-engine-net
 
