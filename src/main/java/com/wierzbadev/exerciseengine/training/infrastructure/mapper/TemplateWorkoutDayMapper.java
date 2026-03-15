@@ -15,7 +15,7 @@ public class TemplateWorkoutDayMapper {
     private final TemplateExerciseMapper mapper;
 
     public TemplateWorkoutDay toDomain(TemplateWorkoutDayEntity e) {
-        TemplateWorkoutDay domain = new TemplateWorkoutDay(e.getId(), e.getDayIndex());
+        TemplateWorkoutDay domain = new TemplateWorkoutDay(e.getId(), e.getName(), e.getDayIndex());
 
         e.getExercises()
                 .forEach(ex ->
@@ -30,6 +30,7 @@ public class TemplateWorkoutDayMapper {
 
         entity.setId(d.getId());
         entity.setDayIndex(d.getDayIndex());
+        entity.setName(d.getName());
 
         List<TemplateExerciseEntity> exercises = d.getExercises().stream()
                         .map(ex -> mapper.toEntity(ex, entity))

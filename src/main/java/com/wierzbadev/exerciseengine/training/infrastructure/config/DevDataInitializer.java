@@ -1,5 +1,6 @@
 package com.wierzbadev.exerciseengine.training.infrastructure.config;
 
+import com.wierzbadev.exerciseengine.training.application.preview.WorkoutPreviewQueryRepository;
 import com.wierzbadev.exerciseengine.training.domain.plan.TrainingPlan;
 import com.wierzbadev.exerciseengine.training.domain.plan.TrainingPlanRepository;
 import com.wierzbadev.exerciseengine.training.domain.progression.progression.ProgressionFactory;
@@ -25,6 +26,7 @@ public class DevDataInitializer implements CommandLineRunner {
     private final ExerciseDefinitionRepository definitionRepository;
     private final PlanTemplateRepository templateRepository;
     private final TrainingPlanRepository trainingPlanRepository;
+    private final WorkoutPreviewQueryRepository repository;
 
     @Override
     public void run(String... args) {
@@ -53,7 +55,7 @@ public class DevDataInitializer implements CommandLineRunner {
                 1
         );
 
-        TemplateWorkoutDay day = TemplateWorkoutDay.create(1);
+        TemplateWorkoutDay day = TemplateWorkoutDay.create(1, "Push day");
         day.addExercise(
                 new TemplateExercise(
                         null,
