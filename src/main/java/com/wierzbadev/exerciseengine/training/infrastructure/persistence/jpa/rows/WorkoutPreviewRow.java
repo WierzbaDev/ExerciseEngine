@@ -1,0 +1,11 @@
+package com.wierzbadev.exerciseengine.training.infrastructure.persistence.jpa.rows;
+
+import com.wierzbadev.exerciseengine.training.infrastructure.entity.SessionDurationRangeEmbeddable;
+
+public record WorkoutPreviewRow(
+        int dayIndex,
+        int exercisesCount,
+        SessionDurationRangeEmbeddable sessionDurationRange,
+        String name
+) {
+}
