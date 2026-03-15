@@ -1,6 +1,9 @@
 package com.wierzbadev.exerciseengine.training.infrastructure.persistence.jpa;
 
 import com.wierzbadev.exerciseengine.training.application.preview.*;
+import com.wierzbadev.exerciseengine.training.domain.exceptions.plan.PlanError;
+import com.wierzbadev.exerciseengine.training.domain.exceptions.plan.PlanException;
+import com.wierzbadev.exerciseengine.training.domain.template.valueobject.ExperienceLevel;
 import com.wierzbadev.exerciseengine.training.domain.template.valueobject.SessionDurationRange;
 import com.wierzbadev.exerciseengine.training.infrastructure.entity.SessionDurationRangeEmbeddable;
 import jakarta.persistence.EntityManager;
@@ -30,7 +33,9 @@ public class JpaWorkoutPreviewQueryRepository implements WorkoutPreviewQueryRepo
                 ed.name,
                 te.sets,
                 te.repRangeMin,
-                te.repRangeMax
+                te.repRangeMax,
+                ttp.name,
+                ttp.level
         
             from TrainingPlanEntity tpe
             join tpe.template ttp
@@ -43,6 +48,10 @@ public class JpaWorkoutPreviewQueryRepository implements WorkoutPreviewQueryRepo
         """, Object[].class)
                 .setParameter("keycloakId", keycloakId)
                 .getResultList();
+
+        if (rows.isEmpty()) {
+            throw new PlanException(PlanError.NO_FOUND_PLAN_FOR_USER);
+        }
 
         Map<Integer, List<TrainingExerciseView>> exercisesByDay = new LinkedHashMap<>();
         Map<Integer, String> dayNames = new LinkedHashMap<>();
@@ -98,7 +107,12 @@ public class JpaWorkoutPreviewQueryRepository implements WorkoutPreviewQueryRepo
 
         Integer workoutsInPlan = (Integer) first[2];
 
+        String planName = (String) first[9];
+        ExperienceLevel level = (ExperienceLevel) first[10];
+
         return new TrainingPlanPreviewResponse(
+                planName,
+                level,
                 sessionsPerWeek,
                 sessionDurationRange,
                 workoutsInPlan,
