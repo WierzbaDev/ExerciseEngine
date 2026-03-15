@@ -1,6 +1,8 @@
 package com.wierzbadev.exerciseengine.training.application.profile;
 
 import com.wierzbadev.exerciseengine.training.application.profile.command.CreateDefaultCommand;
+import com.wierzbadev.exerciseengine.training.domain.exceptions.userprofile.UserProfileError;
+import com.wierzbadev.exerciseengine.training.domain.exceptions.userprofile.UserProfileException;
 import com.wierzbadev.exerciseengine.training.domain.profile.UserProfile;
 import com.wierzbadev.exerciseengine.training.domain.profile.UserProfileRepository;
 import com.wierzbadev.exerciseengine.training.domain.template.valueobject.ExperienceLevel;
@@ -22,7 +24,11 @@ public class DefaultProfileUseCase {
     @Transactional
     public void execute(String keycloakId, CreateDefaultCommand cmd) {
 
-        TrainingGoal goal = cmd.goal() == null ? TrainingGoal.GENERAL_FITNESS : cmd.goal();
+        if (repository.existsByKeycloakId(keycloakId)) {
+            throw new UserProfileException(UserProfileError.USER_PROFILE_ALREADY_EXISTS);
+        }
+
+        TrainingGoal goal = cmd.goal() == null ? TrainingGoal.HYPERTROPHY : cmd.goal();
         ExperienceLevel level = cmd.level() == null ? ExperienceLevel.BEGINNER : cmd.level();
         FatigueProfile fatigueProfile = cmd.fatigueTolerance() == null ? FatigueProfile.MODERATE : cmd.fatigueTolerance();
         int days = cmd.daysPerWeek() == null ? 3 : cmd.daysPerWeek();

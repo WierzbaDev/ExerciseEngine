@@ -26,7 +26,8 @@ public class UserProfileAdapter implements UserProfilePort {
         return new UserProfileDto(
                 profile.goal(),
                 profile.level(),
-                profile.daysPerWeek()
+                profile.daysPerWeek(),
+                profile.sessionDuration()
         );
     }
 }
