@@ -16,8 +16,6 @@ import org.springframework.transaction.annotation.Isolation;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.util.HashMap;
-import java.util.Map;
 import java.util.Set;
 import java.util.stream.Collectors;
 
@@ -44,7 +42,8 @@ public class CreateTrainingPlanUseCase {
                 command.cycleLengthWeeks()
         );
 
-        Set<Long> ids = command.exercises().stream()
+        Set<Long> ids = command.days().stream()
+                .flatMap(d -> d.exercises().stream())
                 .map(CreateTemplateExerciseCommand::exerciseDefinitionId)
                 .collect(Collectors.toSet());
 
@@ -54,32 +53,35 @@ public class CreateTrainingPlanUseCase {
             throw new ExerciseDefinitionException(ExerciseDefinitionError.NOT_FOUND);
         }
 
-        Map<Integer, TemplateWorkoutDay> days = new HashMap<>();
+        command.days().forEach(dayCmd -> {
 
-        command.exercises().forEach(e -> {
-
-            Progression progression = ProgressionFactory.create(e.progressionType());
-
-            TemplateExercise exercise = new TemplateExercise(
-                    null,
-                    e.exerciseDefinitionId(),
-                    new Reps(e.repMin()),
-                    new Reps(e.repMax()),
-                    e.sets(),
-                    progression,
-                    new Weight(e.increment())
+            TemplateWorkoutDay day = TemplateWorkoutDay.create(
+                    dayCmd.dayIndex(),
+                    dayCmd.name()
             );
+            System.out.println("creating day: " + day.getDayIndex());
 
-            TemplateWorkoutDay day =
-                    days.computeIfAbsent(
-                            e.dayIndex(),
-                            TemplateWorkoutDay::create
-                    );
 
-            day.addExercise(exercise);
+            dayCmd.exercises().forEach(e -> {
+
+                Progression progression = ProgressionFactory.create(e.progressionType());
+
+                TemplateExercise exercise = new TemplateExercise(
+                        null,
+                        e.exerciseDefinitionId(),
+                        new Reps(e.repMin()),
+                        new Reps(e.repMax()),
+                        e.sets(),
+                        progression,
+                        new Weight(e.increment())
+                );
+
+                day.addExercise(exercise);
+            });
+
+            template.addTrainingDay(day);
         });
 
-        days.values().forEach(template::addTrainingDay);
 
         if (command.requiredEquipments() != null) {
             command.requiredEquipments()

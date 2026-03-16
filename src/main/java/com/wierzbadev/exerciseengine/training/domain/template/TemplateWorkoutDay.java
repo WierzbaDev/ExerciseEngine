@@ -11,19 +11,22 @@ import java.util.List;
 public class TemplateWorkoutDay {
 
     private final Long id;
+    private final String name;
     private final int dayIndex;
 
     private final List<TemplateExercise> exercises;
 
-    public static TemplateWorkoutDay create(int dayIndex) {
+    public static TemplateWorkoutDay create(int dayIndex, String name) {
         return new TemplateWorkoutDay(
                 null,
+                name,
                 dayIndex
         );
     }
 
-    public TemplateWorkoutDay(Long id, int dayIndex) {
+    public TemplateWorkoutDay(Long id, String name, int dayIndex) {
         this.id = id;
+        this.name = name;
         this.dayIndex = dayIndex;
         this.exercises = new ArrayList<>();
     }

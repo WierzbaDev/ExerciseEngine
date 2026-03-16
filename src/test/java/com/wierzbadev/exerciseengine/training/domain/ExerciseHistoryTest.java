@@ -7,6 +7,7 @@ import com.wierzbadev.exerciseengine.training.domain.shared.FailureType;
 import com.wierzbadev.exerciseengine.training.domain.shared.valueobject.Rpe;
 import org.junit.jupiter.api.Test;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -24,9 +25,9 @@ class ExerciseHistoryTest {
         );
 
         ExerciseSession session1 =
-                new ExerciseSession(1L, 1, List.of(set));
+                new ExerciseSession(1L, 1, List.of(set), LocalDateTime.now());
         ExerciseSession session2 =
-                new ExerciseSession(1L, 1, List.of(set));
+                new ExerciseSession(1L, 1, List.of(set), LocalDateTime.now());
         ExerciseHistory history
                 = new ExerciseHistory(1L, List.of(session1, session2));
 

@@ -22,6 +22,10 @@ public class ExerciseSessionEntity {
 
     private Long exerciseStateId;
 
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "workout_session_id")
+    private WorkoutSessionEntity workoutSession;
+
     private LocalDateTime performedAt;
 
     @OneToMany(mappedBy = "session", cascade = CascadeType.ALL)

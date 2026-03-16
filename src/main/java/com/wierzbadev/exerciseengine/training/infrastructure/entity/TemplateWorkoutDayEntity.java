@@ -18,6 +18,8 @@ public class TemplateWorkoutDayEntity {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    private String name;
+
     private int dayIndex;
 
     @ManyToOne(fetch = FetchType.LAZY)

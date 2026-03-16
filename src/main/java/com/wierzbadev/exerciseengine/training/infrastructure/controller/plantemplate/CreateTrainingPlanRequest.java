@@ -1,6 +1,6 @@
 package com.wierzbadev.exerciseengine.training.infrastructure.controller.plantemplate;
 
-import com.wierzbadev.exerciseengine.training.application.trainingplan.command.CreateTemplateExerciseCommand;
+import com.wierzbadev.exerciseengine.training.application.trainingplan.command.CreateTemplateWorkoutDay;
 import com.wierzbadev.exerciseengine.training.domain.template.valueobject.*;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -39,6 +39,8 @@ public record CreateTrainingPlanRequest(
         int cycleLengthWeeks,
 
         Set<EquipmentType> requiredEquipments,
-        List<CreateTemplateExerciseCommand> exercises
+        
+        @Size(min = 2, max = 7)
+        List<CreateTemplateWorkoutDay> days
 ) {
 }

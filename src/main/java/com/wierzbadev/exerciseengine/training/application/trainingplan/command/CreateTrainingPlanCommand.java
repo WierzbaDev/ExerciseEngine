@@ -16,6 +16,6 @@ public record CreateTrainingPlanCommand(
         int maxMinutes,
         int cycleLengthWeeks,
         Set<EquipmentType> requiredEquipments,
-        List<CreateTemplateExerciseCommand> exercises
+        List<CreateTemplateWorkoutDay> days
 ) {
 }

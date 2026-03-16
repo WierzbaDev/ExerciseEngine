@@ -5,14 +5,11 @@ import java.util.List;
 
 public record ExerciseSession(
         Long exerciseId,
+        Long workoutSessionId,
         int orderInWorkout,
         List<ExerciseSet> sets,
         LocalDateTime performedAt
 ) {
-//    public boolean isComfortable(double threshold) {
-//        return sets.stream()
-//                .allMatch(s -> s.isComfortable(threshold));
-//    }
 
     public boolean isComfortable(double threshold) {
 

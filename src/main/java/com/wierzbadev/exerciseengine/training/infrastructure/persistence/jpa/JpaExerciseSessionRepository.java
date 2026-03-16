@@ -8,7 +8,6 @@ import com.wierzbadev.exerciseengine.training.infrastructure.mapper.ExerciseSess
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Repository;
 
-import java.time.LocalDateTime;
 import java.util.List;
 
 @Repository
@@ -34,7 +33,7 @@ public class JpaExerciseSessionRepository implements ExerciseSessionRepository {
     }
 
     @Override
-    public int countTodaySessions(String keycloakId, Long planId, LocalDateTime start, LocalDateTime end) {
-        return repository.countByTodaySessions(keycloakId, planId, start, end);
+    public int countDistinctExercisesInSession(Long workoutSessionId) {
+        return repository.countDistinctByWorkoutSession_Id(workoutSessionId);
     }
 }

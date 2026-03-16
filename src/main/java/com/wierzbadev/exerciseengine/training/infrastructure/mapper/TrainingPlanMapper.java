@@ -30,10 +30,10 @@ public class TrainingPlanMapper {
                 entity.getKeycloakId(),
                 entity.getTemplate().getId(),
                 entity.getCurrentWeek(),
+                entity.getSessionsPerWeek(),
                 entity.getBlockLength(),
                 entity.getTemplate().getCycleLengthWeeks(),
                 entity.getWorkoutsCompletedInWeek(),
-                entity.getSessionsPerWeek(),
                 exercises,
                 entity.isActive()
         );
@@ -68,6 +68,7 @@ public class TrainingPlanMapper {
 
         entity.setSessionsPerWeek(templateEntity.getSessionsPerWeek());
         entity.setWorkoutsCompletedInWeek(trainingPlan.getWorkoutsCompletedInWeek());
+        System.out.println("Saved completed" + trainingPlan.getWorkoutsCompletedInWeek());
 
         entity.setActive(trainingPlan.isActive());
 

@@ -30,7 +30,7 @@ public class PlanTemplateController {
                 request.maxMinutes(),
                 request.cycleLengthWeeks(),
                 request.requiredEquipments(),
-                request.exercises()
+                request.days()
         );
 
         return ResponseEntity.ok(useCase.execute(command));
