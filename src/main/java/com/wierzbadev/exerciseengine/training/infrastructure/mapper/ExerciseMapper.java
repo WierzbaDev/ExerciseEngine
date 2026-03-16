@@ -41,6 +41,7 @@ public class ExerciseMapper {
 
         entity.setId(e.getId());
         entity.setExerciseDefinition(definitionEntity);
+        entity.setDayIndex(e.getDayIndex());
         entity.setSets(e.getSets());
         entity.setCurrentLoad(e.getLoad().getWeight());
         entity.setCurrentReps(e.getReps().getReps());

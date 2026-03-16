@@ -24,6 +24,7 @@ public class JpaTodayWorkoutQueryRepository implements TodayWorkoutQueryReposito
 
         var rows = em.createQuery("""
             select new com.wierzbadev.exerciseengine.training.infrastructure.persistence.jpa.rows.WorkoutPreviewRow(
+                pte.name,
                 wd.dayIndex,
                 size(wd.exercises),
                 pte.sessionDuration,
@@ -57,6 +58,7 @@ public class JpaTodayWorkoutQueryRepository implements TodayWorkoutQueryReposito
                 .toList();
 
         return new TodayWorkoutResponse(
+                today.planName(),
                 today.dayIndex(),
                 today.exercisesCount(),
                 duration,

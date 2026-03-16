@@ -62,7 +62,7 @@ public class TrainingPlan {
     }
 
     public List<Exercise> exercisesForDay(int dayIndex) {
-
+        System.out.println("size"+exercises.size());
         return exercises.stream()
                 .filter(e -> e.getDayIndex() == dayIndex)
                 .toList();
@@ -95,18 +95,21 @@ public class TrainingPlan {
                 );
 
                 exercises.add(exercise);
+
+            System.out.println("Add exercise " + te.getExerciseDefinitionId() + "tp day Index: " + day.getDayIndex());
             });
+
         }
 
         return new TrainingPlan(
                 null,
                 keycloakId,
                 template.getId(),
-                1,
-                template.getCycleLengthWeeks().value(),
-                template.getCycleLengthWeeks().value(),
-                0,
+                0, // currentWeek
                 sessionsPerWeek,
+                template.getCycleLengthWeeks().value(), // blockLength
+                template.getCycleLengthWeeks().value(), // cycleLengthWeeks
+                0, // workoutsCompletedInWeek
                 exercises,
                 true
         );

@@ -59,6 +59,7 @@ public class CreateTrainingPlanUseCase {
                     dayCmd.dayIndex(),
                     dayCmd.name()
             );
+            System.out.println("creating day: " + day.getDayIndex());
 
 
             dayCmd.exercises().forEach(e -> {

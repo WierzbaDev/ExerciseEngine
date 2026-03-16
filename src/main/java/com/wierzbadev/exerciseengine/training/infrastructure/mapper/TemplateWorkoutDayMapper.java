@@ -32,6 +32,8 @@ public class TemplateWorkoutDayMapper {
         entity.setDayIndex(d.getDayIndex());
         entity.setName(d.getName());
 
+        System.out.println("save day index = " + d.getDayIndex());
+
         List<TemplateExerciseEntity> exercises = d.getExercises().stream()
                         .map(ex -> mapper.toEntity(ex, entity))
                                 .toList();

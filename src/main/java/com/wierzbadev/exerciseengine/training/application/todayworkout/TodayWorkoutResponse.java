@@ -6,6 +6,7 @@ import com.wierzbadev.exerciseengine.training.infrastructure.persistence.jpa.row
 import java.util.List;
 
 public record TodayWorkoutResponse(
+        String planName,
         int dayIndex,
         int exercisesCount,
         SessionDurationRange sessionDurationRange,
