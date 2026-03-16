@@ -1,5 +1,6 @@
 package com.wierzbadev.exerciseengine.training.domain.template;
 
+import java.util.List;
 import java.util.Set;
 
 public interface ExerciseDefinitionRepository {
@@ -7,4 +8,5 @@ public interface ExerciseDefinitionRepository {
     boolean existsById(Long id);
 
     Set<Long> findExistingIds(Set<Long> ids);
+    List<ExerciseDefinition> findDefinitionsByIds(Set<Long> ids);
 }
