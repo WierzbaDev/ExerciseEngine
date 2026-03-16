@@ -11,10 +11,7 @@ import com.wierzbadev.exerciseengine.training.domain.exceptions.plan.PlanExcepti
 import com.wierzbadev.exerciseengine.training.domain.plan.Exercise;
 import com.wierzbadev.exerciseengine.training.domain.plan.TrainingPlan;
 import com.wierzbadev.exerciseengine.training.domain.plan.TrainingPlanRepository;
-import com.wierzbadev.exerciseengine.training.domain.session.ExerciseHistory;
-import com.wierzbadev.exerciseengine.training.domain.session.ExerciseSession;
-import com.wierzbadev.exerciseengine.training.domain.session.ExerciseSessionRepository;
-import com.wierzbadev.exerciseengine.training.domain.session.ExerciseSet;
+import com.wierzbadev.exerciseengine.training.domain.session.*;
 import com.wierzbadev.exerciseengine.training.domain.shared.FailureType;
 import com.wierzbadev.exerciseengine.training.domain.shared.WorkoutContext;
 import com.wierzbadev.exerciseengine.training.domain.shared.valueobject.RegressionRatio;
@@ -29,7 +26,6 @@ import org.springframework.transaction.annotation.Isolation;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -44,6 +40,7 @@ public class EvaluateWorkoutUseCase {
     private final SelectBestPlanUseCase selectNextPlan;
     private final ApplicationEventPublisher eventPublisher;
     private final EntitlementQuery entitlementQuery;
+    private final WorkoutSessionRepository workoutSessionRepository;
 
     @Transactional(isolation = Isolation.READ_COMMITTED, propagation = Propagation.REQUIRES_NEW)
     public ProgressionDecision execute(
@@ -58,37 +55,48 @@ public class EvaluateWorkoutUseCase {
             throw new PlanException(PlanError.PREMIUM_REQUIRED_SUBSCRIPTION);
         }
 
+        WorkoutSession session = workoutSessionRepository.findActiveSessionByKeycloakId(keycloakId)
+                .orElseThrow(() -> new RuntimeException("Workout session not found"));
+
         // ===== find plan
         TrainingPlan plan = repository.findTrainingPlanByUserId(keycloakId)
                 .orElseThrow(() -> new PlanException(PlanError.NO_FOUND_PLAN_FOR_USER));
 
+        // ===== find exercise
         Exercise exercise = plan.findExercise(exerciseId); // FIXME issue after change next plan
 
-        ExerciseSession currentSession = buildSession(exerciseId, setInputs);
+        // ===== build exercise session
+        ExerciseSession currentSession = buildSession(exerciseId, session.getId().id(), setInputs);
 
         sessionRepository.save(currentSession);
 
 
-        // ===== count today sessions
+        // ===== check workout completion
 
         int totalExercises = plan.exercisesForDay(
                 exercise.getDayIndex()
         ).size();
 
-        LocalDateTime start = LocalDate.now().atStartOfDay();
-        LocalDateTime end = start.plusDays(1);
-        int doneExercises = sessionRepository.countTodaySessions(keycloakId, plan.getId(), start, end);
+//        LocalDateTime start = LocalDate.now().atStartOfDay();
+//        LocalDateTime end = start.plusDays(1);
 
-        // start workout
-        if (doneExercises == 1) {
-            log.info("Started workout: {} for user: {}", plan.getId(), keycloakId);
-        }
+
+        int doneExercises = sessionRepository.countDistinctExercisesInSession(session.getId().id());
+
+//        // start workout
+//        if (doneExercises == 1) {
+//            log.info("Started workout: {} for user: {}", plan.getId(), keycloakId);
+//        }
 
         // finished workout
-        if (doneExercises == totalExercises) {
+        if (doneExercises >= totalExercises) {
             // completed
             log.info("Finished workout: {} for user: {}", plan.getId(), keycloakId);
+
+            session.completeSession();
+
             plan.workoutCompleted();
+
             eventPublisher.publishEvent(new WorkoutCompletedEvent(keycloakId));
         }
 
@@ -124,6 +132,7 @@ public class EvaluateWorkoutUseCase {
 
     private ExerciseSession buildSession(
             Long exerciseId,
+            Long workoutSessionId,
             List<SetInput> inputs
     ) {
         List<ExerciseSet> sets = inputs.stream()
@@ -145,6 +154,7 @@ public class EvaluateWorkoutUseCase {
 
         return new ExerciseSession(
                 exerciseId,
+                workoutSessionId,
                 0,
                 sets,
                 LocalDateTime.now()
