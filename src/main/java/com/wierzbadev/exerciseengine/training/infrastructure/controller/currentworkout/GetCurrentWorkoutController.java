@@ -2,7 +2,6 @@ package com.wierzbadev.exerciseengine.training.infrastructure.controller.current
 
 import com.wierzbadev.exerciseengine.training.application.workout.ExerciseView;
 import com.wierzbadev.exerciseengine.training.application.workout.GetCurrentWorkoutUseCase;
-import com.wierzbadev.exerciseengine.training.domain.plan.Exercise;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
