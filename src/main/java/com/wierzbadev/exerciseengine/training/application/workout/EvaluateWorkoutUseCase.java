@@ -5,6 +5,7 @@ import com.wierzbadev.exerciseengine.common.shared.events.ExerciseSessionComplet
 import com.wierzbadev.exerciseengine.common.shared.events.WorkoutCompletedEvent;
 import com.wierzbadev.exerciseengine.training.WorkoutEvaluation;
 import com.wierzbadev.exerciseengine.training.application.matching.SelectBestPlanUseCase;
+import com.wierzbadev.exerciseengine.training.application.workout.response.DecisionResponse;
 import com.wierzbadev.exerciseengine.training.domain.decision.ProgressionDecision;
 import com.wierzbadev.exerciseengine.training.domain.exceptions.plan.PlanError;
 import com.wierzbadev.exerciseengine.training.domain.exceptions.plan.PlanException;
@@ -43,7 +44,7 @@ public class EvaluateWorkoutUseCase {
     private final WorkoutSessionRepository workoutSessionRepository;
 
     @Transactional(isolation = Isolation.READ_COMMITTED, propagation = Propagation.REQUIRES_NEW)
-    public ProgressionDecision execute(
+    public DecisionResponse execute(
             String keycloakId,
             Long exerciseId,
             List<SetInput> setInputs
@@ -127,7 +128,10 @@ public class EvaluateWorkoutUseCase {
             selectNextPlan.execute(keycloakId);
         }
 
-        return decision;
+        return new DecisionResponse(
+                exerciseId,
+                decision
+        );
     }
 
     private ExerciseSession buildSession(

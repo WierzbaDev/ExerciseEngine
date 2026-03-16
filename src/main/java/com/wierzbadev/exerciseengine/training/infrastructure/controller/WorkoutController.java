@@ -2,7 +2,7 @@ package com.wierzbadev.exerciseengine.training.infrastructure.controller;
 
 import com.wierzbadev.exerciseengine.training.application.workout.EvaluateWorkoutUseCase;
 import com.wierzbadev.exerciseengine.training.application.workout.WorkoutRequest;
-import com.wierzbadev.exerciseengine.training.domain.decision.ProgressionDecision;
+import com.wierzbadev.exerciseengine.training.application.workout.response.DecisionResponse;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -20,9 +20,9 @@ public class WorkoutController {
     private final EvaluateWorkoutUseCase useCase;
 
     @PostMapping("/evaluate")
-    public ResponseEntity<ProgressionDecision> evaluate(@AuthenticationPrincipal Jwt jwt, @RequestBody WorkoutRequest request) {
+    public ResponseEntity<DecisionResponse> evaluate(@AuthenticationPrincipal Jwt jwt, @RequestBody WorkoutRequest request) {
         String keycloakId = jwt.getSubject();
-        ProgressionDecision decision = useCase.execute(
+        DecisionResponse decision = useCase.execute(
                 keycloakId,
                 request.exerciseId(),
                 request.setInputs()

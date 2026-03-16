@@ -65,6 +65,7 @@ public class GetCurrentWorkoutUseCase {
 
     private ExerciseDetails toDetails(Exercise exercise, ExerciseDefinition def) {
         return new ExerciseDetails(
+                exercise.getId(),
                 def.getName().name(),
                 exercise.getSets(),
                 exercise.getReps().getReps(),
