@@ -11,7 +11,7 @@ import java.time.LocalDate;
 @Setter
 @NoArgsConstructor
 @Entity
-@Table(name = "uset_stats")
+@Table(name = "user_stats")
 public class UserStatsEntity {
 
     @Id
