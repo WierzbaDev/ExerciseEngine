@@ -1,6 +1,7 @@
 package com.wierzbadev.exerciseengine.analytics.infrastructure.persistence.jpa;
 
 import com.wierzbadev.exerciseengine.analytics.application.PersonalRecords;
+import com.wierzbadev.exerciseengine.analytics.application.PersonalRecordsQuery;
 import jakarta.persistence.EntityManager;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Repository;
@@ -10,7 +11,7 @@ import java.util.List;
 
 @Repository
 @RequiredArgsConstructor
-public class JpaPersonalRecordsQuery {
+public class JpaPersonalRecordsQuery implements PersonalRecordsQuery {
 
     private final EntityManager em;
 

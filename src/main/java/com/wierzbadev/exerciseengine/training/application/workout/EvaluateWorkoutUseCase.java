@@ -9,6 +9,8 @@ import com.wierzbadev.exerciseengine.training.application.workout.response.Decis
 import com.wierzbadev.exerciseengine.training.domain.decision.ProgressionDecision;
 import com.wierzbadev.exerciseengine.training.domain.exceptions.plan.PlanError;
 import com.wierzbadev.exerciseengine.training.domain.exceptions.plan.PlanException;
+import com.wierzbadev.exerciseengine.training.domain.exceptions.session.SessionError;
+import com.wierzbadev.exerciseengine.training.domain.exceptions.session.SessionException;
 import com.wierzbadev.exerciseengine.training.domain.plan.Exercise;
 import com.wierzbadev.exerciseengine.training.domain.plan.TrainingPlan;
 import com.wierzbadev.exerciseengine.training.domain.plan.TrainingPlanRepository;
@@ -57,14 +59,14 @@ public class EvaluateWorkoutUseCase {
         }
 
         WorkoutSession session = workoutSessionRepository.findActiveSessionByKeycloakId(keycloakId)
-                .orElseThrow(() -> new RuntimeException("Workout session not found"));
+                .orElseThrow(() -> new SessionException(SessionError.SESSION_NOT_STARTED));
 
         // ===== find plan
         TrainingPlan plan = repository.findTrainingPlanByUserId(keycloakId)
                 .orElseThrow(() -> new PlanException(PlanError.NO_FOUND_PLAN_FOR_USER));
 
         // ===== find exercise
-        Exercise exercise = plan.findExercise(exerciseId); // FIXME issue after change next plan
+        Exercise exercise = plan.findExercise(exerciseId);
 
         // ===== build exercise session
         ExerciseSession currentSession = buildSession(exerciseId, session.getId().id(), setInputs);

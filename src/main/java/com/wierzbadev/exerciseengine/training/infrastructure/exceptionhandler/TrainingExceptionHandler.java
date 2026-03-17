@@ -162,7 +162,8 @@ public class TrainingExceptionHandler {
             case INVALID_DAYS_RANGE,
                  CYCLE_LENGTH_TOO_LOW,
                  INVALID_MINUTES_RANGE,
-                 MIN_MINUTES_HIGH_THAN_MAX ->   HttpStatus.BAD_REQUEST;
+                 MIN_MINUTES_HIGH_THAN_MAX,
+                 SESSION_NOT_STARTED->   HttpStatus.BAD_REQUEST;
         };
 
         ErrorResponse response = new ErrorResponse(
