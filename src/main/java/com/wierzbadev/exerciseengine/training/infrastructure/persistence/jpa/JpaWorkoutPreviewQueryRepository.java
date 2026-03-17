@@ -30,6 +30,7 @@ public class JpaWorkoutPreviewQueryRepository implements WorkoutPreviewQueryRepo
                 tpe.sessionsPerWeek * tpe.blockLength,
                 tpde.dayIndex,
                 tpde.name,
+                ed.id,
                 ed.name,
                 te.sets,
                 te.repRangeMin,
@@ -64,10 +65,11 @@ public class JpaWorkoutPreviewQueryRepository implements WorkoutPreviewQueryRepo
             dayNames.putIfAbsent(dayIndex, dayName);
 
             TrainingExerciseView exercise = new TrainingExerciseView(
-                    (String) r[5],
-                    (Integer) r[6],
+                    (Long) r[5],
+                    (String) r[6],
                     (Integer) r[7],
-                    (Integer) r[8]
+                    (Integer) r[8],
+                    (Integer) r[9]
             );
 
             exercisesByDay
@@ -107,8 +109,8 @@ public class JpaWorkoutPreviewQueryRepository implements WorkoutPreviewQueryRepo
 
         Integer workoutsInPlan = (Integer) first[2];
 
-        String planName = (String) first[9];
-        ExperienceLevel level = (ExperienceLevel) first[10];
+        String planName = (String) first[10];
+        ExperienceLevel level = (ExperienceLevel) first[11];
 
         return new TrainingPlanPreviewResponse(
                 planName,
