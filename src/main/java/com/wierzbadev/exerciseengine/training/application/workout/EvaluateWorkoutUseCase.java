@@ -45,7 +45,7 @@ public class EvaluateWorkoutUseCase {
     private final EntitlementQuery entitlementQuery;
     private final WorkoutSessionRepository workoutSessionRepository;
 
-    @Transactional(isolation = Isolation.READ_COMMITTED, propagation = Propagation.REQUIRES_NEW)
+    @Transactional(isolation = Isolation.READ_COMMITTED)
     public DecisionResponse execute(
             String keycloakId,
             Long exerciseId,
@@ -99,6 +99,7 @@ public class EvaluateWorkoutUseCase {
             session.completeSession();
 
             plan.workoutCompleted();
+            workoutSessionRepository.save(session);
 
             eventPublisher.publishEvent(new WorkoutCompletedEvent(keycloakId));
         }

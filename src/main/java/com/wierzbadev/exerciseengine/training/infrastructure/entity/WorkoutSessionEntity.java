@@ -23,6 +23,7 @@ public class WorkoutSessionEntity {
 
     private int dayIndex;
 
+    @Enumerated(EnumType.STRING)
     private WorkoutStatus status;
 
     private LocalDateTime startTime;
