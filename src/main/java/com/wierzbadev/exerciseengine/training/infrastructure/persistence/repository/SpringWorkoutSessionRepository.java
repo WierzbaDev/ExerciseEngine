@@ -32,4 +32,6 @@ public interface SpringWorkoutSessionRepository extends JpaRepository<WorkoutSes
     and tp.active = true
 """)
     Optional<Integer> findTargetSessionsPerWeek(String keycloakId);
+
+    void deleteByKeycloakId(String keycloakId);
 }

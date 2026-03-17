@@ -43,7 +43,8 @@ public class TrainingPlanEntity {
 
     @OneToMany(
             mappedBy = "trainingPlan",
-            cascade = CascadeType.ALL
+            cascade = CascadeType.ALL,
+            orphanRemoval = true
     )
     private List<ExerciseStateEntity> exercises = new ArrayList<>();
 }

@@ -7,4 +7,6 @@ import java.util.UUID;
 
 public interface SpringTermsAcceptanceRepository extends JpaRepository<TermsAcceptanceEntity, Long> {
     boolean existsByKeycloakIdAndTermsId(String keycloakId, UUID termsId);
+
+    void deleteByKeycloakId(String keycloakId);
 }

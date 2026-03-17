@@ -28,6 +28,10 @@ public class ExerciseSessionEntity {
 
     private LocalDateTime performedAt;
 
-    @OneToMany(mappedBy = "session", cascade = CascadeType.ALL)
+    @OneToMany(
+            mappedBy = "session",
+            cascade = CascadeType.ALL,
+            orphanRemoval = true
+    )
     private List<ExerciseSetEntity> sets = new ArrayList<>();
 }

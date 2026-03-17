@@ -13,4 +13,6 @@ public interface SpringJpaTrainingPlan extends JpaRepository<TrainingPlanEntity,
     Optional<TrainingPlanEntity> findFirstByKeycloakIdOrderByIdDesc(String keycloakId);
 
     Optional<TrainingPlanEntity> findByActiveAndKeycloakId(boolean active, String keycloakId);
+
+    void deleteByKeycloakId(String keycloakId);
 }

@@ -9,4 +9,6 @@ public interface SpringUserWorkoutScheduleRepository extends JpaRepository<UserW
     Optional<UserWorkoutScheduleEntity> findByKeycloakId(String keycloakId);
 
     boolean existsByKeycloakId(String keycloakId);
+
+    void deleteByKeycloakId(String keycloakId);
 }
