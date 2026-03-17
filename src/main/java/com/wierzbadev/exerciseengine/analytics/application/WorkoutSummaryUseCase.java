@@ -26,13 +26,21 @@ public class WorkoutSummaryUseCase {
 
     public WorkoutSummaryResponse execute(String keycloakId) {
 
+        log.info("Workout summary using keycloak id {}", keycloakId);
+
         List<PersonalRecords> personalRecords = query.getTodayPR(keycloakId);
+
+        log.info("Retrieved personal records {}", personalRecords);
 
         Set<Long> ids = personalRecords.stream()
                 .map(PersonalRecords::definitionId)
                 .collect(Collectors.toSet());
 
+        log.info("Extracted id from personal records {}", ids);
+
         Map<Long, String> exerciseDefinitions = namePort.getExerciseDefinitionNames(ids);
+
+        log.info("Received exercise definitions {}", exerciseDefinitions);
 
         List<PersonalRecordsView> recordsView = personalRecords.stream()
                 .map(p -> {

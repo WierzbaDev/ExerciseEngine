@@ -104,7 +104,7 @@ public class EvaluateWorkoutUseCase {
         }
 
         // publish completed session event
-        publishSessionCompleteEvent(keycloakId, exerciseId, currentSession);
+        publishSessionCompleteEvent(keycloakId, exercise.getExerciseDefinitionId(), currentSession);
 
         List<ExerciseSession> history =
                 sessionRepository.findLastSessions(exerciseId, 5);
@@ -198,7 +198,7 @@ public class EvaluateWorkoutUseCase {
         return (double) regressionCount / history.lastSessions().size();
     }
 
-    private void publishSessionCompleteEvent(String keycloakId, Long exerciseId, ExerciseSession currentSession) {
+    private void publishSessionCompleteEvent(String keycloakId, Long exerciseDefinitionId, ExerciseSession currentSession) {
 
         List<ExerciseSessionCompletedEvent.SetData> setData = currentSession.sets().stream()
                         .map(c -> new ExerciseSessionCompletedEvent.SetData(
@@ -211,7 +211,7 @@ public class EvaluateWorkoutUseCase {
 
         eventPublisher.publishEvent(new ExerciseSessionCompletedEvent(
                 keycloakId,
-                exerciseId,
+                exerciseDefinitionId,
                 LocalDateTime.now(),
                 setData
         ));

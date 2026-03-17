@@ -30,7 +30,9 @@ public class JpaTodayWorkoutQueryRepository implements TodayWorkoutQueryReposito
         and t.active = true
     """, TrainingPlanEntity.class)
                 .setParameter("keycloakId", keycloakId)
-                .getSingleResult();
+                .getResultStream()
+                .findFirst()
+                .orElseThrow(() -> new PlanException(PlanError.NO_FOUND_PLAN_FOR_USER));
 
         int dayIndex = plan.getWorkoutsCompletedInWeek();
 
