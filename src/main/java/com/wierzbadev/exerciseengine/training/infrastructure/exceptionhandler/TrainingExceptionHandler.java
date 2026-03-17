@@ -8,6 +8,7 @@ import com.wierzbadev.exerciseengine.training.domain.exceptions.progression.Prog
 import com.wierzbadev.exerciseengine.training.domain.exceptions.regression.RegressionException;
 import com.wierzbadev.exerciseengine.training.domain.exceptions.reps.RepsException;
 import com.wierzbadev.exerciseengine.training.domain.exceptions.rpe.RpeException;
+import com.wierzbadev.exerciseengine.training.domain.exceptions.schedule.ScheduleException;
 import com.wierzbadev.exerciseengine.training.domain.exceptions.session.SessionException;
 import com.wierzbadev.exerciseengine.training.domain.exceptions.template.PlanTemplateException;
 import com.wierzbadev.exerciseengine.training.domain.exceptions.userprofile.UserProfileException;
@@ -196,6 +197,21 @@ public class TrainingExceptionHandler {
             case USER_PROFILE_NOT_FOUND -> HttpStatus.NOT_FOUND;
             case USER_PROFILE_INVALID_DATE_OF_WEEK ->  HttpStatus.BAD_REQUEST;
             case USER_PROFILE_ALREADY_EXISTS ->  HttpStatus.CONFLICT;
+        };
+
+        ErrorResponse response = new ErrorResponse(
+                ex.getError().name(),
+                ex.getMessage(),
+                Instant.now()
+        );
+
+        return ResponseEntity.status(status).body(response);
+    }
+
+    @ExceptionHandler(ScheduleException.class)
+    public ResponseEntity<?> scheduleExceptionHandler(ScheduleException ex) {
+        HttpStatus status = switch (ex.getError()) {
+            case NOT_FOUND -> HttpStatus.NOT_FOUND;
         };
 
         ErrorResponse response = new ErrorResponse(

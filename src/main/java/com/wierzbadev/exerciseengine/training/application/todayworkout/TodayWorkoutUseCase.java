@@ -14,6 +14,7 @@ public class TodayWorkoutUseCase {
 
     @Transactional(readOnly = true)
     public TodayWorkoutResponse execute(String keycloakId) {
+        System.out.println("REQUEST KEYCLOAK ID: " + keycloakId);
         return repository.findByKeycloakId(keycloakId);
     }
 }

@@ -1,5 +1,6 @@
 package com.wierzbadev.exerciseengine.training.application.matching;
 
+import com.wierzbadev.exerciseengine.training.application.schedule.CreateUserWorkoutScheduleUseCase;
 import com.wierzbadev.exerciseengine.training.domain.exceptions.plan.PlanError;
 import com.wierzbadev.exerciseengine.training.domain.exceptions.plan.PlanException;
 import com.wierzbadev.exerciseengine.training.domain.exceptions.userprofile.UserProfileError;
@@ -29,6 +30,7 @@ public class SelectBestPlanUseCase {
     private final PlanMatchingService matchingService;
     private final TrainingPlanRepository trainingPlanRepository;
     private final UserProfileRepository userProfileRepository;
+    private final CreateUserWorkoutScheduleUseCase scheduleUseCase;
 
     @Transactional
     public SelectedPlanView execute(String keycloakId) {
@@ -66,6 +68,8 @@ public class SelectBestPlanUseCase {
         );
 
         var result = trainingPlanRepository.saveTrainingPlan(trainingPlan);
+
+        scheduleUseCase.createSchedule(keycloakId, result.getSessionsPerWeek());
 
         return new SelectedPlanView(
                 result.getId(),

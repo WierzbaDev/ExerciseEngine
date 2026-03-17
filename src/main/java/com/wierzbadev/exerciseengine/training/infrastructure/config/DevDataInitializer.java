@@ -55,7 +55,7 @@ public class DevDataInitializer implements CommandLineRunner {
                 1
         );
 
-        TemplateWorkoutDay day = TemplateWorkoutDay.create(1, "Push day");
+        TemplateWorkoutDay day = TemplateWorkoutDay.create(0, "Push day");
         day.addExercise(
                 new TemplateExercise(
                         null,
