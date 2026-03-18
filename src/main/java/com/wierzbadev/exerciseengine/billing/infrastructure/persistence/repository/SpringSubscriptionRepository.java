@@ -9,4 +9,6 @@ public interface SpringSubscriptionRepository extends JpaRepository<Subscription
     boolean existsByKeycloakId(String keycloakId);
 
     Optional<SubscriptionEntity> findByKeycloakId(String keycloakId);
+
+    void deleteByKeycloakId(String keycloakId);
 }

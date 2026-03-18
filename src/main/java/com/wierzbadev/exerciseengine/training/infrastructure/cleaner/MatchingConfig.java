@@ -1,4 +1,4 @@
-package com.wierzbadev.exerciseengine.training.infrastructure.config;
+package com.wierzbadev.exerciseengine.training.infrastructure.cleaner;
 
 import com.wierzbadev.exerciseengine.training.domain.matching.*;
 import org.springframework.context.annotation.Bean;

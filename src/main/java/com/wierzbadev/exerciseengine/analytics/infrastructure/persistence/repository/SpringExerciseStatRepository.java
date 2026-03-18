@@ -24,4 +24,6 @@ public interface SpringExerciseStatRepository extends JpaRepository<ExerciseStat
             ORDER BY e.date
     """)
     List<ExerciseProgressionDto> findProgress(String keycloakId, Long exerciseId, LocalDate from);
+
+    void deleteByKeycloakId(String keycloakId);
 }

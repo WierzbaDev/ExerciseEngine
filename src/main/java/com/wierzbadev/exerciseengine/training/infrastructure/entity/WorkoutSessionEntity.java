@@ -7,6 +7,8 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 @Getter
 @Setter
@@ -23,10 +25,18 @@ public class WorkoutSessionEntity {
 
     private int dayIndex;
 
+    @Enumerated(EnumType.STRING)
     private WorkoutStatus status;
 
     private LocalDateTime startTime;
     private LocalDateTime endTime;
+
+    @OneToMany(
+            mappedBy = "workoutSession",
+            cascade = CascadeType.ALL,
+            orphanRemoval = true
+    )
+    private List<ExerciseSessionEntity> exerciseSessions = new ArrayList<>();
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "training_plan_id")

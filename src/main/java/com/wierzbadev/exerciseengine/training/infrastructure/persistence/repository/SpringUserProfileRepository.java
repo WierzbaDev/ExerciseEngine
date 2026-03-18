@@ -12,4 +12,6 @@ public interface SpringUserProfileRepository extends JpaRepository<UserProfileEn
     Optional<UserProfileEntity> findByKeycloakId(String keycloakId);
 
     boolean existsByKeycloakId(String keycloakId);
+
+    void deleteByKeycloakId(String keycloakId);
 }

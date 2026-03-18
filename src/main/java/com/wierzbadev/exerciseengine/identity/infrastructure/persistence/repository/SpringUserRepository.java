@@ -11,4 +11,6 @@ public interface SpringUserRepository extends JpaRepository<UserEntity, Long> {
     boolean existsByUsername(String username);
 
     boolean existsByKeycloakId(String keycloakId);
+
+    void deleteByKeycloakId(String keycloakId);
 }
