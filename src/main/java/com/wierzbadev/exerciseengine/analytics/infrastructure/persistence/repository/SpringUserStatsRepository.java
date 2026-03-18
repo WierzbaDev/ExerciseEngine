@@ -7,4 +7,6 @@ import java.util.Optional;
 
 public interface SpringUserStatsRepository extends JpaRepository<UserStatsEntity, Long> {
     Optional<UserStatsEntity> findByKeycloakId(String keycloakId);
+
+    void deleteByKeycloakId(String keycloakId);
 }
