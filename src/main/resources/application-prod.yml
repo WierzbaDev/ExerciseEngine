@@ -7,23 +7,22 @@ spring:
 
   jpa:
     hibernate:
-      ddl-auto: create-drop
+      ddl-auto: validate
     show-sql: false
     properties:
       hibernate:
         format_sql: true
 
-  h2:
-    console:
-      enabled: true
-      path: /h2-console
+  liquibase:
+    enabled: true
+    change-log: db/changelog/db.changelog-master.yml
 
 
   security:
     oauth2:
       resourceserver:
         jwt:
-          issuer-uri: http://keycloak:8080/realms/exercise
+          issuer-uri: https://auth.gametogether.pl/realms/exercise
 
 management:
   endpoints:
@@ -32,7 +31,7 @@ management:
         include: "*"
 
 keycloak:
-  server-url: http://keycloak:8080
+  server-url: https://auth.gametogether.pl
   realm: exercise
   client-id: admin-client
   client-secret: ${KEYCLOAK_ADMIN_SECRET}

@@ -14,7 +14,7 @@ import java.util.List;
 @Setter
 @NoArgsConstructor
 @Entity
-@Table(name = "workout_session")
+@Table(name = "workout_sessions")
 public class WorkoutSessionEntity {
 
     @Id
