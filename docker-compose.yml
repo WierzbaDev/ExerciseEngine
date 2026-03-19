@@ -1,4 +1,16 @@
 services:
+
+  exercise-engine:
+    image: exercise-engine:latest
+    container_name: exercise-engine
+    environment:
+      - SPRING_PROFILES_ACTIVE=prod
+      - KEYCLOAK_ADMIN_SECRET=CS6G3nReUAAaabGb6avrsS2EaAOm3hUx
+    ports:
+      - "18000:8000"
+    networks:
+      - exercise-engine-net
+
   postgres:
     image: postgres:15
     container_name: keycloak-db
@@ -44,7 +56,7 @@ services:
     image: keycloak-age-validator
     container_name: keycloak
     restart: always
-    command: start-dev
+    command: start-dev --import-realm
     environment:
       KC_DB: postgres
       KC_DB_URL_HOST: postgres
@@ -54,11 +66,20 @@ services:
 
       KEYCLOAK_ADMIN: admin
       KEYCLOAK_ADMIN_PASSWORD: superadminpassword
+      
+ #     KC_HOSTNAME_PORT: 8070
+      KC_HOSTNAME: auth.gametogether.pl
+      KC_PROXY: edge
+      KC_HTTP_ENABLED: true
+      KC_HOSTNAME_STRICT: false
+      KC_HOSTNAME_STRICT_HTTPS: false
+    volumes:
+      - ./realm.json:/opt/keycloak/data/import/realm.json
 
     depends_on:
       - postgres
     ports:
-      - "8080:8080"
+      - "8070:8080"
     networks:
       - exercise-engine-net
 
