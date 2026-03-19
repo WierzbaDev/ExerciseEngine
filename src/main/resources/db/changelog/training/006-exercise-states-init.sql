@@ -30,9 +30,5 @@ CREATE TABLE exercise_states (
          FOREIGN KEY (training_plan_id)
              REFERENCES training_plans(id)
              ON DELETE CASCADE
-
-     CONSTRAINT fk_exercise_session_state
-        FOREIGN KEY (exercise_state_id)
-             REFERENCES exercise_states(id)
 );
 

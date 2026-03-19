@@ -1,9 +1,9 @@
 spring:
   datasource:
-    url: jdbc:h2:mem:exercise-db
-    driver-class-name: org.h2.Driver
-    username: sa
-    password:
+    url: jdbc:postgresql://localhost:5680/exercise-db
+    driver-class-name: org.postgresql.Driver
+    username: user
+    password: pass
 
   jpa:
     hibernate:

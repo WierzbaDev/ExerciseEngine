@@ -8,6 +8,23 @@ services:
       - KEYCLOAK_ADMIN_SECRET=CS6G3nReUAAaabGb6avrsS2EaAOm3hUx
     ports:
       - "18000:8000"
+    depends_on:
+      - exercise-db
+    networks:
+      - exercise-engine-net
+
+  exercise-db:
+    image: postgres:15
+    container_name: exercise-db
+    restart: always
+    environment:
+      POSTGRES_DB: exercise-db
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: pass
+    ports:
+      - "5680:5432"
+    volumes:
+      - exercise-data:/var/lib/postgresql/data
     networks:
       - exercise-engine-net
 
@@ -101,6 +118,7 @@ services:
 
 volumes:
   keycloak-data:
+  exercise-data:
 
 networks:
   exercise-engine-net:
