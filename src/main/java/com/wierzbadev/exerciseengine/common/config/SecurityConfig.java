@@ -21,6 +21,11 @@ public class SecurityConfig {
                                 .requestMatchers("/actuator/*")
                                 .access(new WebExpressionAuthorizationManager("hasIpAddress('10.0.0.5')"))
 
+                                .requestMatchers(
+                                        "/api/v1/terms/create",
+                                        "/api/v1/plan-templates",
+                                        "/api/v1/exercise-definitions"
+                                ).hasRole("ADMIN")
                                 .requestMatchers("/api/**").authenticated()
                         )
                 .oauth2ResourceServer(oauth2 -> oauth2
