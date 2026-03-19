@@ -1,6 +1,7 @@
 package com.wierzbadev.exerciseengine.common.config;
 
 import com.wierzbadev.exerciseengine.terms.application.TermsPolicy;
+import com.wierzbadev.exerciseengine.terms.domain.exception.TermsNotFoundException;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -17,7 +18,7 @@ import org.springframework.web.filter.OncePerRequestFilter;
 import java.io.IOException;
 import java.util.List;
 
-@Profile("!test && !dev")
+@Profile("!test")
 @Component
 @RequiredArgsConstructor
 public class TermsAcceptedFilter extends OncePerRequestFilter {
@@ -33,7 +34,6 @@ public class TermsAcceptedFilter extends OncePerRequestFilter {
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain) throws ServletException, IOException {
        String path = request.getRequestURI();
 
-        System.out.println(path);
 
        if (EXCLUDED_PATHS.stream().anyMatch(path::startsWith)) {
            filterChain.doFilter(request, response);
@@ -51,20 +51,36 @@ public class TermsAcceptedFilter extends OncePerRequestFilter {
 
        if (authentication instanceof JwtAuthenticationToken jwtAuth) {
 
-           String subject = jwtAuth.getToken().getSubject();
+           boolean isAdmin = jwtAuth.getAuthorities().stream()
+                   .anyMatch(a -> a.getAuthority().equals("ROLE_ADMIN"));
 
-           boolean accepted = termsPolicy.hasAccepted(subject);
+           if (isAdmin) {
+               filterChain.doFilter(request, response);
+               return;
+           }
 
-           if (!accepted) {
-               response.setStatus(HttpServletResponse.SC_FORBIDDEN);
+           try {
+               String subject = jwtAuth.getToken().getSubject();
+               boolean accepted = termsPolicy.hasAccepted(subject);
+
+               if (!accepted) {
+                   response.setStatus(HttpServletResponse.SC_FORBIDDEN);
+                   response.setContentType("application/json");
+
+                   response.getWriter().write("""
+                           {
+                             "error": "TERMS_NOT_ACCEPTED"
+                           }
+                           """);
+
+                   return;
+               }
+           } catch (TermsNotFoundException ex) {
+               response.setStatus(HttpServletResponse.SC_NOT_FOUND);
                response.setContentType("application/json");
-
                response.getWriter().write("""
-                       {
-                         "error": "TERMS_NOT_ACCEPTED"
-                       }
-                       """);
-
+            { "error": "TERMS_NOT_FOUND" }
+            """);
                return;
            }
        }
