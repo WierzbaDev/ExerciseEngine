@@ -2,6 +2,7 @@ package com.wierzbadev.exerciseengine.integration.cleaner;
 
 import com.wierzbadev.exerciseengine.terms.infrastructure.cleaner.TermsCleaner;
 import com.wierzbadev.exerciseengine.terms.infrastructure.entity.TermsAcceptanceEntity;
+import com.wierzbadev.exerciseengine.terms.infrastructure.entity.TermsEntity;
 import jakarta.persistence.EntityManager;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -29,19 +30,37 @@ class TermsCleanerIntegrationTest {
         // given
         String keycloakId = "user-1";
 
+        TermsEntity term1 = new TermsEntity();
+        term1.setVersion(1);
+        term1.setContent("");
+
+        TermsEntity term2 = new TermsEntity();
+        term2.setVersion(2);
+        term2.setContent("");
+
+        TermsEntity term3 = new TermsEntity();
+        term3.setVersion(3);
+        term3.setContent("");
+
+        em.persist(term1);
+        em.persist(term2);
+        em.persist(term3);
+
+        em.flush();
+
         TermsAcceptanceEntity t1 = new TermsAcceptanceEntity();
         t1.setKeycloakId(keycloakId);
-        t1.setTermsId(UUID.randomUUID());
+        t1.setTerms(term1);
         t1.setAcceptedAt(Instant.now());
 
         TermsAcceptanceEntity t2 = new TermsAcceptanceEntity();
         t2.setKeycloakId(keycloakId);
-        t2.setTermsId(UUID.randomUUID());
+        t2.setTerms(term2);
         t2.setAcceptedAt(Instant.now());
 
         TermsAcceptanceEntity otherUser = new TermsAcceptanceEntity();
         otherUser.setKeycloakId("other-user");
-        otherUser.setTermsId(UUID.randomUUID());
+        otherUser.setTerms(term3);
         otherUser.setAcceptedAt(Instant.now());
 
         em.persist(t1);

@@ -1,15 +1,17 @@
 package com.wierzbadev.exerciseengine.billing.domain.payment;
 
+import com.wierzbadev.exerciseengine.CommonTestConfig;
 import com.wierzbadev.exerciseengine.billing.domain.payment.valueobject.PaymentStatus;
 import com.wierzbadev.exerciseengine.billing.domain.payment.valueobject.Provider;
 import com.wierzbadev.exerciseengine.billing.domain.payment.valueobject.UserId;
 import org.junit.jupiter.api.Test;
 
 import java.time.Instant;
+import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-class PaymentTransactionTest {
+class PaymentTransactionTest extends CommonTestConfig {
 
     @Test
     void should_create_payment_transaction() {
@@ -37,7 +39,7 @@ class PaymentTransactionTest {
     @Test
     void should_restore_from_entity() {
 
-        var id = "qwe";
+        var id = UUID.randomUUID();
         var userId = new UserId("abc");
         var provider = Provider.GOOGLE;
         var productId = "product";

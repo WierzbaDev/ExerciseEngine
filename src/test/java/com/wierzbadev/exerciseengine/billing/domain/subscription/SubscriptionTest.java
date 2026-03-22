@@ -1,14 +1,17 @@
 package com.wierzbadev.exerciseengine.billing.domain.subscription;
 
+import com.wierzbadev.exerciseengine.CommonTestConfig;
 import com.wierzbadev.exerciseengine.billing.domain.payment.valueobject.UserId;
 import org.junit.jupiter.api.Test;
+import org.springframework.test.context.ActiveProfiles;
 
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
+import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-class SubscriptionTest {
+class SubscriptionTest extends CommonTestConfig {
 
 
     @Test
@@ -27,7 +30,7 @@ class SubscriptionTest {
 
     @Test
     void should_restore_from_entity() {
-        var id = "qw";
+        var id = UUID.randomUUID();
         var userId = new UserId("abc");
         var plan = PlanType.PREMIUM;
         var status = SubscriptionStatus.ACTIVE;
@@ -56,7 +59,7 @@ class SubscriptionTest {
 
     @Test
     void should_return_premium_active() {
-        var id = "qw";
+        var id = UUID.randomUUID();
         var userId = new UserId("abc");
         var plan = PlanType.PREMIUM;
         var status = SubscriptionStatus.ACTIVE;
@@ -79,7 +82,7 @@ class SubscriptionTest {
 
     @Test
     void should_return_premium_inactive() {
-        var id = "qw";
+        var id = UUID.randomUUID();
         var userId = new UserId("abc");
         var plan = PlanType.TRIAL;
         var status = SubscriptionStatus.ACTIVE;
@@ -102,7 +105,7 @@ class SubscriptionTest {
 
     @Test
     void should_return_workout_available() {
-        var id = "qw";
+        var id = UUID.randomUUID();
         var userId = new UserId("abc");
         var plan = PlanType.TRIAL;
         var status = SubscriptionStatus.ACTIVE;
@@ -124,7 +127,7 @@ class SubscriptionTest {
 
     @Test
     void should_return_workout_unavailable() {
-        var id = "qw";
+        var id = UUID.randomUUID();
         var userId = new UserId("abc");
         var plan = PlanType.PREMIUM;
         var status = SubscriptionStatus.ACTIVE;
@@ -147,7 +150,7 @@ class SubscriptionTest {
 
     @Test
     void should_consume_all_workouts() {
-        var id = "qw";
+        var id = UUID.randomUUID();
         var userId = new UserId("abc");
         var plan = PlanType.TRIAL;
         var status = SubscriptionStatus.ACTIVE;
@@ -175,7 +178,7 @@ class SubscriptionTest {
 
     @Test
     void should_no_consume() {
-        var id = "qw";
+        var id = UUID.randomUUID();
         var userId = new UserId("abc");
         var plan = PlanType.PREMIUM;
         var status = SubscriptionStatus.ACTIVE;
