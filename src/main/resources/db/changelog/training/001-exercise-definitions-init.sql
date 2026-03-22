@@ -3,7 +3,7 @@
 --changeset WierzbaDev:training-001
 
 CREATE TABLE exercise_definitions (
-    id BIGSERIAL PRIMARY KEY,
+    id BIGINT PRIMARY KEY,
     name VARCHAR(255) NOT NULL,
     primary_group VARCHAR(50),
     type VARCHAR(50)
