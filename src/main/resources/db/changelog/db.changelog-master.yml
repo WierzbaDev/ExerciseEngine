@@ -1,4 +1,5 @@
 databaseChangeLog:
+  # training
   - include:
       file: db/changelog/training/001-exercise-definitions-init.sql
   - include:
@@ -19,3 +20,31 @@ databaseChangeLog:
       file: db/changelog/training/009-exercise-sets-init.sql
   - include:
       file: db/changelog/training/010-user-profiles-init.sql
+
+  # terms
+  - include:
+      file: db/changelog/terms/001-terms-init.sql
+  - include:
+      file: db/changelog/terms/002-terms_acceptance-init.sql
+
+  # notifications
+  - include:
+      file: db/changelog/notification/001-notifications-init.sql
+
+  # identity
+  - include:
+      file: db/changelog/identity/001-users-init.sql
+  - include:
+      file: db/changelog/identity/002-outbox_user_events-init.sql
+
+  # billing
+  - include:
+      file: db/changelog/billing/001-subscriptions-init.sql
+  - include:
+      file: db/changelog/billing/002-payment_transactions-init.sql
+
+  # analytics
+  - include:
+      file: db/changelog/analytics/001-exercise_stat-init.sql
+  - include:
+      file: db/changelog/analytics/002-user_stats-init.sql
