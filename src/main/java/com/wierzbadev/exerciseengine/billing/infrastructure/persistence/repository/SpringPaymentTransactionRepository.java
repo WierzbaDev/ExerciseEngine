@@ -4,8 +4,9 @@ import com.wierzbadev.exerciseengine.billing.infrastructure.entity.PaymentTransa
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.Optional;
+import java.util.UUID;
 
-public interface SpringPaymentTransactionRepository extends JpaRepository<PaymentTransactionEntity, String> {
+public interface SpringPaymentTransactionRepository extends JpaRepository<PaymentTransactionEntity, UUID> {
     Optional<PaymentTransactionEntity> findByKeycloakId(String keycloakId);
 
     boolean existsByProviderTransactionId(String providerTransactionId);

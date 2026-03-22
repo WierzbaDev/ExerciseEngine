@@ -8,6 +8,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.time.Instant;
+import java.util.UUID;
 
 @Getter
 @Setter
@@ -18,11 +19,13 @@ public class SubscriptionEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
-    private String id;
+    private UUID id;
 
+    @Column(name = "keycloak_id", nullable = false)
     private String keycloakId;
 
     @Enumerated(EnumType.STRING)
+    @Column(name = "plan_type")
     private PlanType planType;
 
     @Enumerated(EnumType.STRING)

@@ -17,7 +17,7 @@ import java.time.LocalDate;
 @Table(
         name = "users",
         uniqueConstraints = {
-                @UniqueConstraint(name = "uk_users_keycloak_id", columnNames = "keycloakId"),
+                @UniqueConstraint(name = "uk_users_keycloak_id", columnNames = "keycloak_id"),
                 @UniqueConstraint(name = "uk_users_email", columnNames = "email"),
                 @UniqueConstraint(name = "uk_users_username", columnNames = "username")
         }
@@ -32,6 +32,7 @@ public class UserEntity {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @Column(name = "keycloak_id", nullable = false)
     private String keycloakId;
 
     private String email;
@@ -42,5 +43,6 @@ public class UserEntity {
     private LocalDate birthdate;
 
     @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
     private UserStatus status;
 }

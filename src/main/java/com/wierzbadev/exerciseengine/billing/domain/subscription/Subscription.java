@@ -7,12 +7,13 @@ import lombok.Getter;
 
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
+import java.util.UUID;
 
 @Getter
 @AllArgsConstructor(access = AccessLevel.PRIVATE)
 public class Subscription {
 
-    private String subscriptionId;
+    private UUID subscriptionId;
 
     private UserId userId;
 
@@ -41,7 +42,7 @@ public class Subscription {
     }
 
     public static Subscription restore(
-            String id,
+            UUID id,
             UserId userId,
             PlanType planType,
             SubscriptionStatus status,

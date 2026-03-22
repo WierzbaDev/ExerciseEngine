@@ -8,12 +8,13 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 
 import java.time.Instant;
+import java.util.UUID;
 
 @Getter
 @AllArgsConstructor(access = AccessLevel.PRIVATE)
 public class PaymentTransaction {
 
-    private String id;
+    private UUID id;
 
     private UserId userId;
 
@@ -45,7 +46,7 @@ public class PaymentTransaction {
     }
 
     public static PaymentTransaction restore(
-            String id,
+            UUID id,
             UserId userId,
             Provider provider,
             String productId,
