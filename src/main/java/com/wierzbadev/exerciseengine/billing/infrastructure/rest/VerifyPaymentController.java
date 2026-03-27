@@ -14,7 +14,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequiredArgsConstructor
-@RequestMapping("/api/v1/payment")
+@RequestMapping("/api/v1/billing")
 public class VerifyPaymentController {
 
     private final VerifyPaymentTransactionUseCase useCase;
