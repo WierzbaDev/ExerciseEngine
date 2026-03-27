@@ -1,9 +1,9 @@
 spring:
   datasource:
-    url: jdbc:postgresql://localhost:5680/exercise-db
+    url: ${DB_URL}
     driver-class-name: org.postgresql.Driver
-    username: user
-    password: pass
+    username: ${DB_USER}
+    password: ${DB_PASS}
 
   jpa:
     hibernate:

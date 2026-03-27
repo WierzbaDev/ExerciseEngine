@@ -4,9 +4,12 @@ services:
     image: exercise-engine:latest
     container_name: exercise-engine
     environment:
-      - SPRING_PROFILES_ACTIVE=dev
+      - SPRING_PROFILES_ACTIVE=prod
       - KEYCLOAK_ADMIN_SECRET=CS6G3nReUAAaabGb6avrsS2EaAOm3hUx
       - GOOGLE_APPLICATION_CREDENTIALS=/run/secrets/google-creds
+      - DB_URL=jdbc:postgresql://exercise-db:5432/exercise-db
+      - DB_USER=user
+      - DB_PASS=pass
     ports:
       - "18000:8000"
     depends_on:
