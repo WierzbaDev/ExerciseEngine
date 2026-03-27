@@ -32,4 +32,10 @@ public class JpaPaymentTransactionRepository implements PaymentTransactionReposi
         return repository.findByKeycloakId(userId.keycloakId())
                 .map(mapper::toDomain);
     }
+
+    @Override
+    public Optional<PaymentTransaction> findByProviderTransactionId(String providerTransactionId) {
+        return repository.findByProviderTransactionId(providerTransactionId)
+                .map(mapper::toDomain);
+    }
 }

@@ -25,7 +25,7 @@ public class VerifyPaymentController {
         PaymentVerificationCommand cmd = new PaymentVerificationCommand(
                 request.provider(),
                 request.productId(),
-                request.providerTransactionId()
+                request.purchaseToken()
         );
 
         useCase.execute(subject, cmd);

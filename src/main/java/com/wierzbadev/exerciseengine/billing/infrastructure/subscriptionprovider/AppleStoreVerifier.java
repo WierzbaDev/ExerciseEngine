@@ -1,5 +1,6 @@
 package com.wierzbadev.exerciseengine.billing.infrastructure.subscriptionprovider;
 
+import com.wierzbadev.exerciseengine.billing.application.payment.VerificationResult;
 import com.wierzbadev.exerciseengine.billing.domain.payment.VerificationProvider;
 import com.wierzbadev.exerciseengine.common.config.metrics.PaymentMetrics;
 import lombok.RequiredArgsConstructor;
@@ -12,10 +13,10 @@ public class AppleStoreVerifier implements VerificationProvider {
     private final PaymentMetrics metrics;
 
     @Override
-    public boolean verify(String receiptId) {
+    public VerificationResult verify(String purchaseToken, String productId) {
 
         try {
-            boolean valid = metrics.measureAppleVerification(() -> callAppleApi(receiptId));
+            boolean valid = metrics.measureAppleVerification(() -> callAppleApi(purchaseToken));
 
             if (valid) {
                 metrics.appleSuccess();
@@ -28,7 +29,7 @@ public class AppleStoreVerifier implements VerificationProvider {
             throw new RuntimeException(e);
         }
 
-        return false;
+        return null;
     }
 
     private boolean callAppleApi(String receiptId) {

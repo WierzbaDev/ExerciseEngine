@@ -35,5 +35,9 @@ public class PaymentTransactionEntity {
 
     private String providerTransactionId;
 
+    private Instant expiryAt;
+    private Integer paymentState;
+
     private Instant createdAt;
+    private Instant updatedAt;
 }

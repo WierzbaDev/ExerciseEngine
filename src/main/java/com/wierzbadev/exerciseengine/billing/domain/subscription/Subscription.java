@@ -89,6 +89,7 @@ public class Subscription {
         }
     }
 
+    @Deprecated
     public void activatePremiumForDays(int days) {
         if (days <= 0) {
             throw new IllegalArgumentException("Days must be greater than zero");
@@ -99,6 +100,7 @@ public class Subscription {
         this.expiresAt = Instant.now().plus(days, ChronoUnit.DAYS);
     }
 
+    @Deprecated
     public void extendPremiumForDays(int days) {
         Instant now = Instant.now();
 
@@ -114,5 +116,21 @@ public class Subscription {
 
     public int getTrialRemaining() {
         return trialLimit - trialUsed;
+    }
+
+    public void updateFromPayment(Instant expiryTime, Integer paymentState) {
+
+        if (paymentState != null
+                && paymentState == 1
+                && expiryTime != null
+                && expiryTime.isAfter(Instant.now())) {
+
+            this.planType = PlanType.PREMIUM;
+            this.status = SubscriptionStatus.ACTIVE;
+            this.expiresAt = expiryTime;
+
+        } else {
+            this.status = SubscriptionStatus.EXPIRED;
+        }
     }
 }

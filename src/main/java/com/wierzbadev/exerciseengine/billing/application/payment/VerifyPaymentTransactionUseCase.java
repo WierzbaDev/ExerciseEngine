@@ -26,35 +26,40 @@ public class VerifyPaymentTransactionUseCase {
     @Transactional
     public void execute(String keycloakId, PaymentVerificationCommand cmd) {
 
-        VerificationProvider provider = factory.getProvider(cmd.provider());
-        boolean valid = provider.verify(cmd.providerTransactionId());
+        var provider = factory.getProvider(cmd.provider());
+        var result = provider.verify(cmd.purchaseToken(), cmd.productId());
 
-        var userId = new UserId(keycloakId);
-
-        if (!valid) {
+        if (!result.valid()) {
             throw new PaymentException(PaymentError.INVALID_PAYMENT);
         }
 
-        if (repository.existsByProviderTransactionId(cmd.providerTransactionId())) {
-            log.warn("Payment transaction already exists for providerTransactionId {}", cmd.providerTransactionId());
-            return;
-        }
+        var userId = new UserId(keycloakId);
 
-        PaymentTransaction paymentTransaction = PaymentTransaction.create(
-                userId,
-                cmd.provider(),
-                cmd.productId(),
-                cmd.providerTransactionId()
+        PaymentTransaction tx = repository.findByProviderTransactionId(cmd.purchaseToken())
+                .orElseGet(() -> PaymentTransaction.create(
+                        userId,
+                        cmd.provider(),
+                        cmd.productId(),
+                        cmd.purchaseToken()
+                ));
+
+        tx.updateFromVerification(
+                result.expiryTimeMillis(),
+                result.paymentState()
         );
 
-        repository.save(paymentTransaction);
+        repository.save(tx);
 
         Subscription subscription = subscriptionRepository.findByUserId(userId)
                         .orElseGet(() -> Subscription.create(userId));
 
-        subscription.activatePremiumForDays(30);
-        log.info("Payment transaction activated for providerTransactionId {}", cmd.providerTransactionId());
+        subscription.updateFromPayment(
+                tx.getExpiryTime(),
+                tx.getPaymentState()
+        );
 
         subscriptionRepository.save(subscription);
+
+        log.info("Payment processed token={}", cmd.purchaseToken());
     }
 }

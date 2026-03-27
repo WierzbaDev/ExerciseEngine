@@ -12,4 +12,6 @@ public interface SpringPaymentTransactionRepository extends JpaRepository<Paymen
     boolean existsByProviderTransactionId(String providerTransactionId);
 
     void deleteByKeycloakId(String keycloakId);
+
+    Optional<PaymentTransactionEntity> findByProviderTransactionId(String providerTransactionId);
 }

@@ -44,7 +44,7 @@ class PaymentTransactionTest extends CommonTestConfig {
         var provider = Provider.GOOGLE;
         var productId = "product";
         var status = PaymentStatus.SUCCESS;
-        var recipe = "providerTransactionId";
+        var recipe = "purchaseToken";
         var createdAt = Instant.now();
 
         PaymentTransaction restored = PaymentTransaction.restore(

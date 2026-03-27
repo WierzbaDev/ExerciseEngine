@@ -11,7 +11,7 @@ public record PaymentVerificationRequest(
         @NotBlank(message = "Product id must not be empty")
         String productId,
 
-        @NotBlank(message = "provider transaction id must not be empty")
-        String providerTransactionId
+        @NotBlank(message = "Purchase token must not be empty")
+        String purchaseToken
 ) {
 }

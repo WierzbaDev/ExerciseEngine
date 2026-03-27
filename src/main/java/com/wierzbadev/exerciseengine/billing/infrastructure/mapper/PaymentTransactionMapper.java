@@ -16,7 +16,10 @@ public class PaymentTransactionMapper {
                 e.getProductId(),
                 e.getStatus(),
                 e.getProviderTransactionId(),
-                e.getCreatedAt()
+                e.getExpiryAt(),
+                e.getPaymentState(),
+                e.getCreatedAt(),
+                e.getUpdatedAt()
         );
     }
 
@@ -28,7 +31,10 @@ public class PaymentTransactionMapper {
         entity.setProvider(d.getProvider());
         entity.setStatus(d.getStatus());
         entity.setProviderTransactionId(d.getProviderTransactionId());
+        entity.setExpiryAt(d.getExpiryTime());
+        entity.setPaymentState(d.getPaymentState());
         entity.setCreatedAt(d.getCreatedAt());
+        entity.setUpdatedAt(d.getUpdatedAt());
 
         return entity;
     }
