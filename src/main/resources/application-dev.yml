@@ -18,12 +18,15 @@ spring:
       enabled: true
       path: /h2-console
 
+  liquibase:
+    enabled: false
+
 
   security:
     oauth2:
       resourceserver:
         jwt:
-          issuer-uri: http://localhost:8080/realms/exercise
+          issuer-uri: http://localhost:8070/realms/exercise
 
 management:
   endpoints:
@@ -32,7 +35,7 @@ management:
         include: "*"
 
 keycloak:
-  server-url: http://localhost:8080
+  server-url: http://localhost:8070
   realm: exercise
   client-id: admin-client
-  client-secret: <secret>
+  client-secret: CS6G3nReUAAaabGb6avrsS2EaAOm3hUx
