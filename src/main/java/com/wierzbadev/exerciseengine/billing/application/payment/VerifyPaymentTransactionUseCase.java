@@ -26,6 +26,13 @@ public class VerifyPaymentTransactionUseCase {
     @Transactional
     public void execute(String keycloakId, PaymentVerificationCommand cmd) {
 
+        String resolvedKeycloakId = resolveUserId(keycloakId, cmd.purchaseToken());
+
+        if (resolvedKeycloakId == null) {
+            log.warn("Purchase not found for purchase token {}", cmd.purchaseToken());
+            return;
+        }
+
         var provider = factory.getProvider(cmd.provider());
         var result = provider.verify(cmd.purchaseToken(), cmd.productId());
 
@@ -33,7 +40,7 @@ public class VerifyPaymentTransactionUseCase {
             throw new PaymentException(PaymentError.INVALID_PAYMENT);
         }
 
-        var userId = new UserId(keycloakId);
+        var userId = new UserId(resolvedKeycloakId);
 
         PaymentTransaction tx = repository.findByProviderTransactionId(cmd.purchaseToken())
                 .orElseGet(() -> PaymentTransaction.create(
@@ -61,5 +68,15 @@ public class VerifyPaymentTransactionUseCase {
         subscriptionRepository.save(subscription);
 
         log.info("Payment processed token={}", cmd.purchaseToken());
+    }
+
+    private String resolveUserId(String keycloakId, String purchaseToken) {
+        if (keycloakId != null && !keycloakId.isEmpty()) {
+            return keycloakId;
+        }
+
+        return repository.findByProviderTransactionId(purchaseToken)
+                .map(tx -> tx.getUserId().keycloakId())
+                .orElse(null);
     }
 }

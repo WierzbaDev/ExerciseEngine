@@ -24,6 +24,13 @@ spring:
         jwt:
           issuer-uri: https://auth.gametogether.pl/realms/exercise
 
+  cloud:
+    gcp:
+      project-id: job-tracker-489013
+      pubsub:
+        subscriber:
+          max-ack-extension-period: 60
+
 management:
   endpoints:
     web:
