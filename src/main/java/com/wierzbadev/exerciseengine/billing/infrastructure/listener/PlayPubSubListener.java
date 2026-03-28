@@ -64,11 +64,7 @@ public class PlayPubSubListener {
 
     private PlayNotification parse(String payload) {
         try {
-            byte[] decoded = Base64.getDecoder().decode(payload);
-
-            String json = new String(decoded);
-
-            JsonNode root = objectMapper.readTree(json);
+            JsonNode root = objectMapper.readTree(payload);
 
             JsonNode sub = root.get("subscriptionNotification");
 
@@ -82,6 +78,7 @@ public class PlayPubSubListener {
             n.setNotificationType(sub.get("notificationType").asInt());
 
             return n;
+
         } catch (Exception e) {
             throw new RuntimeException("Error processing PubSub original message", e);
         }
