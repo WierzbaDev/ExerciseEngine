@@ -2,12 +2,14 @@ package com.wierzbadev.exerciseengine.billing.infrastructure.persistence.jpa;
 
 import com.wierzbadev.exerciseengine.billing.domain.payment.PaymentTransaction;
 import com.wierzbadev.exerciseengine.billing.domain.payment.PaymentTransactionRepository;
+import com.wierzbadev.exerciseengine.billing.domain.payment.valueobject.PaymentStatus;
 import com.wierzbadev.exerciseengine.billing.domain.payment.valueobject.UserId;
 import com.wierzbadev.exerciseengine.billing.infrastructure.mapper.PaymentTransactionMapper;
 import com.wierzbadev.exerciseengine.billing.infrastructure.persistence.repository.SpringPaymentTransactionRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Repository;
 
+import java.time.Instant;
 import java.util.Optional;
 
 @Repository
@@ -36,6 +38,12 @@ public class JpaPaymentTransactionRepository implements PaymentTransactionReposi
     @Override
     public Optional<PaymentTransaction> findByProviderTransactionId(String providerTransactionId) {
         return repository.findByProviderTransactionId(providerTransactionId)
+                .map(mapper::toDomain);
+    }
+
+    @Override
+    public Optional<PaymentTransaction> findTopByKeycloakIdAndStatusAndExpiryAtAfterOrderByExpiryAtDesc(String keycloakId, PaymentStatus status, Instant now) {
+        return repository.findTopByKeycloakIdAndStatusAndExpiryAtAfterOrderByExpiryAtDesc(keycloakId, status, now)
                 .map(mapper::toDomain);
     }
 }
