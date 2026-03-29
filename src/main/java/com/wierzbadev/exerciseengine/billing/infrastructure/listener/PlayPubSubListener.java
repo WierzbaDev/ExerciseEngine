@@ -61,8 +61,8 @@ public class PlayPubSubListener {
                 int type = sub.get("notificationType").asInt();
 
                 return new SubscriptionEvent(
-                        token,
                         productId,
+                        token,
                         mapType(type),
                         null,
                         null
