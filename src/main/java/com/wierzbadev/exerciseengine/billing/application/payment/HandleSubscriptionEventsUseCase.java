@@ -2,6 +2,7 @@ package com.wierzbadev.exerciseengine.billing.application.payment;
 
 import com.wierzbadev.exerciseengine.billing.domain.payment.PaymentTransaction;
 import com.wierzbadev.exerciseengine.billing.domain.payment.PaymentTransactionRepository;
+import com.wierzbadev.exerciseengine.billing.domain.payment.valueobject.Provider;
 import com.wierzbadev.exerciseengine.billing.domain.subscription.Subscription;
 import com.wierzbadev.exerciseengine.billing.domain.subscription.SubscriptionEvent;
 import com.wierzbadev.exerciseengine.billing.domain.subscription.SubscriptionRepository;
@@ -17,6 +18,7 @@ public class HandleSubscriptionEventsUseCase {
 
     private final PaymentTransactionRepository paymentTransactionRepository;
     private final SubscriptionRepository subscriptionRepository;
+    private final VerifyPaymentTransactionUseCase verifyPaymentTransactionUseCase;
 
     @Transactional
     public void execute(SubscriptionEvent event) {
@@ -91,6 +93,24 @@ public class HandleSubscriptionEventsUseCase {
         subscriptionRepository.save(sub);
 
         log.info("[SUB] Deactivated subscription user={} reason={}", tx.getUserId().keycloakId(), event.type());
+    }
+
+    private void handleRenewed(SubscriptionEvent event) {
+        if (event.productId() == null) {
+            log.warn("[SUB] RENEWED event missing productId, token={}", event.purchaseToken());
+            return;
+        }
+
+        log.info("[SUB] RENEWED — re-verifying via Google Play, token={}", event.purchaseToken());
+
+        verifyPaymentTransactionUseCase.execute(
+                null,
+                new PaymentVerificationCommand(
+                        Provider.GOOGLE,
+                        event.productId(),
+                        event.purchaseToken()
+                )
+        );
     }
 
     private boolean isStaleEvent(PaymentTransaction tx, SubscriptionEvent event) {
