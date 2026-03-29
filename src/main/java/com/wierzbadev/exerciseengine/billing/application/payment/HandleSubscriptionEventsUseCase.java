@@ -79,6 +79,14 @@ public class HandleSubscriptionEventsUseCase {
             return;
         }
 
+        if (sub.getExpiresAt() != null
+                && tx.getExpiryTime() != null
+                && sub.getExpiresAt().isAfter(tx.getExpiryTime())) {
+            log.info("[SUB] Skipping deactivation - newer subscription exists, user={} subExpiresAt={} txExpiryTime={}",
+                    tx.getUserId().keycloakId(), sub.getExpiresAt(), tx.getExpiryTime());
+            return;
+        }
+
         sub.updateFromPayment(null, 0);
         subscriptionRepository.save(sub);
 
