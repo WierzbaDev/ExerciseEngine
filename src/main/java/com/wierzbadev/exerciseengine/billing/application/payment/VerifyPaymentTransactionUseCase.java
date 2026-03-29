@@ -35,6 +35,9 @@ public class VerifyPaymentTransactionUseCase {
         var provider = factory.getProvider(cmd.provider());
         var result = provider.verify(cmd.purchaseToken(), cmd.productId());
 
+        log.info("[VERIFY] Google result: valid={} expiryMillis={} paymentState={}",
+                result.valid(), result.expiryTimeMillis(), result.paymentState());
+
         if (!result.valid()) {
             throw new PaymentException(PaymentError.INVALID_PAYMENT);
         }
