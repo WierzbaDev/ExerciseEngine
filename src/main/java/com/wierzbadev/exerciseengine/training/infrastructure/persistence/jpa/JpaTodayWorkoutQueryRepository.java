@@ -10,10 +10,12 @@ import com.wierzbadev.exerciseengine.training.infrastructure.persistence.jpa.row
 import com.wierzbadev.exerciseengine.training.infrastructure.persistence.jpa.rows.WorkoutPreviewRow;
 import jakarta.persistence.EntityManager;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
 
+@Slf4j
 @Repository
 @RequiredArgsConstructor
 public class JpaTodayWorkoutQueryRepository implements TodayWorkoutQueryRepository {
@@ -57,6 +59,7 @@ public class JpaTodayWorkoutQueryRepository implements TodayWorkoutQueryReposito
                 .getResultList();
 
         if (rows.isEmpty()) {
+            log.warn("[TODAY WORKOUT] No rows found for keycloakId: {}", keycloakId);
             throw new PlanException(PlanError.NO_FOUND_PLAN_FOR_USER);
         }
 
