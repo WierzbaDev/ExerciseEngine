@@ -2,7 +2,6 @@ package com.wierzbadev.exerciseengine.billing.application.payment;
 
 import com.wierzbadev.exerciseengine.billing.domain.payment.PaymentTransaction;
 import com.wierzbadev.exerciseengine.billing.domain.payment.PaymentTransactionRepository;
-import com.wierzbadev.exerciseengine.billing.domain.payment.VerificationProvider;
 import com.wierzbadev.exerciseengine.billing.domain.payment.exception.PaymentError;
 import com.wierzbadev.exerciseengine.billing.domain.payment.exception.PaymentException;
 import com.wierzbadev.exerciseengine.billing.domain.payment.valueobject.UserId;

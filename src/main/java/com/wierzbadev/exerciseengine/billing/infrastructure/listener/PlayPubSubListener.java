@@ -4,23 +4,23 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.google.cloud.spring.pubsub.support.BasicAcknowledgeablePubsubMessage;
 import com.google.cloud.spring.pubsub.support.GcpPubSubHeaders;
-import com.wierzbadev.exerciseengine.billing.application.payment.PaymentVerificationCommand;
-import com.wierzbadev.exerciseengine.billing.application.payment.VerifyPaymentTransactionUseCase;
-import com.wierzbadev.exerciseengine.billing.domain.payment.valueobject.Provider;
+import com.wierzbadev.exerciseengine.billing.application.payment.HandleSubscriptionEventsUseCase;
+import com.wierzbadev.exerciseengine.billing.domain.subscription.SubscriptionEvent;
+import com.wierzbadev.exerciseengine.billing.domain.subscription.SubscriptionEventType;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.integration.annotation.ServiceActivator;
 import org.springframework.messaging.Message;
 import org.springframework.stereotype.Component;
 
-import java.util.Base64;
+import java.nio.charset.StandardCharsets;
 
 @Component
 @RequiredArgsConstructor
 @Slf4j
 public class PlayPubSubListener {
 
-    private final VerifyPaymentTransactionUseCase useCase;
+    private final HandleSubscriptionEventsUseCase handleSubscriptionEventsUseCase;
     private final ObjectMapper objectMapper;
 
     @ServiceActivator(inputChannel = "pubsubInputChannel")
@@ -30,19 +30,63 @@ public class PlayPubSubListener {
                         .get(GcpPubSubHeaders.ORIGINAL_MESSAGE);
 
         try {
-            String payload = new String((byte[]) message.getPayload());
+            String payload = new String((byte[]) message.getPayload(), StandardCharsets.UTF_8);
+            log.info("[PUBSUB] Payload: {}", payload);
 
-            PlayNotification notification = parse(payload);
+            SubscriptionEvent event = parse(payload);
 
-            PaymentVerificationCommand cmd = mapToCommand(notification);
+            if (event.type() == SubscriptionEventType.UNKNOWN) {
+                log.warn("[PUBSUB] Skipping unknown event");
+                ack(originalMessage);
+                return;
+            }
 
-            useCase.execute(null, cmd);
-
+            handleSubscriptionEventsUseCase.execute(event);
             ack(originalMessage);
 
         } catch (Exception e) {
-            log.error("Error processing PubSub", e);
+            log.error("[PUBSUB] Error processing message", e);
             ack(originalMessage);
+        }
+    }
+
+    private SubscriptionEvent parse(String payload) {
+        try {
+            JsonNode root = objectMapper.readTree(payload);
+
+            JsonNode sub = root.get("subscriptionNotification");
+            if (sub != null) {
+                String token = sub.get("purchaseToken").asText();
+                String productId = sub.get("subscriptionId").asText();
+                int type = sub.get("notificationType").asInt();
+
+                return new SubscriptionEvent(
+                        token,
+                        productId,
+                        mapType(type),
+                        null,
+                        null
+                );
+            }
+
+            JsonNode voided = root.get("voidedPurchaseNotification");
+            if (voided != null) {
+                String token = voided.get("purchaseToken").asText();
+
+                return new SubscriptionEvent(
+                        token,
+                        null,
+                        SubscriptionEventType.REVOKED,
+                        null,
+                        null
+                );
+            }
+
+            log.warn("[PUBSUB] Unrecognized payload: {}", payload);
+            return new SubscriptionEvent(null, null, SubscriptionEventType.UNKNOWN, null, null);
+
+        } catch (Exception e) {
+            throw new RuntimeException("Failed to parse payload", e);
         }
     }
 
@@ -50,37 +94,21 @@ public class PlayPubSubListener {
         if (message != null) {
             message.ack();
         } else {
-            log.error("Missing PubSub original message header");
+            log.error("[PUBSUB] Missing original message header");
         }
     }
 
-    private PaymentVerificationCommand mapToCommand(PlayNotification n) {
-        return new PaymentVerificationCommand(
-                Provider.GOOGLE,
-                n.getProductId(),
-                n.getPurchaseToken()
-        );
-    }
-
-    private PlayNotification parse(String payload) {
-        try {
-            JsonNode root = objectMapper.readTree(payload);
-
-            JsonNode sub = root.get("subscriptionNotification");
-
-            if (sub == null) {
-                throw new RuntimeException("Missing subscriptionNotification");
+    private SubscriptionEventType mapType(int type) {
+        return switch (type) {
+            case 4  -> SubscriptionEventType.PURCHASE;
+            case 2  -> SubscriptionEventType.RENEWED;
+            case 3  -> SubscriptionEventType.CANCELED;
+            case 12 -> SubscriptionEventType.EXPIRED;
+            case 13 -> SubscriptionEventType.REVOKED;
+            default -> {
+                log.warn("[PUBSUB] Unknown notificationType={}", type);
+                yield SubscriptionEventType.UNKNOWN;
             }
-
-            PlayNotification n = new PlayNotification();
-            n.setPurchaseToken(sub.get("purchaseToken").asText());
-            n.setProductId(sub.get("subscriptionId").asText());
-            n.setNotificationType(sub.get("notificationType").asInt());
-
-            return n;
-
-        } catch (Exception e) {
-            throw new RuntimeException("Error processing PubSub original message", e);
-        }
+        };
     }
 }
