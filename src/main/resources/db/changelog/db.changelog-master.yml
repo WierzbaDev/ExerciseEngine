@@ -20,6 +20,8 @@ databaseChangeLog:
       file: db/changelog/training/009-exercise-sets-init.sql
   - include:
       file: db/changelog/training/010-user-profiles-init.sql
+  - include:
+      file: db/changelog/training/011-unique-index-template_workout.sql
 
   # terms
   - include:
