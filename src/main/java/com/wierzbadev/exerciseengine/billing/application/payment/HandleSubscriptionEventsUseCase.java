@@ -25,7 +25,8 @@ public class HandleSubscriptionEventsUseCase {
         log.info("[SUB] Handling event type={} token={}", event.type(), event.purchaseToken());
 
         switch (event.type()) {
-            case PURCHASE, RENEWED -> handleActivation(event);
+            case PURCHASE -> handleActivation(event);
+            case RENEWED ->  handleRenewed(event);
             case CANCELED, EXPIRED, REVOKED -> handleDeactivation(event);
             default -> log.warn("[SUB] Unhandled event type={}", event.type());
         }
