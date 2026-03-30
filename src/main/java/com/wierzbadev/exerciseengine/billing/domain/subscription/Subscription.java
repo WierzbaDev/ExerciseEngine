@@ -36,7 +36,7 @@ public class Subscription {
                 PlanType.TRIAL,
                 SubscriptionStatus.ACTIVE,
                 null,
-                4,
+                1, // LIMIT
                 0
         );
     }
