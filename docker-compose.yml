@@ -79,7 +79,8 @@ services:
     image: keycloak-age-validator
     container_name: keycloak
     restart: always
-    command: start-dev --import-realm
+    command: start --import-realm
+
     environment:
       KC_DB: postgres
       KC_DB_URL_HOST: postgres
@@ -89,8 +90,7 @@ services:
 
       KEYCLOAK_ADMIN: admin
       KEYCLOAK_ADMIN_PASSWORD: superadminpassword
-      
- #     KC_HOSTNAME_PORT: 8070
+
       KC_HOSTNAME: auth.gametogether.pl
       KC_PROXY: edge
       KC_HTTP_ENABLED: true
