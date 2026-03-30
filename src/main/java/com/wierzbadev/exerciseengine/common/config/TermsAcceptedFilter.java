@@ -26,7 +26,7 @@ public class TermsAcceptedFilter extends OncePerRequestFilter {
     private final TermsPolicy termsPolicy;
 
     private static final List<String> EXCLUDED_PATHS = List.of(
-            "/api/v1/terms/accept",
+            "/api/v1/terms/confirm",
             "/api/v1/terms/latest"
     );
 
