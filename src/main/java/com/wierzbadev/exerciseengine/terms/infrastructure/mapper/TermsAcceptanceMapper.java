@@ -28,7 +28,7 @@ public class TermsAcceptanceMapper {
 
         var terms = em.getReference(
                 TermsEntity.class,
-                d.getId()
+                d.getTermsId().value()
         );
 
         entity.setKeycloakId(d.getKeycloakId());
