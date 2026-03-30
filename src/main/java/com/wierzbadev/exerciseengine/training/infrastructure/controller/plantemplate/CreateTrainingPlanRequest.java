@@ -9,6 +9,7 @@ import jakarta.validation.constraints.Size;
 import java.util.List;
 import java.util.Set;
 
+@ValidTrainingPlan
 public record CreateTrainingPlanRequest(
         @NotBlank(message = "Name must not be empty")
         @Size(min = 2, max = 100)
