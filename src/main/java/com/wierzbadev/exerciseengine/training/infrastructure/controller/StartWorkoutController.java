@@ -1,5 +1,6 @@
 package com.wierzbadev.exerciseengine.training.infrastructure.controller;
 
+import com.wierzbadev.exerciseengine.training.application.session.StartWorkoutResponse;
 import com.wierzbadev.exerciseengine.training.application.session.StartWorkoutUseCase;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
@@ -17,9 +18,8 @@ public class StartWorkoutController {
     private final StartWorkoutUseCase useCase;
 
     @PostMapping
-    public ResponseEntity<Void> startWorkout(@AuthenticationPrincipal Jwt jwt) {
+    public ResponseEntity<StartWorkoutResponse> startWorkout(@AuthenticationPrincipal Jwt jwt) {
         String subject = jwt.getSubject();
-        useCase.startWorkout(subject);
-        return ResponseEntity.noContent().build();
+        return ResponseEntity.ok(useCase.startWorkout(subject));
     }
 }
