@@ -54,24 +54,13 @@ public class StartWorkoutUseCase {
             resumed = false;
         }
 
-        TrainingPlan plan = planRepository.findActiveByKeycloakId(keycloakId)
-                .orElseThrow(() -> new PlanException(PlanError.NO_FOUND_PLAN_FOR_USER));
-
-        List<Exercise> exercises = plan.exercisesForDay(session.getDayIndex().day());
-
-        Set<Long> doneExerciseIds =
-                sessionRepository.findDistinctExerciseIds(session.getId().id());
-
-        Long nextExerciseId = exercises.stream()
-                .map(Exercise::getId)
-                .filter(id -> !doneExerciseIds.contains(id))
-                .findFirst()
-                .orElse(null);
+        int doneCount = sessionRepository
+                .countDistinctExercisesInSession(session.getId().id());
 
         return new StartWorkoutResponse(
                 session.getId().id(),
                 resumed,
-                nextExerciseId
+                doneCount
         );
     }
 }
