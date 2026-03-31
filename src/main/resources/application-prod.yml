@@ -22,7 +22,7 @@ spring:
     oauth2:
       resourceserver:
         jwt:
-          issuer-uri: https://auth.gametogether.pl/realms/exercise
+          issuer-uri: https://auth.liftpilot.net/realms/exercise
 
   cloud:
     gcp:
@@ -38,7 +38,7 @@ management:
         include: "*"
 
 keycloak:
-  server-url: https://auth.gametogether.pl
+  server-url: https://auth.liftpilot.net
   realm: exercise
   client-id: admin-client
   client-secret: ${KEYCLOAK_ADMIN_SECRET}
