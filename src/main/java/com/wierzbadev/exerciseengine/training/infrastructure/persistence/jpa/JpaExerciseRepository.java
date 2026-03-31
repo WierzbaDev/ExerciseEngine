@@ -62,4 +62,9 @@ public class JpaExerciseRepository implements TrainingPlanRepository {
         return jpaTrainingPlan.findByActiveAndKeycloakId(true, keycloakId)
                 .map(trainingPlanMapper::toDomain);
     }
+
+    @Override
+    public void deactivateAll(String keycloakId) {
+        jpaTrainingPlan.deactivateAll(keycloakId);
+    }
 }
