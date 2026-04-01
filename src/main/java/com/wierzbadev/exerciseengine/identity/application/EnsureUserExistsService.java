@@ -7,7 +7,6 @@ import com.wierzbadev.exerciseengine.identity.domain.UserRepository;
 import com.wierzbadev.exerciseengine.identity.domain.valueobject.CurrentIdentity;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
@@ -24,20 +23,21 @@ public class EnsureUserExistsService {
     @Transactional(propagation = Propagation.REQUIRES_NEW)
     public void ensure(CurrentIdentity identity) {
 
-        try {
+        int inserted = repository.insertIfNotExists(
+                User.register(
+                        identity.keycloakId(),
+                        identity.email(),
+                        identity.username(),
+                        identity.dateOfBirth()
+                )
+        );
 
-            User user = User.register(
-                    identity.keycloakId(),
-                    identity.email(),
-                    identity.username(),
-                    identity.dateOfBirth()
-            );
+        if (inserted == 1) {
+            log.info("User {} has been registered", identity.keycloakId());
 
-            user = repository.save(user);
-            log.info("User {} has been registered", user.getId());
+            User user = repository.findByKeycloakId(identity.keycloakId());
 
             UserCreatedEvent event = new UserCreatedEvent(identity.keycloakId());
-
 
             OutboxUserEvent outbox = new OutboxUserEvent(
                     user.getId().value(),
@@ -47,7 +47,8 @@ public class EnsureUserExistsService {
             );
 
             outboxRepository.save(outbox);
-        } catch (DataIntegrityViolationException e) {
+
+        } else {
             log.debug("User {} already exists", identity.keycloakId());
         }
     }
