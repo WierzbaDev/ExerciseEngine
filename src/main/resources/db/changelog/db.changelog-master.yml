@@ -24,6 +24,8 @@ databaseChangeLog:
       file: db/changelog/training/011-unique-index-template_workout.sql
   - include:
       file: db/changelog/training/012-unique-index-workout_sessions.sql
+  - include:
+      file: db/changelog/training/013-idx-exercise_sessions_workout.sql
 
   # terms
   - include:
