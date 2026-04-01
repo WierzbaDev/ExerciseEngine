@@ -29,7 +29,7 @@ public class TermsPolicyImpl implements TermsPolicy {
 
     @Override
     public boolean hasAccepted(String keycloakId) {
-        return cache.get(keycloakId, this::hasAccepted);
+        return cache.get(keycloakId, this::checkAccepted);
     }
 
     private boolean checkAccepted(String keycloak) {
