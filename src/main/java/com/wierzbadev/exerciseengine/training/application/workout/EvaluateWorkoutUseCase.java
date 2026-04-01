@@ -53,23 +53,34 @@ public class EvaluateWorkoutUseCase {
     ) {
 
         // ===== validate subscription
+        long subStart = System.currentTimeMillis();
         if (!entitlementQuery.canWorkout(keycloakId)) {
             log.warn("User trying to use premium feature on basic account: {}", keycloakId);
             throw new PlanException(PlanError.PREMIUM_REQUIRED_SUBSCRIPTION);
         }
 
+        log.info("entitlementQuery.canWorkout took: {}", System.currentTimeMillis() - subStart);
+
+        long startSession = System.currentTimeMillis();
         WorkoutSession session = workoutSessionRepository.findActiveSessionByKeycloakId(keycloakId)
                 .orElseThrow(() -> new SessionException(SessionError.SESSION_NOT_STARTED));
+        log.info("session took: {}", System.currentTimeMillis() - startSession);
 
         // ===== find plan
+        long planStart = System.currentTimeMillis();
         TrainingPlan plan = repository.findTrainingPlanByUserId(keycloakId)
                 .orElseThrow(() -> new PlanException(PlanError.NO_FOUND_PLAN_FOR_USER));
+        log.info("plan took: {}", System.currentTimeMillis() - planStart);
 
         // ===== find exercise
+        long findExerciseStart = System.currentTimeMillis();
         Exercise exercise = plan.findExercise(exerciseId);
+        log.info("Find exercise took: {}", System.currentTimeMillis() - findExerciseStart);
 
         // ===== build exercise session
+        long buildSessionStart = System.currentTimeMillis();
         ExerciseSession currentSession = buildSession(exerciseId, session.getId().id(), setInputs);
+        log.info("buildSession took: {}", System.currentTimeMillis() - buildSessionStart);
 
         sessionRepository.save(currentSession);
 
@@ -84,7 +95,9 @@ public class EvaluateWorkoutUseCase {
 //        LocalDateTime end = start.plusDays(1);
 
 
+        long countDistinctStart = System.currentTimeMillis();
         int doneExercises = sessionRepository.countDistinctExercisesInSession(session.getId().id());
+        log.info("countDistinctExercisesInSession took: {}", System.currentTimeMillis() - countDistinctStart);
 
 //        // start workout
 //        if (doneExercises == 1) {
@@ -95,20 +108,25 @@ public class EvaluateWorkoutUseCase {
         if (doneExercises >= totalExercises) {
             // completed
             log.info("Finished workout: {} for user: {}", plan.getId(), keycloakId);
-
+            long completeSession = System.currentTimeMillis();
             session.completeSession();
 
             plan.workoutCompleted();
             workoutSessionRepository.save(session);
 
             eventPublisher.publishEvent(new WorkoutCompletedEvent(keycloakId));
+            log.info("Complete session took: {}", System.currentTimeMillis() - completeSession);
         }
 
         // publish completed session event
+        long publishCompleteStart = System.currentTimeMillis();
         publishSessionCompleteEvent(keycloakId, exercise.getExerciseDefinitionId(), currentSession);
+        log.info("Session publish took: {}", System.currentTimeMillis() - publishCompleteStart);
 
+        long historyStart = System.currentTimeMillis();
         List<ExerciseSession> history =
                 sessionRepository.findLastSessions(exerciseId, 5);
+        log.info("history took: {}", System.currentTimeMillis() - historyStart);
 
         ExerciseHistory exerciseHistory = new ExerciseHistory(
                 exerciseId, history);
