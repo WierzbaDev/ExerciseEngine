@@ -7,6 +7,7 @@ import com.wierzbadev.exerciseengine.identity.domain.UserRepository;
 import com.wierzbadev.exerciseengine.identity.domain.valueobject.CurrentIdentity;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -22,30 +23,31 @@ public class EnsureUserExistsService {
     @Transactional
     public void ensure(CurrentIdentity identity) {
 
-        if (repository.existsByKeycloakId(identity.keycloakId())) {
-            return;
+        try {
+
+            User user = User.register(
+                    identity.keycloakId(),
+                    identity.email(),
+                    identity.username(),
+                    identity.dateOfBirth()
+            );
+
+            user = repository.save(user);
+            log.info("User {} has been registered", user.getId());
+
+            UserCreatedEvent event = new UserCreatedEvent(identity.keycloakId());
+
+
+            OutboxUserEvent outbox = new OutboxUserEvent(
+                    user.getId().value(),
+                    identity.keycloakId(),
+                    event,
+                    mapper
+            );
+
+            outboxRepository.save(outbox);
+        } catch (DataIntegrityViolationException e) {
+            log.debug("User {} already exists", identity.username());
         }
-
-        User user = User.register(
-                identity.keycloakId(),
-                identity.email(),
-                identity.username(),
-                identity.dateOfBirth()
-        );
-
-        user = repository.save(user);
-        log.info("User {} has been registered", user.getId());
-
-        UserCreatedEvent event = new UserCreatedEvent(identity.keycloakId());
-
-
-        OutboxUserEvent outbox = new OutboxUserEvent(
-                user.getId().value(),
-                identity.keycloakId(),
-                event,
-                mapper
-        );
-
-        outboxRepository.save(outbox);
     }
 }

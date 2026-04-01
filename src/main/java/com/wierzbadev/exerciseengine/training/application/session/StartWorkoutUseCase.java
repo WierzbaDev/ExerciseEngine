@@ -9,10 +9,10 @@ import com.wierzbadev.exerciseengine.training.domain.session.WorkoutSession;
 import com.wierzbadev.exerciseengine.training.domain.session.WorkoutSessionRepository;
 import com.wierzbadev.exerciseengine.training.domain.session.vo.DayIndex;
 import com.wierzbadev.exerciseengine.training.domain.session.vo.PlanId;
-import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Optional;
 
@@ -23,6 +23,7 @@ public class StartWorkoutUseCase {
     private final WorkoutSessionRepository repository;
     private final TrainingPlanRepository planRepository;
     private final ExerciseSessionRepository sessionRepository;
+    private final WorkoutSessionCreator creator;
 
     @Transactional
     public StartWorkoutResponse startWorkout(String keycloakId) {
@@ -51,7 +52,7 @@ public class StartWorkoutUseCase {
             // Handle race condition: if another transaction created the active session,
             // the unique constraint will trigger and we fallback to fetching it.
             try {
-                session = repository.save(session);
+                session = creator.create(keycloakId, plan);
                 resumed = false;
             } catch (DataIntegrityViolationException e) {
                 session = repository.findActiveSessionByKeycloakId(keycloakId)
@@ -63,8 +64,16 @@ public class StartWorkoutUseCase {
         int doneCount = sessionRepository
                 .countDistinctExercisesInSession(session.getId().id());
 
-        return new StartWorkoutResponse(
+        return map(
                 session.getId().id(),
+                resumed,
+                doneCount
+        );
+    }
+
+    private StartWorkoutResponse map(Long sessionId, boolean resumed, int doneCount) {
+        return new StartWorkoutResponse(
+                sessionId,
                 resumed,
                 doneCount
         );
