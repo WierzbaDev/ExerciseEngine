@@ -12,10 +12,10 @@ import java.util.UUID;
 public interface SpringUserRepository extends JpaRepository<UserEntity, Long> {
     @Modifying
     @Query(value = """
-        INSERT INTO users (keycloak_id, email, username, date_of_birth)
-        VALUES (:keycloakId, :email, :username, :dob)
-        ON CONFLICT (keycloak_id) DO NOTHING
-    """, nativeQuery = true)
+    INSERT INTO users (keycloak_id, email, username, birthdate, status)
+    VALUES (:keycloakId, :email, :username, :dob, 'ACTIVE')
+    ON CONFLICT (keycloak_id) DO NOTHING
+""", nativeQuery = true)
     int insertIfNotExists(
             String keycloakId,
             String email,
