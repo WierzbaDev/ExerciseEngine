@@ -1,5 +1,7 @@
 package com.wierzbadev.exerciseengine.common.config;
 
+import com.github.benmanes.caffeine.cache.Cache;
+import com.github.benmanes.caffeine.cache.Caffeine;
 import com.wierzbadev.exerciseengine.identity.application.EnsureUserExistsService;
 import com.wierzbadev.exerciseengine.identity.domain.CurrentUserProvider;
 import com.wierzbadev.exerciseengine.identity.domain.valueobject.CurrentIdentity;
@@ -13,6 +15,7 @@ import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
 
 import java.io.IOException;
+import java.time.Duration;
 
 @Component
 @RequiredArgsConstructor
@@ -22,14 +25,28 @@ public class UserProvisionFilter extends OncePerRequestFilter {
     private final CurrentUserProvider currentUserProvider;
     private final EnsureUserExistsService ensureUserExistsService;
 
+    private final Cache<String, Boolean> cache = Caffeine.newBuilder()
+            .expireAfterWrite(Duration.ofMinutes(10))
+            .maximumSize(10_000)
+            .build();
+
     @Override
     protected void doFilterInternal(HttpServletRequest request,
                                     HttpServletResponse response,
                                     FilterChain filterChain) throws ServletException, IOException {
         try {
             long startTime = System.currentTimeMillis();
+
             CurrentIdentity identity = currentUserProvider.getCurrentIdentity();
-            ensureUserExistsService.ensure(identity);
+            String key = identity.keycloakId();
+
+            Boolean cached = cache.getIfPresent(key);
+
+            if (cached == null) {
+                ensureUserExistsService.ensure(identity);
+                cache.put(key, true);
+            }
+
             log.info("CurrentIdentity took: {}", System.currentTimeMillis() - startTime);
 
         } catch (IllegalStateException e) {

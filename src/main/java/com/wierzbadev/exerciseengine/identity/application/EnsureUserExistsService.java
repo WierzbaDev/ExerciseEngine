@@ -9,6 +9,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
 @Slf4j
@@ -20,7 +21,7 @@ public class EnsureUserExistsService {
     private final OutboxRepository outboxRepository;
     private final ObjectMapper mapper;
 
-    @Transactional
+    @Transactional(propagation = Propagation.REQUIRES_NEW)
     public void ensure(CurrentIdentity identity) {
 
         try {
@@ -47,7 +48,7 @@ public class EnsureUserExistsService {
 
             outboxRepository.save(outbox);
         } catch (DataIntegrityViolationException e) {
-            log.debug("User {} already exists", identity.username());
+            log.debug("User {} already exists", identity.keycloakId());
         }
     }
 }
