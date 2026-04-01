@@ -27,8 +27,10 @@ public class UserProvisionFilter extends OncePerRequestFilter {
                                     HttpServletResponse response,
                                     FilterChain filterChain) throws ServletException, IOException {
         try {
+            long startTime = System.currentTimeMillis();
             CurrentIdentity identity = currentUserProvider.getCurrentIdentity();
             ensureUserExistsService.ensure(identity);
+            log.info("CurrentIdentity took: {}", System.currentTimeMillis() - startTime);
 
         } catch (IllegalStateException e) {
         }

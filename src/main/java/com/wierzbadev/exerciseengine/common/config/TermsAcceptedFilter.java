@@ -7,6 +7,7 @@ import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.context.annotation.Profile;
 import org.springframework.security.authentication.AnonymousAuthenticationToken;
 import org.springframework.security.core.Authentication;
@@ -18,6 +19,7 @@ import org.springframework.web.filter.OncePerRequestFilter;
 import java.io.IOException;
 import java.util.List;
 
+@Slf4j
 @Profile("!test")
 @Component
 @RequiredArgsConstructor
@@ -60,8 +62,10 @@ public class TermsAcceptedFilter extends OncePerRequestFilter {
            }
 
            try {
+               long startTime = System.currentTimeMillis();
                String subject = jwtAuth.getToken().getSubject();
                boolean accepted = termsPolicy.hasAccepted(subject);
+               log.info("Terms took {}", System.currentTimeMillis() - startTime);
 
                if (!accepted) {
                    response.setStatus(HttpServletResponse.SC_FORBIDDEN);

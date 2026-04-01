@@ -16,7 +16,7 @@ public class TermsPolicyImpl implements TermsPolicy{
     private final TermsAcceptanceRepository acceptanceRepository;
 
     @Override
-    @Transactional
+    @Transactional(readOnly = true)
     public boolean hasAccepted(String keycloakId) {
 
         Terms terms = repository.findLatest()
