@@ -2,21 +2,19 @@ package com.wierzbadev.exerciseengine.training.application.session;
 
 import com.wierzbadev.exerciseengine.training.domain.exceptions.plan.PlanError;
 import com.wierzbadev.exerciseengine.training.domain.exceptions.plan.PlanException;
-import com.wierzbadev.exerciseengine.training.domain.plan.Exercise;
 import com.wierzbadev.exerciseengine.training.domain.plan.TrainingPlan;
 import com.wierzbadev.exerciseengine.training.domain.plan.TrainingPlanRepository;
+import com.wierzbadev.exerciseengine.training.domain.session.ExerciseSessionRepository;
 import com.wierzbadev.exerciseengine.training.domain.session.WorkoutSession;
 import com.wierzbadev.exerciseengine.training.domain.session.WorkoutSessionRepository;
 import com.wierzbadev.exerciseengine.training.domain.session.vo.DayIndex;
 import com.wierzbadev.exerciseengine.training.domain.session.vo.PlanId;
-import com.wierzbadev.exerciseengine.training.domain.session.ExerciseSessionRepository;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Service;
 
-import java.util.List;
 import java.util.Optional;
-import java.util.Set;
 
 @Service
 @RequiredArgsConstructor
@@ -50,8 +48,16 @@ public class StartWorkoutUseCase {
                     new DayIndex(dayIndex)
             );
 
-            session = repository.save(session);
-            resumed = false;
+            // Handle race condition: if another transaction created the active session,
+            // the unique constraint will trigger and we fallback to fetching it.
+            try {
+                session = repository.save(session);
+                resumed = false;
+            } catch (DataIntegrityViolationException e) {
+                session = repository.findActiveSessionByKeycloakId(keycloakId)
+                        .orElseThrow(() -> new IllegalStateException("Active session should not exist"));
+                resumed = true;
+            }
         }
 
         int doneCount = sessionRepository
