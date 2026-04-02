@@ -5,12 +5,13 @@
         Create account 🚀
     <#elseif section = "form">
 
-        <form action="${url.registrationAction}" method="post">
+        <form action="${url.registrationAction}" method="post" class="form-grid">
 
             <!-- FIRST NAME -->
             <input
                     name="firstName"
                     placeholder="First name"
+                    type="text"
                     value="${(register.formData.firstName!'')}" />
             <#if messagesPerField.existsError('firstName')>
                 <div class="error">${kcSanitize(messagesPerField.get('firstName'))?no_esc}</div>
@@ -20,6 +21,7 @@
             <input
                     name="lastName"
                     placeholder="Last name"
+                    type="text"
                     value="${(register.formData.lastName!'')}" />
             <#if messagesPerField.existsError('lastName')>
                 <div class="error">${kcSanitize(messagesPerField.get('lastName'))?no_esc}</div>
@@ -29,6 +31,7 @@
             <input
                     name="username"
                     placeholder="Username"
+                    type="text"
                     value="${(register.formData.username!'')}" />
             <#if messagesPerField.existsError('username')>
                 <div class="error">${kcSanitize(messagesPerField.get('username'))?no_esc}</div>
@@ -38,6 +41,7 @@
             <input
                     name="email"
                     placeholder="Email"
+                    type="text"
                     value="${(register.formData.email!'')}" />
             <#if messagesPerField.existsError('email')>
                 <div class="error">${kcSanitize(messagesPerField.get('email'))?no_esc}</div>

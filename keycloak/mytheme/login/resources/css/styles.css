@@ -1,82 +1,143 @@
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+html {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
 body {
     margin: 0;
-    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
-    background: radial-gradient(circle at top left, #1b2a4a, #0b1220);
+    padding: 16px;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: radial-gradient(ellipse at top left, #1b2a4a 0%, #0b1220 60%);
     color: #fff;
-}
-
-/* center container */
-.login-pf-page {
+    /* height: 100% zamiast min-height: 100vh — fix dla długiej strony Keycloak */
+    height: 100%;
     display: flex;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
-    height: 100vh;
 }
 
-/* main card */
-.card-pf {
-    width: 360px;
-    padding: 30px;
+/* Karta = jedyny bezpośredni div w body */
+body > div {
+    width: 100%;
+    max-width: 420px;
+    padding: 36px 32px;
     border-radius: 24px;
-    background: linear-gradient(145deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));
-    border: 1px solid rgba(255,255,255,0.1);
-    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    background: linear-gradient(
+            145deg,
+            rgba(255, 255, 255, 0.07),
+            rgba(255, 255, 255, 0.02)
+    );
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
     backdrop-filter: blur(20px);
 }
 
-/* header */
+/* ===== HEADER ===== */
 #kc-header {
-    font-size: 22px;
-    font-weight: 600;
-    margin-bottom: 20px;
+    margin-bottom: 4px;
 }
 
-/* inputs */
-input {
+.kc-logo-text span {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.38);
+}
+
+header {
+    margin-bottom: 24px;
+}
+
+#kc-page-title {
+    font-size: 26px;
+    font-weight: 700;
+    color: #fff;
+    margin: 0;
+}
+
+/* ===== KEYCLOAK WRAPPERS ===== */
+#kc-content,
+#kc-content-wrapper {
+    width: 100%;
+}
+
+/* ===== INPUTS ===== */
+input[type="text"],
+input[type="password"],
+input[type="email"] {
+    display: block;
+    width: 100%;
+    padding: 13px 16px;
+    margin-top: 12px;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    background: rgba(255, 255, 255, 0.06);
+    color: #fff;
+    font-size: 15px;
+    font-family: inherit;
+    transition: border-color 0.2s, background 0.2s;
+}
+
+input[type="text"]::placeholder,
+input[type="password"]::placeholder {
+    color: rgba(255, 255, 255, 0.35);
+}
+
+input[type="text"]:focus,
+input[type="password"]:focus {
+    outline: none;
+    border-color: rgba(34, 211, 238, 0.55);
+    background: rgba(34, 211, 238, 0.05);
+}
+
+input[type="date"] {
+    padding: 13px 16px;
+    margin-top: 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    background-color: rgba(255, 255, 255, 0.06);
+}
+
+/* ===== SUBMIT BUTTON ===== */
+input[type="submit"],
+.btn-primary {
+    display: block;
     width: 100%;
     padding: 14px;
-    margin-top: 10px;
-    border-radius: 12px;
-    border: none;
-    background: rgba(255,255,255,0.05);
-    color: white;
-}
-
-input:focus {
-    outline: 2px solid #22d3ee;
-}
-
-/* button */
-.btn-primary {
-    width: 100%;
-    padding: 16px;
     margin-top: 20px;
     border-radius: 999px;
     border: none;
     background: linear-gradient(90deg, #22d3ee, #06b6d4);
-    color: black;
-    font-weight: 600;
-    font-size: 16px;
+    color: #000;
+    font-weight: 700;
+    font-size: 15px;
+    font-family: inherit;
     cursor: pointer;
+    transition: opacity 0.2s, transform 0.1s;
 }
 
+input[type="submit"]:hover,
 .btn-primary:hover {
-    opacity: 0.9;
+    opacity: 0.88;
 }
 
-/* link */
-.auth-link {
-    text-align: center;
-    margin-top: 16px;
-    font-size: 14px;
+input[type="submit"]:active,
+.btn-primary:active {
+    transform: scale(0.98);
 }
 
-.auth-link a {
-    color: #22d3ee;
-    text-decoration: none;
-}
-
+/* ===== LINKS ===== */
 .forgot-link {
+    display: block;
+    text-align: right;
+    margin-top: 10px;
     font-size: 13px;
     color: #22d3ee;
     text-decoration: none;
@@ -86,52 +147,79 @@ input:focus {
     text-decoration: underline;
 }
 
+.auth-link {
+    text-align: center;
+    margin-top: 14px;
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.55);
+}
+
+.auth-link a {
+    color: #22d3ee;
+    text-decoration: none;
+}
+
+.auth-link a:hover {
+    text-decoration: underline;
+}
+
+/* ===== ALERTS ===== */
 .custom-alert {
-    padding: 16px;
-    border-radius: 16px;
-    margin-bottom: 20px;
+    padding: 13px 16px;
+    border-radius: 14px;
+    margin-bottom: 18px;
+    font-size: 14px;
     font-weight: 500;
     text-align: center;
 }
 
-/* SUCCESS (Twój case) */
 .custom-alert.success {
-    background: rgba(34, 197, 94, 0.15);
-    border: 1px solid rgba(34, 197, 94, 0.4);
+    background: rgba(34, 197, 94, 0.12);
+    border: 1px solid rgba(34, 197, 94, 0.35);
     color: #86efac;
 }
 
-/* ERROR */
 .custom-alert.error {
-    background: rgba(239, 68, 68, 0.15);
-    border: 1px solid rgba(239, 68, 68, 0.4);
+    background: rgba(239, 68, 68, 0.12);
+    border: 1px solid rgba(239, 68, 68, 0.35);
     color: #fca5a5;
 }
 
-/* WARNING */
 .custom-alert.warning {
-    background: rgba(250, 204, 21, 0.15);
-    border: 1px solid rgba(250, 204, 21, 0.4);
+    background: rgba(250, 204, 21, 0.12);
+    border: 1px solid rgba(250, 204, 21, 0.35);
     color: #fde68a;
 }
 
-/* INFO */
 .custom-alert.info {
-    background: rgba(56, 189, 248, 0.15);
-    border: 1px solid rgba(56, 189, 248, 0.4);
+    background: rgba(56, 189, 248, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.35);
     color: #7dd3fc;
 }
 
-.social-section {
-    margin-top: 20px;
-}
+/* ===== SOCIAL ===== */
+.social-section { margin-top: 20px; }
 
 .divider {
     text-align: center;
     margin: 16px 0;
-    opacity: 0.5;
     font-size: 13px;
+    color: rgba(255, 255, 255, 0.35);
+    position: relative;
 }
+
+.divider::before,
+.divider::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    width: 42%;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.divider::before { left: 0; }
+.divider::after  { right: 0; }
 
 .google-btn {
     display: flex;
@@ -139,19 +227,106 @@ input:focus {
     justify-content: center;
     gap: 10px;
     width: 100%;
-    padding: 14px;
+    padding: 13px;
     border-radius: 999px;
-    background: white;
-    color: black;
+    background: rgba(255, 255, 255, 0.94);
+    color: #111;
     font-weight: 600;
+    font-size: 14px;
+    font-family: inherit;
     text-decoration: none;
-    transition: 0.2s;
+    transition: transform 0.15s;
 }
 
-.google-btn:hover {
-    transform: translateY(-1px);
-}
+.google-btn:hover { transform: translateY(-1px); }
 
 .google-icon {
-    font-weight: bold;
+    font-weight: 800;
+    font-size: 15px;
+    color: #4285F4;
+}
+
+.card-pf {
+    background-color: transparent;
+}
+
+/* ===== MOBILE: pełny ekran ===== */
+@media (max-width: 480px) {
+    body {
+        padding: 0;
+        height: auto;
+        min-height: 100%;
+    }
+
+    body > div {
+        max-width: 100%;
+        min-height: 100vh;
+        border-radius: 0;
+        padding: 56px 24px 40px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+}
+
+/* ===== REGISTER GRID ===== */
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+/* pola na całą szerokość */
+.form-grid input[type="password"],
+.form-grid input[type="date"],
+.form-grid input[type="submit"] {
+    grid-column: span 2;
+}
+
+/* błędy też na całą szerokość */
+.form-grid .error {
+    grid-column: span 2;
+}
+
+/* mobile */
+@media (max-width: 480px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-grid * {
+        grid-column: span 1 !important;
+    }
+}
+
+/* fix date input */
+input[type="date"] {
+    color-scheme: dark;
+}
+
+/* ===== FIX INPUT DESIGN ===== */
+.pf-c-form-control {
+    background: rgba(255,255,255,0.06) !important;
+    color: white !important;
+
+    border: 1px solid rgba(255,255,255,0.1) !important;
+    border-radius: 14px !important;
+
+    padding: 14px 16px !important;
+    font-size: 15px !important;
+
+    box-shadow: none !important;
+}
+
+/* placeholder */
+.pf-c-form-control::placeholder {
+    color: rgba(255,255,255,0.4);
+}
+
+/* focus */
+.pf-c-form-control:focus {
+    outline: none !important;
+    box-shadow: none !important;
+    border-color: #22d3ee !important;
+    background: rgba(34,211,238,0.05) !important;
 }
