@@ -1,0 +1,74 @@
+[
+  {
+    "name": "Barbell Back Squat",
+    "primaryGroup": "QUADRICEPS",
+    "secondaryGroup": ["GLUTES", "CORE"],
+    "type": "MAIN_LIFT"
+  },
+  {
+    "name": "Barbell Bench Press",
+    "primaryGroup": "CHEST",
+    "secondaryGroup": ["TRICEPS", "SHOULDERS"],
+    "type": "MAIN_LIFT"
+  },
+  {
+    "name": "Lat Pulldown",
+    "primaryGroup": "LATS",
+    "secondaryGroup": ["BICEPS"],
+    "type": "SECONDARY_LIFT"
+  },
+  {
+    "name": "Dumbbell Lateral Raise",
+    "primaryGroup": "SHOULDERS",
+    "secondaryGroup": [],
+    "type": "ISOLATION"
+  },
+  {
+    "name": "Cable Triceps Pushdown",
+    "primaryGroup": "TRICEPS",
+    "secondaryGroup": [],
+    "type": "ISOLATION"
+  },
+  {
+    "name": "Plank",
+    "primaryGroup": "CORE",
+    "secondaryGroup": ["ABS"],
+    "type": "ACCESSORY"
+  },
+  {
+    "name": "Romanian Deadlift",
+    "primaryGroup": "HAMSTRINGS",
+    "secondaryGroup": ["GLUTES", "LOWER_BACK"],
+    "type": "MAIN_LIFT"
+  },
+  {
+    "name": "Overhead Press",
+    "primaryGroup": "SHOULDERS",
+    "secondaryGroup": ["TRICEPS", "CORE"],
+    "type": "MAIN_LIFT"
+  },
+  {
+    "name": "Seated Cable Row",
+    "primaryGroup": "BACK",
+    "secondaryGroup": ["BICEPS"],
+    "type": "SECONDARY_LIFT"
+  },
+  {
+    "name": "Barbell Curl",
+    "primaryGroup": "BICEPS",
+    "secondaryGroup": ["FOREARMS"],
+    "type": "ISOLATION"
+  },
+  {
+    "name": "Face Pull",
+    "primaryGroup": "SHOULDERS",
+    "secondaryGroup": ["TRAPS", "BACK"],
+    "type": "ACCESSORY"
+  },
+  {
+    "name": "Hanging Leg Raise",
+    "primaryGroup": "ABS",
+    "secondaryGroup": ["CORE"],
+    "type": "ACCESSORY"
+  }
+]
