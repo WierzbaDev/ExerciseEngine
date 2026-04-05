@@ -14,6 +14,7 @@ import org.springframework.stereotype.Service;
 @RequiredArgsConstructor
 public class ConfirmLatestTermsUseCase {
 
+    private final TermsPolicy policy;
     private final TermsRepository repository;
     private final TermsAcceptanceRepository acceptanceRepository;
 
@@ -35,5 +36,7 @@ public class ConfirmLatestTermsUseCase {
 
         log.info("Accepted terms with id {} for {}", terms.getId(), keycloakId);
         acceptanceRepository.save(acceptance);
+
+        policy.invalidateCache(keycloakId);
     }
 }

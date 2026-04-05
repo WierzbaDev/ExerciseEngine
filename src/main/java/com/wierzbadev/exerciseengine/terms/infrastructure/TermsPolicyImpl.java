@@ -38,4 +38,9 @@ public class TermsPolicyImpl implements TermsPolicy {
         return acceptanceRepository
                 .existsByKeycloakIdAndTermsId(keycloak, TermsId.of(termsId));
     }
+
+    @Override
+    public void invalidateCache(String keycloakId) {
+        cache.invalidate(keycloakId);
+    }
 }
