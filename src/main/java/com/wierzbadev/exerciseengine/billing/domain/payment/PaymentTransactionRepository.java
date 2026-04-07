@@ -15,4 +15,12 @@ public interface PaymentTransactionRepository {
             String keycloakId,
             PaymentStatus status,
             Instant now);
+
+    void upsert(String keycloakId,
+                String provider,
+                String productId,
+                String status,
+                String providerTransactionId,
+                Instant expiryAt,
+                Integer paymentState);
 }

@@ -46,4 +46,9 @@ public class JpaPaymentTransactionRepository implements PaymentTransactionReposi
         return repository.findTopByKeycloakIdAndStatusAndExpiryAtAfterOrderByExpiryAtDesc(keycloakId, status, now)
                 .map(mapper::toDomain);
     }
+
+    @Override
+    public void upsert(String keycloakId, String provider, String productId, String status, String providerTransactionId, Instant expiryAt, Integer paymentState) {
+        repository.upsert(keycloakId, provider, productId, status, providerTransactionId, expiryAt, paymentState);
+    }
 }

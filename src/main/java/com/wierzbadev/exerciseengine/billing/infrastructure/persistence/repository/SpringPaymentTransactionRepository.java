@@ -3,6 +3,8 @@ package com.wierzbadev.exerciseengine.billing.infrastructure.persistence.reposit
 import com.wierzbadev.exerciseengine.billing.domain.payment.valueobject.PaymentStatus;
 import com.wierzbadev.exerciseengine.billing.infrastructure.entity.PaymentTransactionEntity;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Modifying;
+import org.springframework.data.jpa.repository.Query;
 
 import java.time.Instant;
 import java.util.Optional;
@@ -18,4 +20,46 @@ public interface SpringPaymentTransactionRepository extends JpaRepository<Paymen
     Optional<PaymentTransactionEntity> findByProviderTransactionId(String providerTransactionId);
 
     Optional<PaymentTransactionEntity> findTopByKeycloakIdAndStatusAndExpiryAtAfterOrderByExpiryAtDesc(String keycloakId, PaymentStatus status, Instant expiryAtAfter);
+
+    @Modifying
+    @Query(value = """
+    INSERT INTO payment_transactions (
+        id,
+        keycloak_id,
+        provider,
+        product_id,
+        status,
+        provider_transaction_id,
+        expiry_at,
+        payment_state,
+        created_at,
+        updated_at
+    )
+    VALUES (
+        gen_random_uuid(),
+        :keycloakId,
+        :provider,
+        :productId,
+        :status,
+        :providerTransactionId,
+        :expiryAt,
+        :paymentState,
+        now(),
+        now()
+    )
+    ON CONFLICT (provider_transaction_id)
+    DO UPDATE SET
+        expiry_at = EXCLUDED.expiry_at,
+        payment_state = EXCLUDED.payment_state,
+        updated_at = now()
+""", nativeQuery = true)
+    void upsert(
+            String keycloakId,
+            String provider,
+            String productId,
+            String status,
+            String providerTransactionId,
+            Instant expiryAt,
+            Integer paymentState
+    );
 }

@@ -10,9 +10,10 @@ import com.wierzbadev.exerciseengine.billing.domain.subscription.SubscriptionRep
 import com.wierzbadev.exerciseengine.billing.infrastructure.subscriptionprovider.PaymentVerificationFactory;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.time.Instant;
 
 @Slf4j
 @Service
@@ -48,35 +49,20 @@ public class VerifyPaymentTransactionUseCase {
 
         var userId = new UserId(resolvedKeycloakId);
 
-        PaymentTransaction tx;
+        Integer paymentState = result.paymentState() != null ? result.paymentState() : 1;
 
-        try {
-            tx = PaymentTransaction.create(
-                    userId,
-                    cmd.provider(),
-                    cmd.productId(),
-                    result.transactionId()
-            );
+        repository.upsert(
+                userId.keycloakId(),
+                cmd.provider().name(),
+                cmd.productId(),
+                "SUCCESS",
+                result.transactionId(),
+                Instant.ofEpochMilli(result.expiryTimeMillis()),
+                paymentState
+        );
 
-            tx.updateFromVerification(
-                    result.expiryTimeMillis(),
-                    result.paymentState()
-            );
-
-            repository.save(tx);
-
-        } catch (DataIntegrityViolationException e) {
-
-            log.info("Duplicate transaction detected (race): {}", result.transactionId());
-
-            tx = repository.findByProviderTransactionId(result.transactionId())
-                    .orElseThrow(() -> new RuntimeException("PaymentTransaction not found"));
-
-            tx.updateFromVerification(
-                    result.expiryTimeMillis(),
-                    result.paymentState()
-            );
-        }
+        PaymentTransaction tx = repository.findByProviderTransactionId(result.transactionId())
+                .orElseThrow(() -> new RuntimeException("PaymentTransaction not found after upsert"));
 
         Subscription subscription = subscriptionRepository.findByUserId(userId)
                 .orElseGet(() -> Subscription.create(userId));
