@@ -10,6 +10,7 @@ import com.wierzbadev.exerciseengine.billing.domain.subscription.SubscriptionRep
 import com.wierzbadev.exerciseengine.billing.infrastructure.subscriptionprovider.PaymentVerificationFactory;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -47,20 +48,35 @@ public class VerifyPaymentTransactionUseCase {
 
         var userId = new UserId(resolvedKeycloakId);
 
-        PaymentTransaction tx = repository.findByProviderTransactionId(result.transactionId())
-                .orElseGet(() -> PaymentTransaction.create(
-                        userId,
-                        cmd.provider(),
-                        cmd.productId(),
-                        result.transactionId()
-                ));
+        PaymentTransaction tx;
 
-        tx.updateFromVerification(
-                result.expiryTimeMillis(),
-                result.paymentState()
-        );
+        try {
+            tx = PaymentTransaction.create(
+                    userId,
+                    cmd.provider(),
+                    cmd.productId(),
+                    result.transactionId()
+            );
 
-        repository.save(tx);
+            tx.updateFromVerification(
+                    result.expiryTimeMillis(),
+                    result.paymentState()
+            );
+
+            repository.save(tx);
+
+        } catch (DataIntegrityViolationException e) {
+
+            log.info("Duplicate transaction detected (race): {}", result.transactionId());
+
+            tx = repository.findByProviderTransactionId(result.transactionId())
+                    .orElseThrow(() -> new RuntimeException("PaymentTransaction not found"));
+
+            tx.updateFromVerification(
+                    result.expiryTimeMillis(),
+                    result.paymentState()
+            );
+        }
 
         Subscription subscription = subscriptionRepository.findByUserId(userId)
                 .orElseGet(() -> Subscription.create(userId));

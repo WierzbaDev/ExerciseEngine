@@ -50,6 +50,8 @@ databaseChangeLog:
       file: db/changelog/billing/002-payment_transactions-init.sql
   - include:
       file: db/changelog/billing/003-add-colums.sql
+  - include:
+      file: db/changelog/billing/004-unique-contraint.sql
 
   # analytics
   - include:

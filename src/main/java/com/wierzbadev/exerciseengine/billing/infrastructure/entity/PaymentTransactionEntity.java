@@ -33,6 +33,7 @@ public class PaymentTransactionEntity {
     @Column(nullable = false)
     private PaymentStatus status;
 
+    @Column(nullable = false, unique = true)
     private String providerTransactionId;
 
     private Instant expiryAt;
