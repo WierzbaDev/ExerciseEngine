@@ -23,3 +23,6 @@ spring:
 logging:
   level:
     root: WARN
+
+apple:
+  shared-secret: abc

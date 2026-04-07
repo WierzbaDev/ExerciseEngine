@@ -39,7 +39,8 @@ public class GooglePlayVerifier implements VerificationProvider {
                 return new VerificationResult(
                         valid,
                         purchase.getExpiryTimeMillis(),
-                        purchase.getPaymentState()
+                        purchase.getPaymentState(),
+                        purchaseToken
                 );
             });
 
@@ -50,20 +51,20 @@ public class GooglePlayVerifier implements VerificationProvider {
             int status = e.getStatusCode();
 
             if (status == 400) {
-                return new VerificationResult(false, null, null);
+                return new VerificationResult(false, null, null, null);
             }
 
             if (status == 401 || status == 403) {
                 throw new IllegalStateException("Google API misconfigured", e);
             }
 
-            return new VerificationResult(false, null, null);
+            return new VerificationResult(false, null, null, null);
 
         } catch (Exception e) {
 
             metrics.googleFailed();
 
-            return new VerificationResult(false, null, null);
+            return new VerificationResult(false, null, null, null);
         }
     }
 }

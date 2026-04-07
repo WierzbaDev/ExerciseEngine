@@ -42,3 +42,6 @@ keycloak:
   realm: exercise
   client-id: admin-client
   client-secret: ${KEYCLOAK_ADMIN_SECRET}
+
+apple:
+  shared-secret: ${APPLE-SHARED-SECRET}

@@ -39,3 +39,6 @@ keycloak:
   realm: exercise
   client-id: admin-client
   client-secret: CS6G3nReUAAaabGb6avrsS2EaAOm3hUx
+
+apple:
+  shared-secret: abc

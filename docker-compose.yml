@@ -7,6 +7,7 @@ services:
       - SPRING_PROFILES_ACTIVE=prod
       - KEYCLOAK_ADMIN_SECRET=${KEYCLOAK_ADMIN_SECRET}
       - GOOGLE_APPLICATION_CREDENTIALS=/run/secrets/google-creds
+      - APPLE-SHARED-SECRET=${APPLE-SHARED-SECRET}
       - DB_URL=jdbc:postgresql://exercise-db:5432/${POSTGRES_DB}
       - DB_USER=${POSTGRES_USER}
       - DB_PASS=${POSTGRES_PASS}

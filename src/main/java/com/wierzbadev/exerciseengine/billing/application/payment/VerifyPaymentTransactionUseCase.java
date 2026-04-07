@@ -25,31 +25,34 @@ public class VerifyPaymentTransactionUseCase {
     @Transactional
     public void execute(String keycloakId, PaymentVerificationCommand cmd) {
 
-        String resolvedKeycloakId = resolveUserId(keycloakId, cmd.purchaseToken());
-
-        if (resolvedKeycloakId == null) {
-            log.warn("Purchase not found for purchase token {}", cmd.purchaseToken());
-            return;
-        }
-
         var provider = factory.getProvider(cmd.provider());
         var result = provider.verify(cmd.purchaseToken(), cmd.productId());
 
-        log.info("[VERIFY] Google result: valid={} expiryMillis={} paymentState={}",
-                result.valid(), result.expiryTimeMillis(), result.paymentState());
+        log.info("[VERIFY] {} result: valid={} expiryMillis={} paymentState={}",
+                cmd.provider(),
+                result.valid(),
+                result.expiryTimeMillis(),
+                result.paymentState());
 
         if (!result.valid()) {
             throw new PaymentException(PaymentError.INVALID_PAYMENT);
         }
 
+        String resolvedKeycloakId = resolveUserId(keycloakId, result.transactionId());
+
+        if (resolvedKeycloakId == null) {
+            log.warn("Purchase not found for transactionId {}", result.transactionId());
+            return;
+        }
+
         var userId = new UserId(resolvedKeycloakId);
 
-        PaymentTransaction tx = repository.findByProviderTransactionId(cmd.purchaseToken())
+        PaymentTransaction tx = repository.findByProviderTransactionId(result.transactionId())
                 .orElseGet(() -> PaymentTransaction.create(
                         userId,
                         cmd.provider(),
                         cmd.productId(),
-                        cmd.purchaseToken()
+                        result.transactionId()
                 ));
 
         tx.updateFromVerification(
@@ -60,7 +63,7 @@ public class VerifyPaymentTransactionUseCase {
         repository.save(tx);
 
         Subscription subscription = subscriptionRepository.findByUserId(userId)
-                        .orElseGet(() -> Subscription.create(userId));
+                .orElseGet(() -> Subscription.create(userId));
 
         subscription.updateFromPayment(
                 tx.getExpiryTime(),
@@ -69,15 +72,15 @@ public class VerifyPaymentTransactionUseCase {
 
         subscriptionRepository.save(subscription);
 
-        log.info("Payment processed token={}", cmd.purchaseToken());
+        log.info("Payment processed transactionId={}", result.transactionId());
     }
 
-    private String resolveUserId(String keycloakId, String purchaseToken) {
+    private String resolveUserId(String keycloakId, String transactionId) {
         if (keycloakId != null && !keycloakId.isEmpty()) {
             return keycloakId;
         }
 
-        return repository.findByProviderTransactionId(purchaseToken)
+        return repository.findByProviderTransactionId(transactionId)
                 .map(tx -> tx.getUserId().keycloakId())
                 .orElse(null);
     }
