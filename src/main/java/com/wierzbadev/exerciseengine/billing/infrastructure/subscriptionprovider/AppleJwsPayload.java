@@ -1,8 +1,10 @@
 package com.wierzbadev.exerciseengine.billing.infrastructure.subscriptionprovider;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import lombok.Data;
 
 @Data
+@JsonIgnoreProperties(ignoreUnknown = true)
 public class AppleJwsPayload {
 
     private String transactionId;
