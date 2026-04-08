@@ -1,5 +1,6 @@
 package com.wierzbadev.exerciseengine.billing.infrastructure.subscriptionprovider;
 
+import com.apple.itunes.storekit.verification.SignedDataVerifier;
 import com.wierzbadev.exerciseengine.billing.application.payment.VerificationResult;
 import com.wierzbadev.exerciseengine.billing.domain.payment.VerificationProvider;
 import com.wierzbadev.exerciseengine.common.config.metrics.PaymentMetrics;
@@ -13,7 +14,7 @@ import org.springframework.stereotype.Component;
 public class AppleStoreVerifier implements VerificationProvider {
 
     private final PaymentMetrics metrics;
-    private final AppleJwsVerifier jwsVerifier;
+    private final SignedDataVerifier verifier;
 
     private static final String EXPECTED_BUNDLE_ID = "com.wierzbadev.liftpilot";
 
@@ -23,23 +24,23 @@ public class AppleStoreVerifier implements VerificationProvider {
         try {
             return metrics.measureAppleVerification(() -> {
 
-                AppleJwsPayload payload = jwsVerifier.verifyAndDecode(signedTransaction);
+                var transaction = verifier.verifyAndDecodeTransaction(signedTransaction);
 
                 // bundleId check
-                if (!EXPECTED_BUNDLE_ID.equals(payload.getBundleId())) {
-                    log.warn("Invalid bundleId: {}", payload.getBundleId());
+                if (!EXPECTED_BUNDLE_ID.equals(transaction.getBundleId())) {
+                    log.warn("Invalid bundleId: {}", transaction.getBundleId());
                     metrics.appleFailed();
                     return new VerificationResult(false, null, null, null);
                 }
 
                 // productId check
-                if (!expectedProductId.equals(payload.getProductId())) {
-                    log.warn("Product mismatch: {}", payload.getProductId());
+                if (!expectedProductId.equals(transaction.getProductId())) {
+                    log.warn("Product mismatch: {}", transaction.getProductId());
                     metrics.appleFailed();
                     return new VerificationResult(false, null, null, null);
                 }
 
-                long expires = payload.getExpiresDate();
+                long expires = transaction.getExpiresDate();
                 boolean active = expires > System.currentTimeMillis();
 
                 if (active) {
@@ -52,7 +53,7 @@ public class AppleStoreVerifier implements VerificationProvider {
                         active,
                         expires,
                         null,
-                        payload.getOriginalTransactionId()
+                        transaction.getOriginalTransactionId()
                 );
             });
 

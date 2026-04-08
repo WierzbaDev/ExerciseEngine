@@ -44,4 +44,6 @@ keycloak:
   client-secret: ${KEYCLOAK_ADMIN_SECRET}
 
 apple:
-  shared-secret: ${APPLE-SHARED-SECRET}
+  bundle-id: com.wierzbadev.liftpilot
+  apple-id: 6761688091
+  environment: ${APPLE-ENVIRONMENT}
