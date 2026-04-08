@@ -29,7 +29,8 @@ public class TermsAcceptedFilter extends OncePerRequestFilter {
 
     private static final List<String> EXCLUDED_PATHS = List.of(
             "/api/v1/terms/confirm",
-            "/api/v1/terms/latest"
+            "/api/v1/terms/latest",
+            "/api/v1/apple/notifications"
     );
 
     @Override
