@@ -21,6 +21,7 @@ public class SecurityConfig {
                                 .requestMatchers("/actuator/*")
                                 .access(new WebExpressionAuthorizationManager("hasIpAddress('10.0.0.5')"))
 
+                                .requestMatchers("/api/v1/apple/**").permitAll()
                                 .requestMatchers(
                                         "/api/v1/terms/create",
                                         "/api/v1/plan-templates",
