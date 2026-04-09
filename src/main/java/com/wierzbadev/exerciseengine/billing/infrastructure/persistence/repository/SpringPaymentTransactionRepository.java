@@ -49,6 +49,9 @@ public interface SpringPaymentTransactionRepository extends JpaRepository<Paymen
     )
     ON CONFLICT (provider_transaction_id)
     DO UPDATE SET
+        status = EXCLUDED.status,
+        keycloak_id = EXCLUDED.keycloak_id,
+        product_id = EXCLUDED.product_id,
         expiry_at = EXCLUDED.expiry_at,
         payment_state = EXCLUDED.payment_state,
         updated_at = now()

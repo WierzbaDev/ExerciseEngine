@@ -131,6 +131,7 @@ public class Subscription {
 
         } else {
             this.status = SubscriptionStatus.EXPIRED;
+            this.expiresAt = expiryTime;
         }
     }
 }
