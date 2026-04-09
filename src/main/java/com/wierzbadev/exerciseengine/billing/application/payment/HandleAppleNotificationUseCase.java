@@ -7,6 +7,7 @@ import com.wierzbadev.exerciseengine.billing.domain.subscription.SubscriptionRep
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.time.Instant;
 
@@ -18,6 +19,7 @@ public class HandleAppleNotificationUseCase {
     private final PaymentTransactionRepository transactionRepository;
     private final SubscriptionRepository subscriptionRepository;
 
+    @Transactional
     public void handle(AppleNotificationEvent event) {
 
         switch (event.type()) {

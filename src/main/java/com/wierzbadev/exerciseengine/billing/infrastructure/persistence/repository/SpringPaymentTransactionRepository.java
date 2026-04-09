@@ -21,7 +21,7 @@ public interface SpringPaymentTransactionRepository extends JpaRepository<Paymen
 
     Optional<PaymentTransactionEntity> findTopByKeycloakIdAndStatusAndExpiryAtAfterOrderByExpiryAtDesc(String keycloakId, PaymentStatus status, Instant expiryAtAfter);
 
-    @Modifying
+    @Modifying(clearAutomatically = true,  flushAutomatically = true)
     @Query(value = """
     INSERT INTO payment_transactions (
         id,
