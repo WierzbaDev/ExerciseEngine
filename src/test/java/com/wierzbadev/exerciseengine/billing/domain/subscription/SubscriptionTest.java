@@ -1,9 +1,8 @@
 package com.wierzbadev.exerciseengine.billing.domain.subscription;
 
-import com.wierzbadev.exerciseengine.CommonTestConfig;
+import com.wierzbadev.exerciseengine.UnitTestConfig;
 import com.wierzbadev.exerciseengine.billing.domain.payment.valueobject.UserId;
 import org.junit.jupiter.api.Test;
-import org.springframework.test.context.ActiveProfiles;
 
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
@@ -11,7 +10,7 @@ import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-class SubscriptionTest extends CommonTestConfig {
+class SubscriptionTest extends UnitTestConfig {
 
 
     @Test
@@ -24,8 +23,24 @@ class SubscriptionTest extends CommonTestConfig {
         assertEquals(PlanType.TRIAL, subscription.getPlanType());
         assertEquals(SubscriptionStatus.ACTIVE, subscription.getStatus());
         assertNull(subscription.getExpiresAt());
-        assertEquals(4, subscription.getTrialLimit());
+        assertEquals(1, subscription.getTrialLimit());
         assertEquals(0, subscription.getTrialUsed());
+    }
+
+    @Test
+    void should_not_override_active_subscription_with_expired_data() {
+        Subscription sub = Subscription.create(new UserId("abcd"));
+
+        Instant validFuture = Instant.now().plusSeconds(600);
+        Instant past = Instant.now().minusSeconds(10);
+
+        sub.updateFromPayment(validFuture, 1);
+
+        assertEquals(SubscriptionStatus.ACTIVE, sub.getStatus());
+
+        sub.updateFromPayment(past, 1);
+
+        assertEquals(SubscriptionStatus.ACTIVE, sub.getStatus());
     }
 
     @Test

@@ -120,16 +120,16 @@ public class Subscription {
 
     public void updateFromPayment(Instant expiryTime, Integer paymentState) {
 
-        if (paymentState != null
-                && paymentState == 1
-                && expiryTime != null
-                && expiryTime.isAfter(Instant.now())) {
-
+        // if we got data -> update
+        if (paymentState != null && paymentState == 1 && expiryTime != null) {
             this.planType = PlanType.PREMIUM;
             this.status = SubscriptionStatus.ACTIVE;
             this.expiresAt = expiryTime;
+            return;
+        }
 
-        } else {
+        // if expiry is known and really is expired
+        if (expiryTime != null && expiryTime.isBefore(Instant.now())) {
             this.status = SubscriptionStatus.EXPIRED;
             this.expiresAt = expiryTime;
         }
