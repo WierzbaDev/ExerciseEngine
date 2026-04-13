@@ -221,31 +221,6 @@ input[type="submit"]:active,
 .divider::before { left: 0; }
 .divider::after  { right: 0; }
 
-.google-btn {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    width: 100%;
-    padding: 13px;
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.94);
-    color: #111;
-    font-weight: 600;
-    font-size: 14px;
-    font-family: inherit;
-    text-decoration: none;
-    transition: transform 0.15s;
-}
-
-.google-btn:hover { transform: translateY(-1px); }
-
-.google-icon {
-    font-weight: 800;
-    font-size: 15px;
-    color: #4285F4;
-}
-
 .card-pf {
     background-color: transparent;
 }
@@ -335,4 +310,8 @@ input[type="date"] {
     width: 18px;
     height: 18px;
     display: block;
+}
+
+#kc-social-providers {
+    display: none !important;
 }
