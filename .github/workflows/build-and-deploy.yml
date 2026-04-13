@@ -44,7 +44,7 @@ jobs:
 
             docker pull $IMAGE
 
-            cd exercise-engine/Exercise-Engine
+            cd /home/wierzba/exercise-engine/ExerciseEngine
 
             # change docker image in .env
             echo "IMAGE_TAG=${{ github.sha }}" > .env
