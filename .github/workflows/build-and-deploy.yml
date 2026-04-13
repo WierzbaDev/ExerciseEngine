@@ -41,11 +41,15 @@ jobs:
           port: 2115
           script: |
             IMAGE=ghcr.io/${{ github.repository }}:${{ github.sha }}
-
+          
             docker pull $IMAGE
-
+          
             cd /home/wierzba/exercise-engine/ExerciseEngine
-
-            # change docker image in .env
-            echo "IMAGE_TAG=${{ github.sha }}" > .env
+          
+            if grep -q "^IMAGE_TAG=" .env; then
+              sed -i "s/^IMAGE_TAG=.*/IMAGE_TAG=${{ github.sha }}/" .env
+            else
+              echo "IMAGE_TAG=${{ github.sha }}" >> .env
+            fi
+          
             docker compose up -d --remove-orphans
