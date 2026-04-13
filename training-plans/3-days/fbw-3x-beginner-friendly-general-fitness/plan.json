@@ -1,0 +1,51 @@
+{
+  "name": "Beginner Friendly Full Body 3x",
+  "goal": "GENERAL_FITNESS",
+  "level": "BEGINNER",
+  "profile": "LOW",
+  "splitType": "FULL_BODY",
+  "sessionPerWeek": 3,
+  "minMinutes": 60,
+  "maxMinutes": 60,
+  "cycleLengthWeeks": 6,
+  "requiredEquipments": [
+    "MACHINES",
+    "DUMBBELLS",
+    "CABLE_MACHINE"
+  ],
+  "days": [
+    {
+      "name": "Full Body Push Focus",
+      "dayIndex": 0,
+      "exercises": [
+        { "exerciseDefinitionId": 17, "dayIndex": 0, "repMin": 10, "repMax": 12, "sets": 3, "progressionType": "DOUBLE", "increment": 5.0 },
+        { "exerciseDefinitionId": 26, "dayIndex": 0, "repMin": 8, "repMax": 12, "sets": 3, "progressionType": "DOUBLE", "increment": 2.5 },
+        { "exerciseDefinitionId": 3, "dayIndex": 0, "repMin": 10, "repMax": 12, "sets": 3, "progressionType": "DOUBLE", "increment": 2.5 },
+        { "exerciseDefinitionId": 27, "dayIndex": 0, "repMin": 10, "repMax": 12, "sets": 3, "progressionType": "DOUBLE", "increment": 2.5 },
+        { "exerciseDefinitionId": 5, "dayIndex": 0, "repMin": 10, "repMax": 12, "sets": 3, "progressionType": "DOUBLE", "increment": 2.5 }
+      ]
+    },
+    {
+      "name": "Full Body Pull & Legs",
+      "dayIndex": 1,
+      "exercises": [
+        { "exerciseDefinitionId": 18, "dayIndex": 1, "repMin": 10, "repMax": 12, "sets": 3, "progressionType": "DOUBLE", "increment": 2.5 },
+        { "exerciseDefinitionId": 28, "dayIndex": 1, "repMin": 12, "repMax": 15, "sets": 3, "progressionType": "REPS", "increment": 2.5 },
+        { "exerciseDefinitionId": 9, "dayIndex": 1, "repMin": 10, "repMax": 12, "sets": 3, "progressionType": "DOUBLE", "increment": 2.5 },
+        { "exerciseDefinitionId": 29, "dayIndex": 1, "repMin": 10, "repMax": 12, "sets": 3, "progressionType": "DOUBLE", "increment": 2.5 },
+        { "exerciseDefinitionId": 4, "dayIndex": 1, "repMin": 12, "repMax": 15, "sets": 3, "progressionType": "REPS", "increment": 1.0 }
+      ]
+    },
+    {
+      "name": "Full Body Push Focus",
+      "dayIndex": 2,
+      "exercises": [
+        { "exerciseDefinitionId": 17, "dayIndex": 2, "repMin": 10, "repMax": 12, "sets": 3, "progressionType": "DOUBLE", "increment": 5.0 },
+        { "exerciseDefinitionId": 26, "dayIndex": 2, "repMin": 8, "repMax": 12, "sets": 3, "progressionType": "DOUBLE", "increment": 2.5 },
+        { "exerciseDefinitionId": 3, "dayIndex": 2, "repMin": 10, "repMax": 12, "sets": 3, "progressionType": "DOUBLE", "increment": 2.5 },
+        { "exerciseDefinitionId": 27, "dayIndex": 2, "repMin": 10, "repMax": 12, "sets": 3, "progressionType": "DOUBLE", "increment": 2.5 },
+        { "exerciseDefinitionId": 5, "dayIndex": 2, "repMin": 10, "repMax": 12, "sets": 3, "progressionType": "DOUBLE", "increment": 2.5 }
+      ]
+    }
+  ]
+}

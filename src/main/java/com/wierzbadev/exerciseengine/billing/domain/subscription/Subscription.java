@@ -7,12 +7,13 @@ import lombok.Getter;
 
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
+import java.util.UUID;
 
 @Getter
 @AllArgsConstructor(access = AccessLevel.PRIVATE)
 public class Subscription {
 
-    private String subscriptionId;
+    private UUID subscriptionId;
 
     private UserId userId;
 
@@ -35,13 +36,13 @@ public class Subscription {
                 PlanType.TRIAL,
                 SubscriptionStatus.ACTIVE,
                 null,
-                4,
+                1, // LIMIT
                 0
         );
     }
 
     public static Subscription restore(
-            String id,
+            UUID id,
             UserId userId,
             PlanType planType,
             SubscriptionStatus status,
@@ -88,6 +89,7 @@ public class Subscription {
         }
     }
 
+    @Deprecated
     public void activatePremiumForDays(int days) {
         if (days <= 0) {
             throw new IllegalArgumentException("Days must be greater than zero");
@@ -98,6 +100,7 @@ public class Subscription {
         this.expiresAt = Instant.now().plus(days, ChronoUnit.DAYS);
     }
 
+    @Deprecated
     public void extendPremiumForDays(int days) {
         Instant now = Instant.now();
 
@@ -113,5 +116,22 @@ public class Subscription {
 
     public int getTrialRemaining() {
         return trialLimit - trialUsed;
+    }
+
+    public void updateFromPayment(Instant expiryTime, Integer paymentState) {
+
+        // if we got data -> update
+        if (paymentState != null && paymentState == 1 && expiryTime != null) {
+            this.planType = PlanType.PREMIUM;
+            this.status = SubscriptionStatus.ACTIVE;
+            this.expiresAt = expiryTime;
+            return;
+        }
+
+        // if expiry is known and really is expired
+        if (expiryTime != null && expiryTime.isBefore(Instant.now())) {
+            this.status = SubscriptionStatus.EXPIRED;
+            this.expiresAt = expiryTime;
+        }
     }
 }

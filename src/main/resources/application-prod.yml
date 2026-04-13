@@ -1,29 +1,35 @@
 spring:
   datasource:
-    url: jdbc:h2:mem:exercise-db
-    driver-class-name: org.h2.Driver
-    username: sa
-    password:
+    url: ${DB_URL}
+    driver-class-name: org.postgresql.Driver
+    username: ${DB_USER}
+    password: ${DB_PASS}
 
   jpa:
     hibernate:
-      ddl-auto: create-drop
+      ddl-auto: validate
     show-sql: false
     properties:
       hibernate:
         format_sql: true
 
-  h2:
-    console:
-      enabled: true
-      path: /h2-console
+  liquibase:
+    enabled: true
+    change-log: db/changelog/db.changelog-master.yml
 
 
   security:
     oauth2:
       resourceserver:
         jwt:
-          issuer-uri: http://keycloak:8080/realms/exercise
+          issuer-uri: https://auth.liftpilot.net/realms/exercise
+
+  cloud:
+    gcp:
+      project-id: job-tracker-489013
+      pubsub:
+        subscriber:
+          max-ack-extension-period: 60
 
 management:
   endpoints:
@@ -32,7 +38,12 @@ management:
         include: "*"
 
 keycloak:
-  server-url: http://keycloak:8080
+  server-url: https://auth.liftpilot.net
   realm: exercise
   client-id: admin-client
   client-secret: ${KEYCLOAK_ADMIN_SECRET}
+
+apple:
+  bundle-id: com.wierzbadev.liftpilot
+  apple-id: 6761688091
+  environment: ${APPLE-ENVIRONMENT}

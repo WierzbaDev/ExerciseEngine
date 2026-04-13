@@ -5,9 +5,34 @@ services:
     container_name: exercise-engine
     environment:
       - SPRING_PROFILES_ACTIVE=prod
-      - KEYCLOAK_ADMIN_SECRET=CS6G3nReUAAaabGb6avrsS2EaAOm3hUx
+      - KEYCLOAK_ADMIN_SECRET=${KEYCLOAK_ADMIN_SECRET}
+      - GOOGLE_APPLICATION_CREDENTIALS=/run/secrets/google-creds
+      - APPLE-SHARED-SECRET=${APPLE-SHARED-SECRET}
+      - DB_URL=jdbc:postgresql://exercise-db:5432/${POSTGRES_DB}
+      - DB_USER=${POSTGRES_USER}
+      - DB_PASS=${POSTGRES_PASS}
+      - APPLE-ENVIRONMENT=environment
     ports:
-      - "18000:8000"
+      - "127.0.0.1:18000:8000"
+    depends_on:
+      - exercise-db
+    networks:
+      - exercise-engine-net
+    secrets:
+      - google-creds
+
+  exercise-db:
+    image: postgres:15
+    container_name: exercise-db
+    restart: always
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASS}
+    ports:
+      - "127.0.0.1:5680:5432"
+    volumes:
+      - exercise-data:/var/lib/postgresql/data
     networks:
       - exercise-engine-net
 
@@ -16,59 +41,33 @@ services:
     container_name: keycloak-db
     restart: always
     environment:
-      POSTGRES_DB: keycloak
-      POSTGRES_USER: keycloak
-      POSTGRES_PASSWORD: strongpassword
+      POSTGRES_DB: ${KEYCLOAK_DB_DB}
+      POSTGRES_USER: ${KEYCLOAK_DB_USER}
+      POSTGRES_PASSWORD: ${KEYCLOAK_DB_PASS}
     volumes:
       - keycloak-data:/var/lib/postgresql/data
     networks:
       - exercise-engine-net
-
-#  keycloak:
-#    image: quay.io/keycloak/keycloak:24.0
-#    container_name: keycloak
-#    restart: always
-##    command: start --optimized
-#    command: start --optimized
-#    environment:
-#      KC_DB: postgres
-#      KC_DB_URL_HOST: postgres
-#      KC_DB_USERNAME: keycloak
-#      KC_DB_PASSWORD: strongpassword
-#
-#      #KC_HOSTNAME: mojadomena.pl
-#      #KC_PROXY: edge
-#
-#      KC_HEALTH_ENABLED: "true"
-#      KC_METRICS_ENABLED: "true"
-#
-#      KEYCLOAK_ADMIN: admin
-#      KEYCLOAK_ADMIN_PASSWORD: superadminpassowrd
-#
-#    depends_on:
-#      - postgres
-#    ports:
-#      - "8080:8080"
-#    networks:
-#      - exercise-engine-net
+    ports:
+      - "127.0.0.1:5685:5432"
 
   keycloak:
     image: keycloak-age-validator
     container_name: keycloak
     restart: always
-    command: start-dev --import-realm
+    command: start --import-realm
+
     environment:
       KC_DB: postgres
       KC_DB_URL_HOST: postgres
-      KC_DB_URL_DATABASE: keycloak
-      KC_DB_USERNAME: keycloak
-      KC_DB_PASSWORD: strongpassword
+      KC_DB_URL_DATABASE: ${KEYCLOAK_DB_DB}
+      KC_DB_USERNAME: ${KEYCLOAK_DB_USER}
+      KC_DB_PASSWORD: ${KEYCLOAK_DB_PASS}
 
-      KEYCLOAK_ADMIN: admin
-      KEYCLOAK_ADMIN_PASSWORD: superadminpassword
-      
- #     KC_HOSTNAME_PORT: 8070
-      KC_HOSTNAME: auth.gametogether.pl
+      KEYCLOAK_ADMIN: ${KEYCLOAK_ADMIN}
+      KEYCLOAK_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD}
+
+      KC_HOSTNAME: auth.liftpilot.net
       KC_PROXY: edge
       KC_HTTP_ENABLED: true
       KC_HOSTNAME_STRICT: false
@@ -79,7 +78,7 @@ services:
     depends_on:
       - postgres
     ports:
-      - "8070:8080"
+      - "127.0.0.1:8070:8080"
     networks:
       - exercise-engine-net
 
@@ -101,6 +100,11 @@ services:
 
 volumes:
   keycloak-data:
+  exercise-data:
 
 networks:
   exercise-engine-net:
+
+secrets:
+  google-creds:
+    file: ./secrets/job-tracker-489013-839354cd8fd1.json

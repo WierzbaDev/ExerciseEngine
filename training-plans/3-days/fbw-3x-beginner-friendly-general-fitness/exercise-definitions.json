@@ -1,0 +1,30 @@
+[
+  {
+    "id": 26,
+    "name": "Chest Press Machine",
+    "primaryGroup": "CHEST",
+    "secondaryGroup": ["TRICEPS", "SHOULDERS"],
+    "type": "SECONDARY_LIFT"
+  },
+  {
+    "id": 27,
+    "name": "Seated Dumbbell Shoulder Press",
+    "primaryGroup": "SHOULDERS",
+    "secondaryGroup": ["TRICEPS"],
+    "type": "SECONDARY_LIFT"
+  },
+  {
+    "id": 28,
+    "name": "Glute Bridge",
+    "primaryGroup": "GLUTES",
+    "secondaryGroup": ["HAMSTRINGS"],
+    "type": "ACCESSORY"
+  },
+  {
+    "id": 29,
+    "name": "Dumbbell Curl",
+    "primaryGroup": "BICEPS",
+    "secondaryGroup": ["FOREARMS"],
+    "type": "ISOLATION"
+  }
+]

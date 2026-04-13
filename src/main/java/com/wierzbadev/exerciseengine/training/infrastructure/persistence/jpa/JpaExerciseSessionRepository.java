@@ -9,6 +9,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
+import java.util.Set;
 
 @Repository
 @RequiredArgsConstructor
@@ -24,6 +25,11 @@ public class JpaExerciseSessionRepository implements ExerciseSessionRepository {
                 .stream()
                 .map(mapper::toDomain)
                 .toList();
+    }
+
+    @Override
+    public Set<Long> findDistinctExerciseIds(Long sessionId) {
+        return repository.findDistinctExerciseIds(sessionId);
     }
 
     @Override

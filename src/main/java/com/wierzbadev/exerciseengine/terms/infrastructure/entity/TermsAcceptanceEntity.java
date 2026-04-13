@@ -33,8 +33,9 @@ public class TermsAcceptanceEntity {
     @Column(nullable = false)
     private String keycloakId;
 
-    @Column(nullable = false)
-    private UUID termsId;
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "terms_id", nullable = false)
+    private TermsEntity terms;
 
     private Instant acceptedAt;
 }

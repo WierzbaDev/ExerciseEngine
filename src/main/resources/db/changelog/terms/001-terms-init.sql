@@ -1,0 +1,6 @@
+CREATE TABLE terms (
+    id UUID PRIMARY KEY,
+    version INTEGER NOT NULL UNIQUE,
+    content TEXT NOT NULL,
+    effective_from TIMESTAMP WITH TIME ZONE NOT NULL
+);

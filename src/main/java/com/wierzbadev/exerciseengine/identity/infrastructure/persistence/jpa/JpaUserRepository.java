@@ -38,4 +38,15 @@ public class JpaUserRepository implements UserRepository {
                 .map(mapper::toDomain)
                 .orElseThrow(() -> new UserException(UserError.USER_NOT_FOUND));
     }
+
+    @Override
+    public int insertIfNotExists(User user) {
+
+        return repository.insertIfNotExists(
+                user.getKeycloakId(),
+                user.getEmail().value(),
+                user.getUsername().value(),
+                user.getDateOfBirth().value()
+        );
+    }
 }

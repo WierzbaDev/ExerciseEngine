@@ -1,37 +1,66 @@
 package com.wierzbadev.exerciseengine.billing.infrastructure.subscriptionprovider;
 
+import com.apple.itunes.storekit.verification.SignedDataVerifier;
+import com.wierzbadev.exerciseengine.billing.application.payment.VerificationResult;
 import com.wierzbadev.exerciseengine.billing.domain.payment.VerificationProvider;
 import com.wierzbadev.exerciseengine.common.config.metrics.PaymentMetrics;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 
+@Slf4j
 @Component
 @RequiredArgsConstructor
 public class AppleStoreVerifier implements VerificationProvider {
 
     private final PaymentMetrics metrics;
+    private final SignedDataVerifier verifier;
+
+    private static final String EXPECTED_BUNDLE_ID = "com.wierzbadev.liftpilot";
 
     @Override
-    public boolean verify(String receiptId) {
+    public VerificationResult verify(String signedTransaction, String expectedProductId) {
 
         try {
-            boolean valid = metrics.measureAppleVerification(() -> callAppleApi(receiptId));
+            return metrics.measureAppleVerification(() -> {
 
-            if (valid) {
-                metrics.appleSuccess();
-            } else {
-                metrics.appleFailed();
-            }
+                var transaction = verifier.verifyAndDecodeTransaction(signedTransaction);
+
+                // bundleId check
+                if (!EXPECTED_BUNDLE_ID.equals(transaction.getBundleId())) {
+                    log.warn("Invalid bundleId: {}", transaction.getBundleId());
+                    metrics.appleFailed();
+                    return new VerificationResult(false, null, null, null);
+                }
+
+                // productId check
+                if (!expectedProductId.equals(transaction.getProductId())) {
+                    log.warn("Product mismatch: {}", transaction.getProductId());
+                    metrics.appleFailed();
+                    return new VerificationResult(false, null, null, null);
+                }
+
+                long expires = transaction.getExpiresDate();
+                boolean active = expires > System.currentTimeMillis();
+
+                if (active) {
+                    metrics.appleSuccess();
+                } else {
+                    metrics.appleFailed();
+                }
+
+                return new VerificationResult(
+                        active,
+                        expires,
+                        null,
+                        transaction.getOriginalTransactionId()
+                );
+            });
 
         } catch (Exception e) {
+            log.error("Apple verification failed", e);
             metrics.appleFailed();
-            throw new RuntimeException(e);
+            return new VerificationResult(false, null, null, null);
         }
-
-        return false;
-    }
-
-    private boolean callAppleApi(String receiptId) {
-        return true;
     }
 }

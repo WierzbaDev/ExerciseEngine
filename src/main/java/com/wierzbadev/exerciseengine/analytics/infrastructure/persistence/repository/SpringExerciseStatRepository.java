@@ -20,7 +20,7 @@ public interface SpringExerciseStatRepository extends JpaRepository<ExerciseStat
             WHERE e.keycloakId = :keycloakId
             AND e.exerciseDefinitionId = :exerciseId
             AND e.date >= :from
-            GROUP BY e.date
+            GROUP BY e.date, e.exerciseDefinitionId
             ORDER BY e.date
     """)
     List<ExerciseProgressionDto> findProgress(String keycloakId, Long exerciseId, LocalDate from);

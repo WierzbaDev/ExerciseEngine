@@ -1,0 +1,15 @@
+[
+  { "id": 13, "name": "Pull-Up", "primaryGroup": "LATS", "secondaryGroup": ["BICEPS"], "type": "MAIN_LIFT" },
+  { "id": 14, "name": "Incline Dumbbell Press", "primaryGroup": "CHEST", "secondaryGroup": ["SHOULDERS", "TRICEPS"], "type": "SECONDARY_LIFT" },
+  { "id": 15, "name": "Barbell Row", "primaryGroup": "BACK", "secondaryGroup": ["BICEPS"], "type": "MAIN_LIFT" },
+  { "id": 16, "name": "Overhead Triceps Extension", "primaryGroup": "TRICEPS", "secondaryGroup": [], "type": "ISOLATION" },
+  { "id": 17, "name": "Leg Press", "primaryGroup": "QUADRICEPS", "secondaryGroup": ["GLUTES"], "type": "SECONDARY_LIFT" },
+  { "id": 18, "name": "Leg Curl", "primaryGroup": "HAMSTRINGS", "secondaryGroup": [], "type": "ISOLATION" },
+  { "id": 19, "name": "Standing Calf Raise", "primaryGroup": "CALVES", "secondaryGroup": [], "type": "ISOLATION" },
+  { "id": 20, "name": "Incline Barbell Press", "primaryGroup": "CHEST", "secondaryGroup": ["SHOULDERS", "TRICEPS"], "type": "MAIN_LIFT" },
+  { "id": 21, "name": "Conventional Deadlift", "primaryGroup": "HAMSTRINGS", "secondaryGroup": ["GLUTES", "LOWER_BACK"], "type": "MAIN_LIFT" },
+  { "id": 22, "name": "Bulgarian Split Squat", "primaryGroup": "QUADRICEPS", "secondaryGroup": ["GLUTES"], "type": "SECONDARY_LIFT" },
+  { "id": 23, "name": "Hip Thrust", "primaryGroup": "GLUTES", "secondaryGroup": ["HAMSTRINGS"], "type": "SECONDARY_LIFT" },
+  { "id": 24, "name": "Leg Extension", "primaryGroup": "QUADRICEPS", "secondaryGroup": [], "type": "ISOLATION" },
+  { "id": 25, "name": "Seated Calf Raise", "primaryGroup": "CALVES", "secondaryGroup": [], "type": "ISOLATION" }
+]

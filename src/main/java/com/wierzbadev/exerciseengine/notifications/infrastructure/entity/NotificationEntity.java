@@ -27,8 +27,8 @@ public class NotificationEntity {
     @Column(nullable = false)
     private String message;
 
-    @Column(nullable = false)
-    private boolean read;
+    @Column(nullable = false, name = "is_read")
+    private boolean read = false;
 
     @Column(nullable = false)
     private LocalDateTime createdAt;

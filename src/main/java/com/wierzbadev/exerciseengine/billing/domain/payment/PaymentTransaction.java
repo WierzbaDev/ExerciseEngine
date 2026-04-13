@@ -8,24 +8,24 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 
 import java.time.Instant;
+import java.util.UUID;
 
 @Getter
 @AllArgsConstructor(access = AccessLevel.PRIVATE)
 public class PaymentTransaction {
 
-    private String id;
-
+    private UUID id;
     private UserId userId;
-
     private Provider provider;
-
     private String productId;
-
     private PaymentStatus status;
-
     private String providerTransactionId;
 
+    private Instant expiryTime;
+    private Integer paymentState;
+
     private Instant createdAt;
+    private Instant updatedAt;
 
     public static PaymentTransaction create(
             UserId userId,
@@ -40,18 +40,25 @@ public class PaymentTransaction {
                 productId,
                 PaymentStatus.SUCCESS,
                 recipe,
+                null,
+                null,
+                Instant.now(),
                 Instant.now()
         );
     }
 
     public static PaymentTransaction restore(
-            String id,
+            UUID id,
             UserId userId,
             Provider provider,
             String productId,
             PaymentStatus status,
             String recipe,
-            Instant creationTime
+            Instant expiryTime,
+            Integer paymentState,
+            Instant creationTime,
+            Instant updatedTime
+
     ) {
         return new PaymentTransaction(
                 id,
@@ -60,7 +67,23 @@ public class PaymentTransaction {
                 productId,
                 status,
                 recipe,
-                creationTime
+                expiryTime,
+                paymentState,
+                creationTime,
+                updatedTime
         );
+    }
+
+    public void updateFromVerification(Long expiryMillis, Integer paymentState) {
+        this.paymentState = paymentState;
+        this.expiryTime = expiryMillis != null
+                ? Instant.ofEpochMilli(expiryMillis)
+                : null;
+
+        this.status = (paymentState != null && paymentState == 1)
+                ? PaymentStatus.SUCCESS
+                : PaymentStatus.FAILED;
+
+        this.updatedAt = Instant.now();
     }
 }

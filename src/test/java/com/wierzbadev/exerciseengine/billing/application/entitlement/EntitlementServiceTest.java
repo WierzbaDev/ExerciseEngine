@@ -15,6 +15,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
 import java.util.Optional;
+import java.util.UUID;
 import java.util.stream.Stream;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -36,7 +37,7 @@ class EntitlementServiceTest {
         var userId = new UserId("abv");
 
         Subscription subscription = Subscription.restore(
-                "sub1",
+                UUID.randomUUID(),
                 userId,
                 tt.planType,
                 tt.status,
@@ -109,7 +110,7 @@ class EntitlementServiceTest {
         var userId = new UserId("abv");
 
         Subscription subscription = Subscription.restore(
-                "sub1",
+                UUID.randomUUID(),
                 userId,
                 tt.planType,
                 tt.status,

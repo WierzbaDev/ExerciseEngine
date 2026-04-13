@@ -5,6 +5,6 @@ import com.wierzbadev.exerciseengine.billing.domain.payment.valueobject.Provider
 public record PaymentVerificationCommand(
         Provider provider,
         String productId,
-        String providerTransactionId
+        String purchaseToken
 ) {
 }

@@ -1,0 +1,57 @@
+{
+  "name": "FBW 3x Beginner Hypertrophy",
+  "goal": "HYPERTROPHY",
+  "level": "BEGINNER",
+  "profile": "MODERATE",
+  "splitType": "FULL_BODY",
+  "sessionPerWeek": 3,
+  "minMinutes": 60,
+  "maxMinutes": 75,
+  "cycleLengthWeeks": 6,
+  "requiredEquipments": [
+    "BARBELL",
+    "DUMBBELLS",
+    "CABLE_MACHINE",
+    "BENCH",
+    "PULL_UP_BAR",
+    "SQUAT_RACK"
+  ],
+  "days": [
+    {
+      "name": "Full Body Strength Focus",
+      "dayIndex": 0,
+      "exercises": [
+        { "exerciseDefinitionId": 1, "dayIndex": 0, "repMin": 6, "repMax": 8, "sets": 4, "progressionType": "DOUBLE", "increment": 5.0 },
+        { "exerciseDefinitionId": 2, "dayIndex": 0, "repMin": 6, "repMax": 8, "sets": 4, "progressionType": "DOUBLE", "increment": 2.5 },
+        { "exerciseDefinitionId": 3, "dayIndex": 0, "repMin": 8, "repMax": 12, "sets": 3, "progressionType": "DOUBLE", "increment": 2.5 },
+        { "exerciseDefinitionId": 4, "dayIndex": 0, "repMin": 12, "repMax": 15, "sets": 3, "progressionType": "REPS", "increment": 1.0 },
+        { "exerciseDefinitionId": 5, "dayIndex": 0, "repMin": 10, "repMax": 12, "sets": 3, "progressionType": "DOUBLE", "increment": 2.5 },
+        { "exerciseDefinitionId": 6, "dayIndex": 0, "repMin": 30, "repMax": 60, "sets": 3, "progressionType": "REPS", "increment": 5.0 }
+      ]
+    },
+    {
+      "name": "Full Body Muscle Focus",
+      "dayIndex": 1,
+      "exercises": [
+        { "exerciseDefinitionId": 7, "dayIndex": 1, "repMin": 6, "repMax": 10, "sets": 4, "progressionType": "DOUBLE", "increment": 5.0 },
+        { "exerciseDefinitionId": 8, "dayIndex": 1, "repMin": 6, "repMax": 8, "sets": 4, "progressionType": "DOUBLE", "increment": 2.5 },
+        { "exerciseDefinitionId": 9, "dayIndex": 1, "repMin": 8, "repMax": 12, "sets": 3, "progressionType": "DOUBLE", "increment": 2.5 },
+        { "exerciseDefinitionId": 10, "dayIndex": 1, "repMin": 10, "repMax": 12, "sets": 3, "progressionType": "DOUBLE", "increment": 2.5 },
+        { "exerciseDefinitionId": 11, "dayIndex": 1, "repMin": 12, "repMax": 15, "sets": 3, "progressionType": "REPS", "increment": 1.0 },
+        { "exerciseDefinitionId": 12, "dayIndex": 1, "repMin": 10, "repMax": 15, "sets": 3, "progressionType": "REPS", "increment": 1.0 }
+      ]
+    },
+    {
+      "name": "Full Body Strength Focus",
+      "dayIndex": 2,
+      "exercises": [
+        { "exerciseDefinitionId": 1, "dayIndex": 2, "repMin": 6, "repMax": 8, "sets": 4, "progressionType": "DOUBLE", "increment": 5.0 },
+        { "exerciseDefinitionId": 2, "dayIndex": 2, "repMin": 6, "repMax": 8, "sets": 4, "progressionType": "DOUBLE", "increment": 2.5 },
+        { "exerciseDefinitionId": 3, "dayIndex": 2, "repMin": 8, "repMax": 12, "sets": 3, "progressionType": "DOUBLE", "increment": 2.5 },
+        { "exerciseDefinitionId": 4, "dayIndex": 2, "repMin": 12, "repMax": 15, "sets": 3, "progressionType": "REPS", "increment": 1.0 },
+        { "exerciseDefinitionId": 5, "dayIndex": 2, "repMin": 10, "repMax": 12, "sets": 3, "progressionType": "DOUBLE", "increment": 2.5 },
+        { "exerciseDefinitionId": 6, "dayIndex": 2, "repMin": 30, "repMax": 60, "sets": 3, "progressionType": "REPS", "increment": 5.0 }
+      ]
+    }
+  ]
+}

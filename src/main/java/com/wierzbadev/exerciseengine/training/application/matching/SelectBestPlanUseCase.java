@@ -38,11 +38,7 @@ public class SelectBestPlanUseCase {
         UserProfile profile = userProfileRepository.findByKeycloakId(keycloakId)
                         .orElseThrow(() -> new UserProfileException(UserProfileError.USER_PROFILE_NOT_FOUND));
 
-        trainingPlanRepository.findActiveByKeycloakId(keycloakId)
-                .ifPresent(plan -> {
-                    plan.deactivate();
-                    trainingPlanRepository.saveTrainingPlan(plan);
-                });
+        trainingPlanRepository.deactivateAll(keycloakId);
 
         List<PlanTemplate> templates = templateRepository.findAll();
 

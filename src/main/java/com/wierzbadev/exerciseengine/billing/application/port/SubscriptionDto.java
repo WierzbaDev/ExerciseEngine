@@ -6,6 +6,8 @@ import java.time.Instant;
 
 public record SubscriptionDto(
         SubscriptionStatus status,
+        String productId,
+        Instant expiryDate,
         int trialLimit,
         int trialUsed,
         Instant trialEnd

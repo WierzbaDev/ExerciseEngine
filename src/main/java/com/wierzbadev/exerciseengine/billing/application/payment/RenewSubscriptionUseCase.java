@@ -24,7 +24,7 @@ public class RenewSubscriptionUseCase {
         var userId = new UserId(keycloakId);
 
         if (paymentRepository.existsByProviderTransactionId(cmd.providerTransactionId())) {
-            log.warn("Duplicate renew providerTransactionId found for providerTransactionId: {}", cmd.providerTransactionId());
+            log.warn("Duplicate renew purchaseToken found for purchaseToken: {}", cmd.providerTransactionId());
             return;
         }
 
@@ -32,7 +32,7 @@ public class RenewSubscriptionUseCase {
                 .orElseThrow();
 
         subscription.extendPremiumForDays(30);
-        log.info("Renew subscription for providerTransactionId: {}", cmd.providerTransactionId());
+        log.info("Renew subscription for purchaseToken: {}", cmd.providerTransactionId());
 
 
         PaymentTransaction transaction = PaymentTransaction.create(

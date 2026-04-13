@@ -5,4 +5,5 @@ public interface UserRepository {
     boolean existsByUsername(String username);
     boolean existsByKeycloakId(String keycloakId);
     User findByKeycloakId(String keycloakId);
+    int insertIfNotExists(User user);
 }

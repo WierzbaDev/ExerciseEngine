@@ -18,7 +18,7 @@ import org.springframework.transaction.annotation.Transactional;
 import java.util.Set;
 
 @Component
-@Profile("!dev")
+@Profile("!dev && !prod")
 @RequiredArgsConstructor
 @Transactional
 public class DevDataInitializer implements CommandLineRunner {
