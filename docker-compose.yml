@@ -1,7 +1,7 @@
 services:
 
   exercise-engine:
-    image: ghcr.io/WierzbaDev/exercise-engine:${IMAGE_TAG}
+    image: ghcr.io/wierzbadev/exerciseengine:${IMAGE_TAG}
     container_name: exercise-engine
     environment:
       - SPRING_PROFILES_ACTIVE=prod
