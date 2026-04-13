@@ -37,9 +37,22 @@
                 <div class="divider">or</div>
 
                 <#list social.providers as p>
-                    <a href="${p.loginUrl}" class="google-btn">
-                        <span class="google-icon">G</span>
-                        Continue with Google
+                    <a href="${p.loginUrl}" class="social-btn ${p.alias}">
+
+                <span class="icon">
+                    <#if p.alias == "google">
+                        <img src="${url.resourcesPath}/img/google.svg" alt="Google" />
+                    <#elseif p.alias == "apple">
+                        <img src="${url.resourcesPath}/img/apple.svg" alt="Apple" />
+                    </#if>
+                </span>
+
+                        <#if p.alias == "apple">
+                            Sign in with Apple
+                        <#else>
+                            Continue with ${p.displayName}
+                        </#if>
+
                     </a>
                 </#list>
             </div>

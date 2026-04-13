@@ -330,3 +330,9 @@ input[type="date"] {
     border-color: #22d3ee !important;
     background: rgba(34,211,238,0.05) !important;
 }
+
+.social-btn .icon img {
+    width: 18px;
+    height: 18px;
+    display: block;
+}
