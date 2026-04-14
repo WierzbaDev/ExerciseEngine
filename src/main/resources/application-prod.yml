@@ -47,3 +47,4 @@ apple:
   bundle-id: com.wierzbadev.liftpilot
   apple-id: 6761688091
   environment: ${APPLE-ENVIRONMENT}
+  shared-secret: ${APPLE-SHARED-SECRET
