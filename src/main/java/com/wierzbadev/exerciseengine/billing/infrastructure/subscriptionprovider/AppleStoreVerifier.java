@@ -1,6 +1,7 @@
 package com.wierzbadev.exerciseengine.billing.infrastructure.subscriptionprovider;
 
 import com.apple.itunes.storekit.verification.SignedDataVerifier;
+import com.wierzbadev.exerciseengine.billing.application.payment.VerificationRequest;
 import com.wierzbadev.exerciseengine.billing.application.payment.VerificationResult;
 import com.wierzbadev.exerciseengine.billing.domain.payment.VerificationProvider;
 import com.wierzbadev.exerciseengine.common.config.metrics.PaymentMetrics;
@@ -19,12 +20,12 @@ public class AppleStoreVerifier implements VerificationProvider {
     private static final String EXPECTED_BUNDLE_ID = "com.wierzbadev.liftpilot";
 
     @Override
-    public VerificationResult verify(String signedTransaction, String expectedProductId) {
+    public VerificationResult verify(VerificationRequest request) {
 
         try {
             return metrics.measureAppleVerification(() -> {
 
-                var transaction = verifier.verifyAndDecodeTransaction(signedTransaction);
+                var transaction = verifier.verifyAndDecodeTransaction(request.purchaseToken());
 
                 // bundleId check
                 if (!EXPECTED_BUNDLE_ID.equals(transaction.getBundleId())) {
@@ -34,7 +35,7 @@ public class AppleStoreVerifier implements VerificationProvider {
                 }
 
                 // productId check
-                if (!expectedProductId.equals(transaction.getProductId())) {
+                if (!request.productId().equals(transaction.getProductId())) {
                     log.warn("Product mismatch: {}", transaction.getProductId());
                     metrics.appleFailed();
                     return new VerificationResult(false, null, null, null);

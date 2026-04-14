@@ -1,7 +1,6 @@
 package com.wierzbadev.exerciseengine.billing.infrastructure.rest;
 
-import com.wierzbadev.exerciseengine.billing.application.payment.PaymentVerificationCommand;
-import com.wierzbadev.exerciseengine.billing.application.payment.VerifyPaymentTransactionUseCase;
+import com.wierzbadev.exerciseengine.billing.application.payment.RestoreApplePurchasesUseCase;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
@@ -17,22 +16,15 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/api/v1/billing/restore")
 public class RestorePaymentController {
 
-    private final VerifyPaymentTransactionUseCase useCase;
+    private final RestoreApplePurchasesUseCase useCase;
 
     @PostMapping
     public ResponseEntity<Void> restoreProducts(
             @AuthenticationPrincipal Jwt jwt,
-            @RequestBody @Valid PaymentVerificationRequest request) {
+            @RequestBody @Valid RestorePaymentRequest request) {
 
         String keycloakId = jwt.getSubject();
-
-        var cmd = new PaymentVerificationCommand(
-            request.provider(),
-            request.productId(),
-            request.purchaseToken()
-        );
-
-        useCase.execute(keycloakId, cmd);
+        useCase.execute(keycloakId, request.receipt());
         return ResponseEntity.ok().build();
     }
 }

@@ -28,7 +28,14 @@ public class VerifyPaymentTransactionUseCase {
     public void execute(String keycloakId, PaymentVerificationCommand cmd) {
 
         var provider = factory.getProvider(cmd.provider());
-        var result = provider.verify(cmd.purchaseToken(), cmd.productId());
+        var result = provider.verify(
+                new VerificationRequest(
+                        null,
+                        cmd.purchaseToken(),
+                        cmd.productId()
+                )
+        );
+
 
         log.info("[VERIFY] {} result: valid={} expiryMillis={} paymentState={}",
                 cmd.provider(),

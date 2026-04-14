@@ -3,6 +3,7 @@ package com.wierzbadev.exerciseengine.billing.infrastructure.subscriptionprovide
 import com.google.api.client.googleapis.json.GoogleJsonResponseException;
 import com.google.api.services.androidpublisher.AndroidPublisher;
 import com.google.api.services.androidpublisher.model.SubscriptionPurchase;
+import com.wierzbadev.exerciseengine.billing.application.payment.VerificationRequest;
 import com.wierzbadev.exerciseengine.billing.application.payment.VerificationResult;
 import com.wierzbadev.exerciseengine.billing.domain.payment.VerificationProvider;
 import com.wierzbadev.exerciseengine.common.config.metrics.PaymentMetrics;
@@ -19,13 +20,13 @@ public class GooglePlayVerifier implements VerificationProvider {
     private final String packageName = "com.wierzbadev.liftpilot";
 
     @Override
-    public VerificationResult verify(String purchaseToken, String productId) {
+    public VerificationResult verify(VerificationRequest request) {
 
         try {
             return metrics.measureGoogleVerification(() -> {
 
                 SubscriptionPurchase purchase = publisher.purchases().subscriptions()
-                        .get(packageName, productId, purchaseToken)
+                        .get(packageName, request.productId(), request.purchaseToken())
                         .execute();
 
                 boolean valid = purchase.getPaymentState() != null;
@@ -40,7 +41,7 @@ public class GooglePlayVerifier implements VerificationProvider {
                         valid,
                         purchase.getExpiryTimeMillis(),
                         purchase.getPaymentState(),
-                        purchaseToken
+                        request.purchaseToken()
                 );
             });
 

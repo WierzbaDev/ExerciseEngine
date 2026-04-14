@@ -1,6 +1,6 @@
 package com.wierzbadev.exerciseengine.billing.domain.payment;
 
-import com.wierzbadev.exerciseengine.CommonTestConfig;
+import com.wierzbadev.exerciseengine.UnitTestConfig;
 import com.wierzbadev.exerciseengine.billing.domain.payment.valueobject.PaymentStatus;
 import com.wierzbadev.exerciseengine.billing.domain.payment.valueobject.Provider;
 import com.wierzbadev.exerciseengine.billing.domain.payment.valueobject.UserId;
@@ -11,7 +11,7 @@ import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-class PaymentTransactionTest extends CommonTestConfig {
+class PaymentTransactionTest extends UnitTestConfig {
 
     @Test
     void should_create_payment_transaction() {
@@ -45,7 +45,10 @@ class PaymentTransactionTest extends CommonTestConfig {
         var productId = "product";
         var status = PaymentStatus.SUCCESS;
         var recipe = "purchaseToken";
+        var expiry = Instant.now().plusSeconds(30);
         var createdAt = Instant.now();
+        var updatedAt = Instant.now().plusSeconds(10);
+        var paymentState = 0;
 
         PaymentTransaction restored = PaymentTransaction.restore(
                 id,
@@ -54,7 +57,10 @@ class PaymentTransactionTest extends CommonTestConfig {
                 productId,
                 status,
                 recipe,
-                createdAt
+                expiry,
+                paymentState,
+                createdAt,
+                updatedAt
         );
 
         assertEquals(id, restored.getId());
@@ -63,6 +69,9 @@ class PaymentTransactionTest extends CommonTestConfig {
         assertEquals(productId, restored.getProductId());
         assertEquals(status, restored.getStatus());
         assertEquals(recipe, restored.getProviderTransactionId());
+        assertEquals(expiry, restored.getExpiryTime());
+        assertEquals(paymentState, restored.getPaymentState());
         assertEquals(createdAt, restored.getCreatedAt());
+        assertEquals(updatedAt, restored.getUpdatedAt());
     }
 }
