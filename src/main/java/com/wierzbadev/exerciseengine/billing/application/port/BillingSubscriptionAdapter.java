@@ -6,6 +6,7 @@ import com.wierzbadev.exerciseengine.billing.domain.payment.valueobject.PaymentS
 import com.wierzbadev.exerciseengine.billing.domain.payment.valueobject.UserId;
 import com.wierzbadev.exerciseengine.billing.domain.subscription.Subscription;
 import com.wierzbadev.exerciseengine.billing.domain.subscription.SubscriptionRepository;
+import com.wierzbadev.exerciseengine.billing.domain.subscription.SubscriptionStatus;
 import com.wierzbadev.exerciseengine.identity.application.port.UserSubscriptionPort;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
@@ -35,7 +36,10 @@ public class BillingSubscriptionAdapter implements UserSubscriptionPort {
                 .orElse(null);
 
         return repository.findByUserId(new UserId(keycloakId))
-                .map(s -> toDto(s, tx))
+                .map(s -> {
+                    refreshSubscriptionStatus(s, now);
+                    return toDto(s, tx);
+                })
                 .orElseGet(() -> {
 
                     Subscription sub = Subscription.create(new UserId(keycloakId));
@@ -44,6 +48,15 @@ public class BillingSubscriptionAdapter implements UserSubscriptionPort {
 
                     return toDto(sub, tx);
                 });
+    }
+
+    private void refreshSubscriptionStatus(Subscription subscription, Instant now) {
+        if (subscription.getStatus() == SubscriptionStatus.ACTIVE
+                && subscription.getExpiresAt() != null
+                && subscription.getExpiresAt().isBefore(now)) {
+            subscription.updateFromPayment(subscription.getExpiresAt(), 0);
+            repository.save(subscription);
+        }
     }
 
     private SubscriptionDto toDto(Subscription subscription, PaymentTransaction tx) {
