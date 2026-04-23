@@ -40,16 +40,17 @@ jobs:
           key: ${{ secrets.VPS_SSH_KEY }}
           port: 2115
           script: |
-            IMAGE=ghcr.io/${{ github.repository }}:${{ github.sha }}
-          
+            IMAGE=ghcr.io/${{ steps.repo.outputs.repo }}:${{ github.sha }}
+
             docker pull $IMAGE
-          
+
             cd /home/wierzba/exercise-engine/ExerciseEngine
-          
+
             if grep -q "^IMAGE_TAG=" .env; then
               sed -i "s/^IMAGE_TAG=.*/IMAGE_TAG=${{ github.sha }}/" .env
             else
               echo "IMAGE_TAG=${{ github.sha }}" >> .env
             fi
-          
+
+            docker compose pull
             docker compose up -d --remove-orphans
