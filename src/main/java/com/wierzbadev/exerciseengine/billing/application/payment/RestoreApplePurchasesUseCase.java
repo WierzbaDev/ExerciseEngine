@@ -32,7 +32,7 @@ public class RestoreApplePurchasesUseCase {
 
         var restoredPurchase = appleReceiptVerifier.verifyReceipt(receipt);
         if (!restoredPurchase.valid()) {
-            log.warn("[Restore Purchases Apple] purchase not valid: {}", receipt);
+            log.warn("[Restore Purchases Apple] purchase not valid");
             throw new PaymentException(PaymentError.INVALID_PAYMENT);
         }
 
