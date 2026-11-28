@@ -21,6 +21,10 @@ spring:
   liquibase:
     enabled: false
 
+  cloud:
+    gcp:
+      pubsub:
+        enabled: false
 
   security:
     oauth2:
@@ -43,5 +47,5 @@ keycloak:
 apple:
   bundle-id: com.wierzbadev.liftpilot
   apple-id: 6761688091
-  environment: ${APPLE-ENVIRONMENT}
-  shared-secret: ${APPLE-SHARED-SECRET}
+  environment: ${APPLE-ENVIRONMENT:sandbox}
+  shared-secret: ${APPLE-SHARED-SECRET:}

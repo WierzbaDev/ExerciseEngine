@@ -1,5 +1,7 @@
 package com.wierzbadev.exerciseengine.integration.cleaner;
 
+import com.wierzbadev.exerciseengine.billing.domain.payment.valueobject.PaymentStatus;
+import com.wierzbadev.exerciseengine.billing.domain.payment.valueobject.Provider;
 import com.wierzbadev.exerciseengine.billing.infrastructure.cleaner.BillingCleaner;
 import com.wierzbadev.exerciseengine.billing.infrastructure.entity.PaymentTransactionEntity;
 import com.wierzbadev.exerciseengine.billing.infrastructure.entity.SubscriptionEntity;
@@ -38,6 +40,8 @@ public class BillingCleanerIntegrationTest {
         PaymentTransactionEntity transaction = new PaymentTransactionEntity();
         transaction.setKeycloakId(keycloakId);
         transaction.setProviderTransactionId("wdwd");
+        transaction.setProvider(Provider.GOOGLE);
+        transaction.setStatus(PaymentStatus.SUCCESS);
 
         transactionRepository.save(transaction);
         em.persist(transaction);

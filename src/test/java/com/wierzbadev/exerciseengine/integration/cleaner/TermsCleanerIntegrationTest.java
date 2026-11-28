@@ -30,17 +30,10 @@ class TermsCleanerIntegrationTest {
         // given
         String keycloakId = "user-1";
 
-        TermsEntity term1 = new TermsEntity();
-        term1.setVersion(1);
-        term1.setContent("");
-
-        TermsEntity term2 = new TermsEntity();
-        term2.setVersion(2);
-        term2.setContent("");
-
-        TermsEntity term3 = new TermsEntity();
-        term3.setVersion(3);
-        term3.setContent("");
+        // high versions: DevTermsInitializer already seeds version 1 in the dev profile
+        TermsEntity term1 = terms(101);
+        TermsEntity term2 = terms(102);
+        TermsEntity term3 = terms(103);
 
         em.persist(term1);
         em.persist(term2);
@@ -89,5 +82,14 @@ class TermsCleanerIntegrationTest {
 
         assertThat(countUser).isZero();
         assertThat(countOther).isEqualTo(1);
+    }
+
+    private static TermsEntity terms(int version) {
+        TermsEntity terms = new TermsEntity();
+        terms.setId(UUID.randomUUID());
+        terms.setVersion(version);
+        terms.setContent("");
+        terms.setEffectiveFrom(Instant.now());
+        return terms;
     }
 }
